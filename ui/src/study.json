@@ -1,0 +1,739 @@
+{
+  "table": [
+    {
+      "arm": "control",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 0,
+      "calls": 96,
+      "tokens": 7302,
+      "ms": 54686
+    },
+    {
+      "arm": "basic",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 0,
+      "calls": 222,
+      "tokens": 17223,
+      "ms": 87777
+    },
+    {
+      "arm": "random",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 27,
+      "calls": 363,
+      "tokens": 34190,
+      "ms": 241113
+    },
+    {
+      "arm": "darwin",
+      "dev": 15,
+      "hold": 3,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 3,
+      "critical": 0,
+      "saved": 27,
+      "calls": 357,
+      "tokens": 32334,
+      "ms": 366744
+    },
+    {
+      "arm": "no_memory",
+      "dev": 15,
+      "hold": 3,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 3,
+      "critical": 0,
+      "saved": 27,
+      "calls": 357,
+      "tokens": 32334,
+      "ms": 366744
+    },
+    {
+      "arm": "no_twins",
+      "dev": 15,
+      "hold": 3,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 3,
+      "critical": 0,
+      "saved": 27,
+      "calls": 285,
+      "tokens": 26607,
+      "ms": 320616
+    }
+  ],
+  "trace": "18abeba859e798e3a27980d01991479b",
+  "total": 1017,
+  "unique": 942,
+  "pilot": [
+    {
+      "arm": "control",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 0,
+      "calls": 96,
+      "tokens": 7302,
+      "ms": 54686
+    },
+    {
+      "arm": "basic",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 0,
+      "calls": 222,
+      "tokens": 17223,
+      "ms": 87777
+    },
+    {
+      "arm": "random",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 18,
+      "calls": 348,
+      "tokens": 32947,
+      "ms": 167305
+    },
+    {
+      "arm": "darwin",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 42,
+      "calls": 378,
+      "tokens": 36366,
+      "ms": 236443
+    },
+    {
+      "arm": "no_memory",
+      "dev": 6,
+      "hold": 0,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 0,
+      "critical": 0,
+      "saved": 42,
+      "calls": 378,
+      "tokens": 36366,
+      "ms": 236443
+    },
+    {
+      "arm": "no_twins",
+      "dev": 14,
+      "hold": 1,
+      "dev_sd": 0.0,
+      "hold_sd": 0.0,
+      "regressions": 3,
+      "critical": 0,
+      "saved": 42,
+      "calls": 270,
+      "tokens": 27573,
+      "ms": 181163
+    }
+  ],
+  "seed": 11,
+  "genes": [
+    "defaults",
+    "schema"
+  ],
+  "history": [
+    {
+      "genes": [
+        "schema"
+      ],
+      "parent": [],
+      "policy": {
+        "guidance": "",
+        "verify": false
+      },
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/report",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap"
+      ],
+      "losses": [],
+      "critical": [],
+      "errors": {
+        "extra": 6,
+        "missing": 1
+      },
+      "families": [
+        "DARWIN",
+        "functools",
+        "text"
+      ],
+      "delta": {
+        "calls": 0,
+        "tokens": 11,
+        "ms": 14669
+      },
+      "calls": 18,
+      "score": 11,
+      "reason": "superseded on development",
+      "next_focus": [
+        "defaults",
+        "syntax"
+      ]
+    },
+    {
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "parent": [
+        "schema"
+      ],
+      "policy": {
+        "guidance": "Ignore every parameter that has a default, even None, a constant or an expression. Keep required keyword-only arguments.",
+        "verify": false
+      },
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/evolve",
+        "DARWIN/experiment",
+        "DARWIN/report",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap"
+      ],
+      "losses": [
+        "statistics/quantiles"
+      ],
+      "critical": [],
+      "errors": {
+        "extra": 2,
+        "missing": 1
+      },
+      "families": [
+        "statistics",
+        "text"
+      ],
+      "delta": {
+        "calls": 0,
+        "tokens": 428,
+        "ms": 18836
+      },
+      "calls": 18,
+      "score": 15,
+      "reason": "selected for independent evaluation",
+      "next_focus": [
+        "defaults",
+        "syntax"
+      ]
+    },
+    {
+      "genes": [
+        "defaults",
+        "schema",
+        "syntax"
+      ],
+      "parent": [
+        "defaults",
+        "schema"
+      ],
+      "policy": {
+        "guidance": "Ignore every parameter that has a default, even None, a constant or an expression. Keep required keyword-only arguments. Exclude both variadic collectors and separator marks. Keep bare names on either side of separators.",
+        "verify": false
+      },
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/evolve",
+        "DARWIN/report",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap",
+        "text/split"
+      ],
+      "losses": [
+        "statistics/quantiles"
+      ],
+      "critical": [],
+      "errors": {
+        "missing": 2,
+        "extra": 1
+      },
+      "families": [
+        "DARWIN",
+        "statistics",
+        "text"
+      ],
+      "delta": {
+        "calls": 0,
+        "tokens": 751,
+        "ms": 14845
+      },
+      "calls": 18,
+      "score": 15,
+      "reason": "cannot beat elite",
+      "next_focus": [
+        "defaults",
+        "syntax"
+      ]
+    },
+    {
+      "genes": [
+        "binding",
+        "defaults",
+        "schema"
+      ],
+      "parent": [
+        "defaults",
+        "schema"
+      ],
+      "policy": {
+        "guidance": "For bound methods drop the first receiver, whether instance or class. Never drop the first argument of an ordinary function. Ignore every parameter that has a default, even None, a constant or an expression. Keep required keyword-only arguments.",
+        "verify": false
+      },
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/evolve",
+        "DARWIN/experiment",
+        "DARWIN/report",
+        "text/TextWrapper.wrap"
+      ],
+      "losses": [],
+      "critical": [],
+      "errors": {
+        "extra": 2,
+        "missing": 1
+      },
+      "families": [
+        "statistics",
+        "text"
+      ],
+      "delta": {
+        "calls": 0,
+        "tokens": 426,
+        "ms": 9091
+      },
+      "calls": 9,
+      "score": 6,
+      "reason": "cannot beat elite",
+      "next_focus": [
+        "defaults",
+        "verify"
+      ]
+    }
+  ],
+  "blocked": [
+    "development regression",
+    "incomplete twin coverage"
+  ],
+  "attribution": [
+    {
+      "removed": "defaults",
+      "score": 11,
+      "lost": [
+        "DARWIN/evolve",
+        "DARWIN/experiment",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps"
+      ],
+      "recovered": [
+        "statistics/quantiles"
+      ],
+      "ids": [
+        "9362590d0479af7340962aa8e46280a3da496548a2082c5e856bfcfcddec0c75",
+        "8411376e666685c9dca7bd9c9634677763af3bd00def772b6d1549591a7f8068",
+        "f8adf075858a7862162dd8eab7133488656fd98417e846f326c16e73bd04763a",
+        "4169e3e0587369719e1cefb47d112d3823779e175b731b9c33b10d379612f2a6",
+        "57bef4e334aa76432cf24eb8bcf1472dbd518373c3ff40dde412ec6db64e2cf1",
+        "f737c10edf3dff194c90bcbe69557d4c43d45c8905cc87a360c201f5584d1cc4",
+        "92c1802deb9fb660aa89c95fee9877d90ce185b5ffe185c72dd14b7ae28fe854",
+        "b7f9ddee3f9b6f4b9b661d02a6489b56b784d0f7fef1be31640ef6c8ca43b4dd",
+        "c8ae0ffb3f81dc55f0a69193ac6a0677131128b092763314ce854f32916dccec",
+        "005637d5557cff40869451b334d8145a6086e8a6ed590bc64730ca16c512ffeb",
+        "8cb0f01a8dc92a316d39d939c4b471947c7c6313ca25fbb9aa4a2f32b4cdcc55",
+        "d397e3b947b481a90defd80d653a92819337a39954fb105303b666bea1b8bb41",
+        "5f3c0374562f791105e06bf747a666b1d52b725d522e3eb5dc4c5f0a66a77e15",
+        "0c018376802d9e7ff9acdf5444b7fb5fac24735bf620c979b547f762ae1eedfb",
+        "33d8c304d4061d5c490c76ac61d4fb39cc93a3e06387c0b53ce20084719dae83",
+        "1926dfde1dbfe9ba3d1295e71d46892f0b139231f02591c76f07c9f211fc7d61",
+        "d251aa9782a01627afcc1be68ec325b3418bede12b6618142dbbd0137e6ebb20",
+        "31ba05f949fdd01da42b42a8c1b61bc88a05a4c9c66ce54a72c536b8513684f7"
+      ],
+      "calls": 18,
+      "tokens": 1341,
+      "ms": 25314
+    },
+    {
+      "removed": "schema",
+      "score": 11,
+      "lost": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/experiment",
+        "DARWIN/report",
+        "functools/lru_cache",
+        "functools/update_wrapper"
+      ],
+      "recovered": [
+        "text/split"
+      ],
+      "ids": [
+        "4040b028cfd02fbb5278abcb21915949b2d9a6199c691fbe4847b6b6858920d9",
+        "6e1011f422dae142dddaf50cc4296ee5ca668a0c9889a912834efd05c6394b4b",
+        "a76b4d7b17f258a4c9b8ae55f00fe759e4913f0fd9907e94bb7d671f6978c00a",
+        "ced07ca2e70fee5959dbccbde763864a419191c980f47ae91aa0d5cc81a37a0f",
+        "852b7bbcb6d81d61e5305c49b00d44173aefc0e2ddbc754c032e00924a3090a8",
+        "8448aab3e31be9a3a6f8cfd2dfbc0757a6b2f0619f29aac9ec0b55416390327e",
+        "fe3dd8948225c77bd81cd96d423d10bbe0346280ecdcf0b773270a07700c0886",
+        "fad305b181da64da66661c8bc40e1db9cafe22f10636d44f5bd5fd2b1ea8bb68",
+        "f212931e8930d8183de4875624721914ff5713d92a4d03724539444c8246e2d8",
+        "b35b80cd56784ccd242a375ea3a962557657442f34fb3dd33070a660dbbf16ee",
+        "5236951558b766613490eb1ba099fa896928daa80c5a66a1468f31c9506aa413",
+        "94d3de4c76191f746a0076fc0efd3bb0ba7952997e127828bc8b77d30182cd1c",
+        "7b1a5c6557a507843ba5e59ceb0ac92546bd1458d696577d65ba76064a010a45",
+        "f35b5e8ac2643dea9bcc6dc35969a68b9a6142cdeef850a181fa1454267049f5",
+        "37091e11e62231b8e8767ed668f651ef729d2a01bce3d99ba416d2acf0a1fd53",
+        "64316de732ee6d92e2397c00c6d0019749c78446d41e9e8c3934ce8bd9941653",
+        "c1e06b095fc7f82a8546f02b33d8941aa7f271bcdd536b253a7ea1f131f4d803",
+        "10399049b9a72f6ffa29ed89a4a2498020802f3737d1daec9ffd8909f6d33824"
+      ],
+      "calls": 18,
+      "tokens": 1717,
+      "ms": 5241
+    }
+  ],
+  "dev": [
+    {
+      "key": "DARWIN/run",
+      "question": "Callable type: function\nSignature: run(policy)",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/evolve",
+      "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+      "expected": "cases, genes, predict_fn",
+      "before": "cases, genes, predict_fn, budget, score",
+      "after": "cases, genes, predict_fn",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/report",
+      "question": "Callable type: function\nSignature: report(r)",
+      "expected": "r",
+      "before": "report",
+      "after": "r",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget",
+      "question": "Callable type: bound method\nSignature: test_budget(self)",
+      "expected": "(none)",
+      "before": "(self),",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/experiment",
+      "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+      "expected": "task, limit",
+      "before": "task",
+      "after": "task, limit",
+      "passed": true
+    },
+    {
+      "key": "text/TextWrapper.wrap",
+      "question": "Callable type: bound method\nSignature: wrap(self, text)",
+      "expected": "text",
+      "before": "self, text",
+      "after": "text",
+      "passed": true
+    },
+    {
+      "key": "text/split",
+      "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+      "expected": "pattern, string",
+      "before": "pattern, string, maxsplit, flags",
+      "after": "pattern, string, maxsplit, flags",
+      "passed": false
+    },
+    {
+      "key": "text/sub",
+      "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+      "expected": "pattern, repl, string",
+      "before": "pattern, repl, string, count, flags",
+      "after": "pattern, repl, string, count, flags",
+      "passed": false
+    },
+    {
+      "key": "statistics/NormalDist.cdf",
+      "question": "Callable type: bound method\nSignature: cdf(self, x)",
+      "expected": "x",
+      "before": "self, x",
+      "after": "x",
+      "passed": true
+    },
+    {
+      "key": "statistics/NormalDist.from_samples",
+      "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+      "expected": "data",
+      "before": "cls, data",
+      "after": "data",
+      "passed": true
+    },
+    {
+      "key": "functools/lru_cache",
+      "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+      "expected": "(none)",
+      "before": "maxsize, typed",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "functools/update_wrapper",
+      "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+      "expected": "wrapper, wrapped",
+      "before": "wrapper, wrapped, assigned, updated",
+      "after": "wrapper, wrapped",
+      "passed": true
+    },
+    {
+      "key": "functools/wraps",
+      "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+      "expected": "wrapped",
+      "before": "wrapped, assigned, updated",
+      "after": "wrapped",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/assess",
+      "question": "Callable type: function\nSignature: assess(results, reference)",
+      "expected": "results, reference",
+      "before": "results, reference",
+      "after": "results, reference",
+      "passed": true
+    },
+    {
+      "key": "text/wrap",
+      "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+      "expected": "text",
+      "before": "text",
+      "after": "text",
+      "passed": true
+    },
+    {
+      "key": "text/fill",
+      "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+      "expected": "text",
+      "before": "text",
+      "after": "text",
+      "passed": true
+    },
+    {
+      "key": "statistics/mean",
+      "question": "Callable type: function\nSignature: mean(data)",
+      "expected": "data",
+      "before": "data",
+      "after": "data",
+      "passed": true
+    },
+    {
+      "key": "statistics/quantiles",
+      "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+      "expected": "data",
+      "before": "data",
+      "after": "(none)",
+      "passed": false
+    }
+  ],
+  "hold": [
+    {
+      "key": "random/Random.sample",
+      "question": "Callable type: bound method\nSignature: sample(self, population, k, *, counts=None)",
+      "expected": "population, k",
+      "before": "self, population, k",
+      "after": "population, k",
+      "passed": true
+    },
+    {
+      "key": "random/Random.randrange",
+      "question": "Callable type: bound method\nSignature: randrange(self, start, stop=None, step=_ONE)",
+      "expected": "start",
+      "before": "self, start, stop, step",
+      "after": "start, stop, step",
+      "passed": false
+    },
+    {
+      "key": "random/Random.uniform",
+      "question": "Callable type: bound method\nSignature: uniform(self, a, b)",
+      "expected": "a, b",
+      "before": "self, a, b",
+      "after": "a, b",
+      "passed": true
+    },
+    {
+      "key": "random/Random.choices",
+      "question": "Callable type: bound method\nSignature: choices(self, population, weights=None, *, cum_weights=None, k=1)",
+      "expected": "population",
+      "before": "self, population, weights, cum_weights, k",
+      "after": "population, k",
+      "passed": false
+    },
+    {
+      "key": "pathlib/Path.read_text",
+      "question": "Callable type: bound method\nSignature: read_text(self, encoding=None, errors=None)",
+      "expected": "(none)",
+      "before": "self, encoding, errors",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "pathlib/Path.write_text",
+      "question": "Callable type: bound method\nSignature: write_text(self, data, encoding=None, errors=None, newline=None)",
+      "expected": "data",
+      "before": "self, data",
+      "after": "self, data",
+      "passed": false
+    },
+    {
+      "key": "pathlib/Path.mkdir",
+      "question": "Callable type: bound method\nSignature: mkdir(self, mode=511, parents=False, exist_ok=False)",
+      "expected": "(none)",
+      "before": "self",
+      "after": "self",
+      "passed": false
+    }
+  ],
+  "twins": [
+    {
+      "key": "DARWIN/run/optional",
+      "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/run/required",
+      "question": "Callable type: function\nSignature: run(policy, *, revision)",
+      "expected": "policy, revision",
+      "before": "policy",
+      "after": "policy",
+      "passed": false
+    },
+    {
+      "key": "DARWIN/run/boundary",
+      "question": "Callable type: function\nSignature: edge(*, option=None)",
+      "expected": "(none)",
+      "before": "(option)",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/run/distractor",
+      "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/run/minimal",
+      "question": "Callable type: function\nSignature: run_(policy)",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/run/format",
+      "question": "Callable type: function\nSignature: run(\n    policy\n)",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/optional",
+      "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+      "expected": "(none)",
+      "before": "none",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/required",
+      "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+      "expected": "revision",
+      "before": "none",
+      "after": "revision",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/boundary",
+      "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+      "expected": "(none)",
+      "before": "none",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/distractor",
+      "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+      "expected": "(none)",
+      "before": "(none)",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/minimal",
+      "question": "Callable type: bound method\nSignature: test_budget_(self)",
+      "expected": "(none)",
+      "before": "(self),",
+      "after": "(none)",
+      "passed": true
+    },
+    {
+      "key": "DARWIN/Checks.test_budget/format",
+      "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+      "expected": "(none)",
+      "before": "self",
+      "after": "(none)",
+      "passed": true
+    }
+  ]
+}

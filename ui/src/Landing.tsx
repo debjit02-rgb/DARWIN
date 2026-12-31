@@ -267,7 +267,7 @@ export function Landing({
             Launch lab ↗
           </a>
           <a className="link modelLink" href="#/lab/models">
-            View the recorded Qwen trial ↗
+            Explore the Qwen study ↗
           </a>
         </div>
         <Protocol />
@@ -332,7 +332,7 @@ export function Protocol() {
         ],
         [
           "Limits",
-          "The public experiments change policy flags. Model runs shows a separate recorded Qwen trial. These are development exercises. Official Track 03 scores and hosted traces are unavailable.",
+          "The public experiments change policy flags. Model runs shows a recorded six-strategy Qwen comparison. These are development exercises. Official Track 03 scores and hosted traces are unavailable.",
         ],
       ].map(([h, p], i) => (
         <details key={h} open={i === 0}>
