@@ -1,34 +1,24 @@
-# DARWIN frontend handoff
+# DARWIN release tracker · December 31, 2026
 
-**Start here.** In the extracted DARWIN folder run `python3 workbench.py` and open [the local app](http://127.0.0.1:8765/). Use Python 3.12 or newer with standard library sources. Exact match needs no keys or extra packages. Stop with Control+C. Opening DARWIN.html directly provides a replay edition. Use the Python server to make new measurements.
+Start with [README](README.md), [study](BENCHMARK.md), [requirements](COMPLIANCE.md), [demo materials](JUDGES.md) and [operations](DEPLOY.md). BRAIN.md and V2.md are historical notes. Before changing code, fetch main and check Render's running commit. Never replace newer work with an older local folder.
 
-## Review path
+## Completed and verified
 
-1. Run Demo plays the 90-second synthetic walkthrough. Pause to change a twin. Compare Duplicate with Veto while testing Drops Veto. A score of 6/7 masks the newly broken veto. Distinct and Green gets 7/7.
-2. Launch Lab opens the separate bounded search. Under Experiments, select Synthetic approvals, 256 and Exact match. Run it, then inspect V10. It beats V00 on total passes but fails both mandatory checks. The ledger identifies the first failing ancestor on each path.
-3. Inspect V08 in Lineage. Compare its three flags with the parent. Champion shows the reserved comparison and the effect of removing each flag. Download the report and flags together. Policy JSON requires the corresponding adapter.
-4. Switch to Python signatures with 64 calls to see a smaller search. The measured result depends on installed Python sources. Six packaged runs remain available after refresh. New runs are held in memory until refresh.
+- Public GitHub checkpoint checkpoint/pre-benchmark-da36cd2 preserves the pre-study build. [Earlier snapshot](https://github.com/debjit02-rgb/DARWIN/archive/da36cd2c755920d0f8cf7bba30d9c6128265488d.zip) · [Current source ZIP](https://github.com/debjit02-rgb/DARWIN/archive/refs/heads/main.zip)
+- Two six-arm internal comparisons and a separate follow-up with new reserved families. The candidates improved some measurements, yet none earned promotion. Do not present these as official results.
+- Public paired evidence, mutation history, failure analysis, measured attribution and export. The default model study is a replay. The public deterministic lab runs on demand. The hosted Gemini workspace remains private.
+- Real pre-release Gemini trial completed 19 calls and reloaded from history. Its twin failed. No automatic retries and no changes to billing.
+- [GitHub integration run](https://github.com/debjit02-rgb/DARWIN/actions/runs/53011792998) passed 35 Django/engine tests on PostgreSQL and 24 standalone Python tests. Local Vite build and 14 frontend tests passed. Earlier failures exposed worker imports and timestamp precision. Both were fixed. Automated inference uses test doubles. The PostgreSQL job includes an isolated save-and-restore test. No production backup was created.
+- Separate real Qwen inference and local Future AGI metric replay are in the evidence archive. The study uses a different search protocol from the live worker. The ablation does not establish a memory advantage.
 
-## What changed
+## Deployment and open checks
 
-The project began from the 31 December handoff. Its Python sources matched GitHub main at 9dca607 apart from a trailing blank line in darwin.py.
+Render auto-deploy was off. Use the free darwin-agent-lab service, manual deploy of a specific tested commit, then check migrations, worker startup, /healthz, the public model route and authenticated history. The deployment record in the owner conversation identifies the exact revision and production checks. Keep the earlier checkpoint for rollback. Do not overwrite the database during rollback.
 
-| Area | Files and behavior |
-| --- | --- |
-| Controller | workbench.py still binds only to 127.0.0.1. It serves the bundled app at / and preserves /classic. POST /run accepts the original allowlisted arguments. The response adds per-candidate development answers and prediction timing, run timing, runtime version, gene names and case metadata. No Python source is sent. |
-| Evaluation | darwin.py and evolve.py are unchanged. The original demo and the search use different cases. Generation is ancestry depth. The chart follows evaluation order, which can revisit earlier generations. |
-| Interface | ui/src/main.tsx handles hash routing, session history and commands. Landing, Orbit, Experiments, Lineage and Analysis contain the views. model.ts defines the API and evidence helpers. style.css holds the visual system. Geist and Geist Mono are bundled under the SIL Open Font License. |
-| Packaging | build.py compiles the React and TypeScript sources using Vite, executes the fixtures and embeds assets, licenses and recordings in DARWIN.html. The HTML is the runtime served by Python. Rebuild after source changes. |
-| Verification | test_lab.py, ui/tests/model.mjs and screenshots/ cover the API, evidence transformations and selected Chrome views. README.md covers setup and commands. |
+## Blocked and remaining
 
-## Verification and limits
-
-- Python 3.14.3 passed 20 tests, including the original 15. Node 26.7 passed eight tests. Strict TypeScript, production build and Prettier checks passed. No dedicated lint configuration was supplied.
-- Chrome rendered the landing page and overview at 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels without document overflow. All twelve lab views were opened on desktop and at 390. Checks included local exact-match runs, empty results, keyboard navigation, replay steps, veto evidence, genome preview, lineage filtering and zoom, regression sorting, autopsy and both champion downloads. No console errors were observed during these checks. The primary reference was inspected on desktop and mobile. The screenshots show the landing page, expanded orbit, mobile hero and recorded dashboard.
-- The downloadable HTML was exercised through the Python server. Direct file navigation was unavailable to browser automation. API error paths were tested in memory. No physical mobile devices, Lighthouse scores, sustained frame rates, full assistive technology audit or exhaustive interaction matrix were verified. Registry access was unavailable, so the build used cached packages. A clean online npm install remains unverified.
-- The Future AGI SDK was not installed in this runtime. The included historical evidence is for local Equals only. No official agent, practice suite, hosted traces or official results are included. No visitor interaction launches a paid evaluation.
-- The server returns complete runs. Playback and pause operate on evidence. There is no live stream, cancellation, durable history, editable production agent, automatic learning, standalone champion binary, or token and monetary accounting. The inspector previews tested flag sets. Rollbacks compare previously evaluated subsets. Missing subsets remain untested.
-
-## Next integration
-
-Obtain the official starter, practice suite and permitted changes. Run the unchanged baseline first. Add a trusted adapter behind the existing allowlist and validate split isolation and scoring before exposing it in the lab. Keep restricted data outside the generated HTML. Reassess generalization on new, uninspected families before making any performance claim.
+1. Obtain authorized Track 03 resources and rules. The current importer accepts normalized paired outcomes only. Confirm official configuration permissions and scoring before integration.
+2. Confirm pre-December 15 work with the owner. Record an approved video and collect genuine hosted trace and evaluation screenshots if available. Do not submit, publish or post without final approval.
+3. Improve keyword-only handling without regressing correct functions. Repeat with fresh cases. Test memory on many independent failures and compare at matched spend.
+4. Before the reported January 30 database expiry, make an off-service private snapshot and rehearse restoration using DEPLOY.md. Never commit archives or credentials.
+5. Use a clean checkout for new tests. Run the README test commands. Rebuild DARWIN.html whenever the UI changes. The signed-in private tab should not be refreshed until its work is saved.

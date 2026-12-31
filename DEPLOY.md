@@ -27,3 +27,28 @@ Existing services may keep their dashboard configuration when render.yaml change
     cd ui && npm test
 
 Django tests require a database role with permission to create a test database. They use stand-ins for inference. No tests send real model requests.
+
+## Backup and recovery
+
+The current free database has a reported expiry of January 30, 2027. Verify this in Render and save a private copy well before expiry. No scheduled backup is assumed. Stop new submissions, wait for the queue to drain and use a trusted local machine with the database connection supplied privately in the environment. Never put a connection URL in the repo, a browser build or a command history.
+
+    umask 077
+    python manage.py snapshot save ../darwin-private.snapshot
+
+The command locks both application tables briefly and refuses active jobs and existing output paths. It saves exact timestamps, histories, run IDs and results, with a SHA-256 checksum for accidental damage. It is not encrypted or authenticated. Keep it on encrypted storage, off Render, outside Git. Infrastructure settings and credentials require separate owner-managed recovery. This is an application backup only.
+
+To rehearse, point the environment at a new, empty PostgreSQL database, check the destination, keep workers stopped, and use only a trusted owner archive.
+
+    python manage.py migrate --noinput
+    python manage.py snapshot load ../darwin-private.snapshot
+    python manage.py check
+
+Verify printed counts and the newest completed run in history. Loading refuses populated tables or pending jobs. Restore is atomic. Only after verification point the app at the restored database and start the worker. The recovery test runs with disposable data, never production credentials.
+
+## Production review
+
+Gunicorn serves one instance with four threads. Private requests require the bearer secret on Render, unsafe requests also require Django CSRF, and validation bounds model names, rounds, twin count, body size and budgets. Hosted submissions take a PostgreSQL advisory transaction lock, reject overlapping jobs and limit starts to four per ten minutes. The provider has a 90-second timeout, fixed destination, disabled redirects and a 13-second minimum interval. A 429 fails that job without an automatic retry. Retry progress reads safely before creating any new run. Worker crashes trigger delayed restart. Interrupted hosted rows expire after three minutes without progress. A sleeping service can only run this cleanup on waking. Connections close between iterations. /healthz covers public HTTP only. /api/health checks PostgreSQL after authentication. A shared workspace key is appropriate only for a private demo. There is no per-user identity, guaranteed uptime, or provider-side billing verification.
+
+## External results
+
+After checking data-use rights, normalize externally scored outputs into one JSON object per line with exactly four fields. Use strings for id and family, and booleans for passed and critical. Run python -m backend.benchmark reference.jsonl candidate.jsonl. This local interchange format rejects invalid, duplicate and mismatched records and reports losses, critical outcomes and source hashes. It does not implement an unknown organizer protocol. No model or submitted agent is executed by the importer.
