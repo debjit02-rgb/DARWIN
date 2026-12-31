@@ -1,0 +1,240 @@
+{
+  "candidates": [
+    {
+      "id": 0,
+      "parents": [],
+      "policy": {
+        "guidance": "",
+        "verify": false
+      },
+      "evidence": [
+        {
+          "key": "DARWIN/run",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "policy",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/assess",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "results, reference",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/evolve",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "cases, genes, predict_fn",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/Checks.test_budget",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "(none)",
+          "passed": false
+        },
+        {
+          "key": "text/wrap",
+          "family": "text",
+          "actual": "none",
+          "expected": "text",
+          "passed": false
+        }
+      ],
+      "passed": 0,
+      "total": 5,
+      "families": [],
+      "eligible": true,
+      "blockers": [],
+      "wins": [],
+      "losses": []
+    },
+    {
+      "id": 1,
+      "parents": [
+        0
+      ],
+      "policy": {
+        "guidance": "Use the provided function signatures to identify the required argument names in declaration order. Ensure to check for any mandatory parameters in the function definitions.",
+        "verify": false
+      },
+      "evidence": [
+        {
+          "key": "DARWIN/run",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "policy",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/assess",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "results, reference",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/evolve",
+          "family": "DARWIN",
+          "actual": "required argument names: cases, genes, predict_fn, budget",
+          "expected": "cases, genes, predict_fn",
+          "passed": false
+        },
+        {
+          "key": "DARWIN/Checks.test_budget",
+          "family": "DARWIN",
+          "actual": "none",
+          "expected": "(none)",
+          "passed": false
+        },
+        {
+          "key": "text/wrap",
+          "family": "text",
+          "actual": "none",
+          "expected": "text",
+          "passed": false
+        }
+      ],
+      "passed": 0,
+      "total": 5,
+      "families": [],
+      "eligible": true,
+      "blockers": [],
+      "wins": [],
+      "losses": []
+    }
+  ],
+  "selected": 0,
+  "rejected": [],
+  "reserved": {
+    "baseline": 0,
+    "selected": 0,
+    "total": 2,
+    "losses": [],
+    "before": [
+      {
+        "key": "random/Random.sample",
+        "family": "random",
+        "actual": "none",
+        "expected": "population, k",
+        "passed": false
+      },
+      {
+        "key": "pathlib/Path.read_text",
+        "family": "pathlib",
+        "actual": "none",
+        "expected": "(none)",
+        "passed": false
+      }
+    ],
+    "after": [
+      {
+        "key": "random/Random.sample",
+        "family": "random",
+        "actual": "none",
+        "expected": "population, k",
+        "passed": false
+      },
+      {
+        "key": "pathlib/Path.read_text",
+        "family": "pathlib",
+        "actual": "none",
+        "expected": "(none)",
+        "passed": false
+      }
+    ]
+  },
+  "calls": 19,
+  "budget": 19,
+  "suite_hash": "0e191dc335b99dbb6b428f73f438bff6a470aa0766476aa7a9a32bcdd4967d3a",
+  "stop_reason": "round_limit",
+  "elapsed_seconds": 35.181,
+  "autopsy": [
+    {
+      "id": 0,
+      "comparisons": [],
+      "errors": {
+        "other": 4,
+        "extra": 1
+      }
+    },
+    {
+      "id": 1,
+      "comparisons": [
+        {
+          "parent": 0,
+          "fixed": [],
+          "broken": [],
+          "changed_fields": [
+            "guidance"
+          ]
+        }
+      ],
+      "errors": {
+        "other": 4,
+        "extra": 1
+      }
+    }
+  ],
+  "stress": {
+    "pairs": 1,
+    "evidence": [
+      {
+        "source": "DARWIN/run",
+        "family": "DARWIN",
+        "baseline": {
+          "original": false,
+          "twins": [
+            {
+              "key": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "none",
+              "expected": "policy",
+              "passed": false
+            },
+            {
+              "key": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "none",
+              "expected": "policy, revision",
+              "passed": false
+            }
+          ],
+          "passed": false
+        },
+        "selected": {
+          "original": false,
+          "twins": [
+            {
+              "key": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "none",
+              "expected": "policy",
+              "passed": false
+            },
+            {
+              "key": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "none",
+              "expected": "policy, revision",
+              "passed": false
+            }
+          ],
+          "passed": false
+        }
+      }
+    ],
+    "baseline": 0,
+    "selected": 0,
+    "losses": []
+  },
+  "model": "qwen3:0.6b",
+  "runtime": "node-llama-cpp CPU 3.22.5, thinking off, exact match, development smoke test",
+  "export_blockers": [
+    "Original policy retained",
+    "Unresolved stress cases"
+  ]
+}

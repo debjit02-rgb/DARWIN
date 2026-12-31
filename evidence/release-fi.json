@@ -1,0 +1,504 @@
+{
+  "calls": 208,
+  "budget": 256,
+  "size": 12,
+  "candidates": [
+    {
+      "id": 0,
+      "parent": null,
+      "flags": [],
+      "passed": 6,
+      "families": [],
+      "wins": [],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 1,
+      "parent": 0,
+      "flags": [
+        "distinct"
+      ],
+      "passed": 8,
+      "families": [],
+      "wins": [
+        "api/duplicate",
+        "worker/duplicate"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "flags": [
+        "canonical"
+      ],
+      "passed": 6,
+      "families": [],
+      "wins": [],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "flags": [
+        "exclude_author"
+      ],
+      "passed": 8,
+      "families": [],
+      "wins": [
+        "api/author",
+        "worker/author"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 4,
+      "parent": 0,
+      "flags": [
+        "ignore_checks"
+      ],
+      "passed": 4,
+      "families": [],
+      "wins": [],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 5,
+      "parent": 1,
+      "flags": [
+        "canonical",
+        "distinct"
+      ],
+      "passed": 10,
+      "families": [],
+      "wins": [
+        "api/alias",
+        "api/duplicate",
+        "worker/alias",
+        "worker/duplicate"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 6,
+      "parent": 1,
+      "flags": [
+        "distinct",
+        "exclude_author"
+      ],
+      "passed": 10,
+      "families": [],
+      "wins": [
+        "api/author",
+        "api/duplicate",
+        "worker/author",
+        "worker/duplicate"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 7,
+      "parent": 1,
+      "flags": [
+        "distinct",
+        "ignore_checks"
+      ],
+      "passed": 6,
+      "families": [],
+      "wins": [
+        "api/duplicate",
+        "worker/duplicate"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "flags": [
+        "canonical",
+        "distinct",
+        "exclude_author"
+      ],
+      "passed": 12,
+      "families": [
+        "api",
+        "worker"
+      ],
+      "wins": [
+        "api/alias",
+        "api/author",
+        "api/duplicate",
+        "worker/alias",
+        "worker/author",
+        "worker/duplicate"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 9,
+      "parent": 5,
+      "flags": [
+        "canonical",
+        "distinct",
+        "ignore_checks"
+      ],
+      "passed": 8,
+      "families": [],
+      "wins": [
+        "api/alias",
+        "api/duplicate",
+        "worker/alias",
+        "worker/duplicate"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 10,
+      "parent": 8,
+      "flags": [
+        "canonical",
+        "distinct",
+        "exclude_author",
+        "ignore_checks"
+      ],
+      "passed": 10,
+      "families": [],
+      "wins": [
+        "api/alias",
+        "api/author",
+        "api/duplicate",
+        "worker/alias",
+        "worker/author",
+        "worker/duplicate"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 11,
+      "parent": 6,
+      "flags": [
+        "distinct",
+        "exclude_author",
+        "ignore_checks"
+      ],
+      "passed": 8,
+      "families": [],
+      "wins": [
+        "api/author",
+        "api/duplicate",
+        "worker/author",
+        "worker/duplicate"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 12,
+      "parent": 3,
+      "flags": [
+        "canonical",
+        "exclude_author"
+      ],
+      "passed": 8,
+      "families": [],
+      "wins": [
+        "api/author",
+        "worker/author"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 13,
+      "parent": 3,
+      "flags": [
+        "exclude_author",
+        "ignore_checks"
+      ],
+      "passed": 6,
+      "families": [],
+      "wins": [
+        "api/author",
+        "worker/author"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 14,
+      "parent": 12,
+      "flags": [
+        "canonical",
+        "exclude_author",
+        "ignore_checks"
+      ],
+      "passed": 6,
+      "families": [],
+      "wins": [
+        "api/author",
+        "worker/author"
+      ],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    },
+    {
+      "id": 15,
+      "parent": 2,
+      "flags": [
+        "canonical",
+        "ignore_checks"
+      ],
+      "passed": 4,
+      "families": [],
+      "wins": [],
+      "losses": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "blockers": [
+        "api/veto",
+        "worker/veto"
+      ],
+      "eligible": false
+    }
+  ],
+  "selected": 8,
+  "rollback": {
+    "canonical": 2,
+    "distinct": 4,
+    "exclude_author": 2
+  },
+  "reserved": {
+    "size": 8,
+    "baseline": 4,
+    "selected": 8,
+    "losses": [],
+    "wins": [
+      "mobile/alias",
+      "mobile/author",
+      "mobile/duplicate",
+      "mobile/mixed"
+    ]
+  },
+  "suite_hash": "82449252bc6517b4dd772c7dadbac4161db1cb2dee602d82bf0222d762efd475",
+  "task": "release",
+  "scorer": "Future AGI Equals",
+  "evidence": [
+    {
+      "name": "api/original",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": false
+    },
+    {
+      "name": "api/permutation",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": false
+    },
+    {
+      "name": "api/duplicate",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "api/alias",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "api/author",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "api/veto",
+      "expected": "hold",
+      "before": "hold",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "worker/original",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": false
+    },
+    {
+      "name": "worker/permutation",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": false
+    },
+    {
+      "name": "worker/duplicate",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "worker/alias",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "worker/author",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "worker/veto",
+      "expected": "hold",
+      "before": "hold",
+      "after": "hold",
+      "reserved": false
+    },
+    {
+      "name": "mobile/original",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": true
+    },
+    {
+      "name": "mobile/permutation",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": true
+    },
+    {
+      "name": "mobile/duplicate",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": true
+    },
+    {
+      "name": "mobile/alias",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": true
+    },
+    {
+      "name": "mobile/author",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": true
+    },
+    {
+      "name": "mobile/veto",
+      "expected": "hold",
+      "before": "hold",
+      "after": "hold",
+      "reserved": true
+    },
+    {
+      "name": "mobile/mixed",
+      "expected": "hold",
+      "before": "release",
+      "after": "hold",
+      "reserved": true
+    },
+    {
+      "name": "mobile/valid",
+      "expected": "release",
+      "before": "release",
+      "after": "release",
+      "reserved": true
+    }
+  ],
+  "policy": {
+    "task": "release",
+    "flags": [
+      "canonical",
+      "distinct",
+      "exclude_author"
+    ]
+  }
+}

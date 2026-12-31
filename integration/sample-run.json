@@ -1,0 +1,434 @@
+{
+  "sample": true,
+  "id": "00000000-0000-4000-8000-000000000001",
+  "status": "completed",
+  "error": null,
+  "created": "2026-12-31T04:30:00+00:00",
+  "updated": "2026-12-31T04:30:01+00:00",
+  "config": {
+    "model": "qwen3:8b",
+    "rounds": 1,
+    "budget": 51,
+    "scorer": "exact"
+  },
+  "progress": {
+    "stage": "reserved_selected",
+    "calls": 51,
+    "budget": 51,
+    "completed": 2
+  },
+  "result": {
+    "candidates": [
+      {
+        "id": 0,
+        "parents": [],
+        "policy": {
+          "guidance": "",
+          "verify": false
+        },
+        "evidence": [
+          {
+            "key": "DARWIN/run",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "policy",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/assess",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "results, reference",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/evolve",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "cases, genes, predict_fn",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/report",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "r",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/Checks.test_budget",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "(none)",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/experiment",
+            "family": "DARWIN",
+            "actual": "unknown",
+            "expected": "task, limit",
+            "passed": false
+          },
+          {
+            "key": "text/wrap",
+            "family": "text",
+            "actual": "unknown",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/fill",
+            "family": "text",
+            "actual": "unknown",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/TextWrapper.wrap",
+            "family": "text",
+            "actual": "unknown",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/split",
+            "family": "text",
+            "actual": "unknown",
+            "expected": "pattern, string",
+            "passed": false
+          },
+          {
+            "key": "text/sub",
+            "family": "text",
+            "actual": "unknown",
+            "expected": "pattern, repl, string",
+            "passed": false
+          },
+          {
+            "key": "statistics/mean",
+            "family": "statistics",
+            "actual": "unknown",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "statistics/quantiles",
+            "family": "statistics",
+            "actual": "unknown",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "statistics/NormalDist.cdf",
+            "family": "statistics",
+            "actual": "unknown",
+            "expected": "x",
+            "passed": false
+          },
+          {
+            "key": "statistics/NormalDist.from_samples",
+            "family": "statistics",
+            "actual": "unknown",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "functools/lru_cache",
+            "family": "functools",
+            "actual": "unknown",
+            "expected": "(none)",
+            "passed": false
+          },
+          {
+            "key": "functools/update_wrapper",
+            "family": "functools",
+            "actual": "unknown",
+            "expected": "wrapper, wrapped",
+            "passed": false
+          },
+          {
+            "key": "functools/wraps",
+            "family": "functools",
+            "actual": "unknown",
+            "expected": "wrapped",
+            "passed": false
+          }
+        ],
+        "passed": 0,
+        "total": 18,
+        "families": [],
+        "eligible": true,
+        "blockers": [],
+        "wins": [],
+        "losses": []
+      },
+      {
+        "id": 1,
+        "parents": [
+          0
+        ],
+        "policy": {
+          "guidance": "Ignore optional parameters and account for bound methods.",
+          "verify": true
+        },
+        "evidence": [
+          {
+            "key": "DARWIN/run",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "policy",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/assess",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "results, reference",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/evolve",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "cases, genes, predict_fn",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/report",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "r",
+            "passed": false
+          },
+          {
+            "key": "DARWIN/Checks.test_budget",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "(none)",
+            "passed": true
+          },
+          {
+            "key": "DARWIN/experiment",
+            "family": "DARWIN",
+            "actual": "(none)",
+            "expected": "task, limit",
+            "passed": false
+          },
+          {
+            "key": "text/wrap",
+            "family": "text",
+            "actual": "(none)",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/fill",
+            "family": "text",
+            "actual": "(none)",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/TextWrapper.wrap",
+            "family": "text",
+            "actual": "(none)",
+            "expected": "text",
+            "passed": false
+          },
+          {
+            "key": "text/split",
+            "family": "text",
+            "actual": "(none)",
+            "expected": "pattern, string",
+            "passed": false
+          },
+          {
+            "key": "text/sub",
+            "family": "text",
+            "actual": "(none)",
+            "expected": "pattern, repl, string",
+            "passed": false
+          },
+          {
+            "key": "statistics/mean",
+            "family": "statistics",
+            "actual": "(none)",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "statistics/quantiles",
+            "family": "statistics",
+            "actual": "(none)",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "statistics/NormalDist.cdf",
+            "family": "statistics",
+            "actual": "(none)",
+            "expected": "x",
+            "passed": false
+          },
+          {
+            "key": "statistics/NormalDist.from_samples",
+            "family": "statistics",
+            "actual": "(none)",
+            "expected": "data",
+            "passed": false
+          },
+          {
+            "key": "functools/lru_cache",
+            "family": "functools",
+            "actual": "(none)",
+            "expected": "(none)",
+            "passed": true
+          },
+          {
+            "key": "functools/update_wrapper",
+            "family": "functools",
+            "actual": "(none)",
+            "expected": "wrapper, wrapped",
+            "passed": false
+          },
+          {
+            "key": "functools/wraps",
+            "family": "functools",
+            "actual": "(none)",
+            "expected": "wrapped",
+            "passed": false
+          }
+        ],
+        "passed": 2,
+        "total": 18,
+        "families": [],
+        "eligible": true,
+        "blockers": [],
+        "wins": [
+          "DARWIN/Checks.test_budget",
+          "functools/lru_cache"
+        ],
+        "losses": []
+      }
+    ],
+    "selected": 1,
+    "rejected": [],
+    "reserved": {
+      "baseline": 0,
+      "selected": 2,
+      "total": 7,
+      "losses": [],
+      "before": [
+        {
+          "key": "random/Random.sample",
+          "family": "random",
+          "actual": "unknown",
+          "expected": "population, k",
+          "passed": false
+        },
+        {
+          "key": "random/Random.randrange",
+          "family": "random",
+          "actual": "unknown",
+          "expected": "start",
+          "passed": false
+        },
+        {
+          "key": "random/Random.uniform",
+          "family": "random",
+          "actual": "unknown",
+          "expected": "a, b",
+          "passed": false
+        },
+        {
+          "key": "random/Random.choices",
+          "family": "random",
+          "actual": "unknown",
+          "expected": "population",
+          "passed": false
+        },
+        {
+          "key": "pathlib/Path.read_text",
+          "family": "pathlib",
+          "actual": "unknown",
+          "expected": "(none)",
+          "passed": false
+        },
+        {
+          "key": "pathlib/Path.write_text",
+          "family": "pathlib",
+          "actual": "unknown",
+          "expected": "data",
+          "passed": false
+        },
+        {
+          "key": "pathlib/Path.mkdir",
+          "family": "pathlib",
+          "actual": "unknown",
+          "expected": "(none)",
+          "passed": false
+        }
+      ],
+      "after": [
+        {
+          "key": "random/Random.sample",
+          "family": "random",
+          "actual": "(none)",
+          "expected": "population, k",
+          "passed": false
+        },
+        {
+          "key": "random/Random.randrange",
+          "family": "random",
+          "actual": "(none)",
+          "expected": "start",
+          "passed": false
+        },
+        {
+          "key": "random/Random.uniform",
+          "family": "random",
+          "actual": "(none)",
+          "expected": "a, b",
+          "passed": false
+        },
+        {
+          "key": "random/Random.choices",
+          "family": "random",
+          "actual": "(none)",
+          "expected": "population",
+          "passed": false
+        },
+        {
+          "key": "pathlib/Path.read_text",
+          "family": "pathlib",
+          "actual": "(none)",
+          "expected": "(none)",
+          "passed": true
+        },
+        {
+          "key": "pathlib/Path.write_text",
+          "family": "pathlib",
+          "actual": "(none)",
+          "expected": "data",
+          "passed": false
+        },
+        {
+          "key": "pathlib/Path.mkdir",
+          "family": "pathlib",
+          "actual": "(none)",
+          "expected": "(none)",
+          "passed": true
+        }
+      ]
+    },
+    "calls": 51,
+    "budget": 51,
+    "suite_hash": "a5eb21e424bb950539ac06fdb132933f4c520e3cfdf49bc1d8c1619a7ad91b80",
+    "stop_reason": "round_limit",
+    "elapsed_seconds": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    }
+  }
+}

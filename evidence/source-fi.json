@@ -1,0 +1,399 @@
+{
+  "calls": 158,
+  "budget": 256,
+  "size": 18,
+  "candidates": [
+    {
+      "id": 0,
+      "parent": null,
+      "flags": [],
+      "passed": 5,
+      "families": [],
+      "wins": [],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 1,
+      "parent": 0,
+      "flags": [
+        "defaults"
+      ],
+      "passed": 13,
+      "families": [
+        "functools"
+      ],
+      "wins": [
+        "DARWIN/evolve",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "text/fill",
+        "text/split",
+        "text/sub",
+        "text/wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "flags": [
+        "bound"
+      ],
+      "passed": 9,
+      "families": [
+        "statistics"
+      ],
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "flags": [
+        "keyword_only"
+      ],
+      "passed": 6,
+      "families": [],
+      "wins": [
+        "DARWIN/experiment"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 4,
+      "parent": 1,
+      "flags": [
+        "bound",
+        "defaults"
+      ],
+      "passed": 17,
+      "families": [
+        "functools",
+        "statistics",
+        "text"
+      ],
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/evolve",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap",
+        "text/fill",
+        "text/split",
+        "text/sub",
+        "text/wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 5,
+      "parent": 1,
+      "flags": [
+        "defaults",
+        "keyword_only"
+      ],
+      "passed": 14,
+      "families": [
+        "functools"
+      ],
+      "wins": [
+        "DARWIN/evolve",
+        "DARWIN/experiment",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "text/fill",
+        "text/split",
+        "text/sub",
+        "text/wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 6,
+      "parent": 4,
+      "flags": [
+        "bound",
+        "defaults",
+        "keyword_only"
+      ],
+      "passed": 18,
+      "families": [
+        "DARWIN",
+        "functools",
+        "statistics",
+        "text"
+      ],
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/evolve",
+        "DARWIN/experiment",
+        "functools/lru_cache",
+        "functools/update_wrapper",
+        "functools/wraps",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap",
+        "text/fill",
+        "text/split",
+        "text/sub",
+        "text/wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "flags": [
+        "bound",
+        "keyword_only"
+      ],
+      "passed": 10,
+      "families": [
+        "statistics"
+      ],
+      "wins": [
+        "DARWIN/Checks.test_budget",
+        "DARWIN/experiment",
+        "statistics/NormalDist.cdf",
+        "statistics/NormalDist.from_samples",
+        "text/TextWrapper.wrap"
+      ],
+      "losses": [],
+      "blockers": [],
+      "eligible": true
+    }
+  ],
+  "selected": 6,
+  "rollback": {
+    "bound": 4,
+    "defaults": 8,
+    "keyword_only": 1
+  },
+  "reserved": {
+    "size": 7,
+    "baseline": 0,
+    "selected": 7,
+    "losses": [],
+    "wins": [
+      "pathlib/Path.mkdir",
+      "pathlib/Path.read_text",
+      "pathlib/Path.write_text",
+      "random/Random.choices",
+      "random/Random.randrange",
+      "random/Random.sample",
+      "random/Random.uniform"
+    ]
+  },
+  "suite_hash": "f95df0c338f889862c29c74da8472f6bd863c993f6484495bfdf5c2ee07993d3",
+  "task": "source",
+  "scorer": "Future AGI Equals",
+  "evidence": [
+    {
+      "name": "DARWIN/run",
+      "expected": "policy",
+      "before": "policy",
+      "after": "policy",
+      "reserved": false
+    },
+    {
+      "name": "DARWIN/assess",
+      "expected": "results, reference",
+      "before": "results, reference",
+      "after": "results, reference",
+      "reserved": false
+    },
+    {
+      "name": "DARWIN/evolve",
+      "expected": "cases, genes, predict_fn",
+      "before": "cases, genes, predict_fn, budget, score",
+      "after": "cases, genes, predict_fn",
+      "reserved": false
+    },
+    {
+      "name": "DARWIN/report",
+      "expected": "r",
+      "before": "r",
+      "after": "r",
+      "reserved": false
+    },
+    {
+      "name": "DARWIN/Checks.test_budget",
+      "expected": "(none)",
+      "before": "self",
+      "after": "(none)",
+      "reserved": false
+    },
+    {
+      "name": "DARWIN/experiment",
+      "expected": "task, limit",
+      "before": "task",
+      "after": "task, limit",
+      "reserved": false
+    },
+    {
+      "name": "text/wrap",
+      "expected": "text",
+      "before": "text, width",
+      "after": "text",
+      "reserved": false
+    },
+    {
+      "name": "text/fill",
+      "expected": "text",
+      "before": "text, width",
+      "after": "text",
+      "reserved": false
+    },
+    {
+      "name": "text/TextWrapper.wrap",
+      "expected": "text",
+      "before": "self, text",
+      "after": "text",
+      "reserved": false
+    },
+    {
+      "name": "text/split",
+      "expected": "pattern, string",
+      "before": "pattern, string, maxsplit, flags",
+      "after": "pattern, string",
+      "reserved": false
+    },
+    {
+      "name": "text/sub",
+      "expected": "pattern, repl, string",
+      "before": "pattern, repl, string, count, flags",
+      "after": "pattern, repl, string",
+      "reserved": false
+    },
+    {
+      "name": "statistics/mean",
+      "expected": "data",
+      "before": "data",
+      "after": "data",
+      "reserved": false
+    },
+    {
+      "name": "statistics/quantiles",
+      "expected": "data",
+      "before": "data",
+      "after": "data",
+      "reserved": false
+    },
+    {
+      "name": "statistics/NormalDist.cdf",
+      "expected": "x",
+      "before": "self, x",
+      "after": "x",
+      "reserved": false
+    },
+    {
+      "name": "statistics/NormalDist.from_samples",
+      "expected": "data",
+      "before": "cls, data",
+      "after": "data",
+      "reserved": false
+    },
+    {
+      "name": "functools/lru_cache",
+      "expected": "(none)",
+      "before": "maxsize, typed",
+      "after": "(none)",
+      "reserved": false
+    },
+    {
+      "name": "functools/update_wrapper",
+      "expected": "wrapper, wrapped",
+      "before": "wrapper, wrapped, assigned, updated",
+      "after": "wrapper, wrapped",
+      "reserved": false
+    },
+    {
+      "name": "functools/wraps",
+      "expected": "wrapped",
+      "before": "wrapped, assigned, updated",
+      "after": "wrapped",
+      "reserved": false
+    },
+    {
+      "name": "random/Random.sample",
+      "expected": "population, k",
+      "before": "self, population, k",
+      "after": "population, k",
+      "reserved": true
+    },
+    {
+      "name": "random/Random.randrange",
+      "expected": "start",
+      "before": "self, start, stop, step",
+      "after": "start",
+      "reserved": true
+    },
+    {
+      "name": "random/Random.uniform",
+      "expected": "a, b",
+      "before": "self, a, b",
+      "after": "a, b",
+      "reserved": true
+    },
+    {
+      "name": "random/Random.choices",
+      "expected": "population",
+      "before": "self, population, weights",
+      "after": "population",
+      "reserved": true
+    },
+    {
+      "name": "pathlib/Path.read_text",
+      "expected": "(none)",
+      "before": "self, encoding, errors",
+      "after": "(none)",
+      "reserved": true
+    },
+    {
+      "name": "pathlib/Path.write_text",
+      "expected": "data",
+      "before": "self, data, encoding, errors, newline",
+      "after": "data",
+      "reserved": true
+    },
+    {
+      "name": "pathlib/Path.mkdir",
+      "expected": "(none)",
+      "before": "self, mode, parents, exist_ok",
+      "after": "(none)",
+      "reserved": true
+    }
+  ],
+  "policy": {
+    "task": "source",
+    "flags": [
+      "bound",
+      "defaults",
+      "keyword_only"
+    ]
+  }
+}

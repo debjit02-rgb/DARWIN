@@ -1,0 +1,107 @@
+import {useEffect, useState, useRef} from "react";
+import example from "./qwen-example.json";
+import {download} from "./model";
+
+type Result=typeof example
+type Run={id:string;created:string;status:string;config:{model:string};progress:{calls?:number;budget?:number;stage?:string};error:string|null;result?:Result|null;export_blockers?:string[]}
+type Health={models:string[];csrf:string;cloud?:boolean}
+const pretty=(s:string)=>s.replaceAll("_"," ");
+const msg=(e:unknown)=>e instanceof Error?e.message:"Request failed";
+
+export function ModelRuns({hosted}:{hosted:boolean}){
+ const [key,setKey]=useState(""), [health,setHealth]=useState<Health|null>(null),
+ [history,setHistory]=useState<Run[]>([]), [model,setModel]=useState(""),
+ [run,setRun]=useState<Run|null>(null), [busy,setBusy]=useState(false),
+ [error,setError]=useState(""), [rounds,setRounds]=useState(1), [pairs,setPairs]=useState(1);
+ const active=useRef(0);
+ const budget=(health?.cloud?9+6*rounds:32+19*rounds)+4*pairs;
+ const pending=run?.status==="running"||run?.status==="queued";
+ const r=run?run.result:example;
+ const selected=r?.candidates[r.selected];
+ async function api(path:string,body?:unknown,file?:string){
+  const res=await fetch("/api/"+path,{cache:"no-store",method:body?"POST":"GET",
+   headers:{...(key?{Authorization:"Bearer "+key}:{}),...(body?{"Content-Type":"application/json","X-CSRFToken":health?.csrf||""}:{})},
+   body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(15000)});
+  if(file&&res.ok){
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(await res.blob());a.download=file;a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000);return;
+  }
+  const data=await res.json().catch(()=>null);
+  if(!res.ok||!data)throw Error(data?.error||"Workspace unavailable. Start the Django API and check PostgreSQL.");
+  return data;
+ }
+ async function connect(){
+  setBusy(true);setError("");
+  try{
+   const h:Health=await api("health");
+   setHistory((await api("runs")).runs);setModel(h.models[0]||"");setHealth(h);
+  }catch(e){setError(msg(e))}finally{setBusy(false)}
+ }
+ async function select(id:string){
+  const n=++active.current;
+  setError("");
+  if(!id){setRun(null);return}
+  try{const data=await api("runs/"+id);if(n===active.current)setRun(data)}
+  catch(e){if(n===active.current)setError(msg(e))}
+ }
+ useEffect(()=>{
+  if(!pending||!run||error)return;
+  const timer=setTimeout(()=>void select(run.id),1800);
+  return ()=>clearTimeout(timer)
+ },[run,error]);
+ async function start(){
+  setBusy(true);setError("");active.current++;
+  try{
+   const data=await api("runs",{model,rounds,pairs,budget,scorer:"exact"});
+   setHistory([data,...history]);setRun(data);
+  }catch(e){setError(msg(e))}finally{setBusy(false)}
+ }
+ return <section className="brain">
+  <p>Compare language model instructions on Python signatures. Review regressions before exporting a policy.</p>
+  {!health?<form className="row tools" onSubmit={e=>{e.preventDefault();void connect()}}>
+   {hosted&&<label>Private workspace key<input type="password" value={key} required autoComplete="off" onChange={e=>setKey(e.target.value)}/></label>}
+   <button disabled={busy} className="solid">{busy?"Connecting…":hosted?"Unlock workspace":"Connect to Django"}</button>
+   <a className="link" href="#/lab/experiments">Public experiments ↗</a>
+  </form>:<>
+   <div className="row tools">
+    <label>Model<select value={model} onChange={e=>setModel(e.target.value)}>
+    {health.models.length?health.models.map(m=><option key={m}>{m}</option>):<option value="">No model available</option>}</select></label>
+    <label>Rounds<select value={rounds} onChange={e=>setRounds(+e.target.value)}>{[1,2,3,5].map(i=><option key={i}>{i}</option>)}</select></label>
+    <label>Twin pairs<select value={pairs} onChange={e=>setPairs(+e.target.value)}>{(health?.cloud?[0,1,2,3]:[0,1,2,3,6]).map(i=><option key={i}>{i}</option>)}</select></label>
+    <button className="solid" disabled={busy||pending||!model} onClick={start}>Run · ≤ {budget} calls</button>
+    <button onClick={connect} disabled={busy}>Refresh</button>
+   </div>
+   {health.cloud&&<p>Hosted trial · 5 development and 2 reserved cases. Requests send bundled Python signatures and model outputs to OpenRouter. Free limits apply.</p>}
+   {!model&&<p>{hosted?"Hosted inference is not configured.":"Start Ollama with a supported Qwen model, then refresh."}</p>}
+   <div className="row tools">
+    <label>Run history<select value={run?.id||""} onChange={e=>void select(e.target.value)}>
+     <option value="">Recorded Qwen trial</option>
+     {history.map(x=><option key={x.id} value={x.id}>{new Date(x.created).toLocaleString()} · {x.config.model}</option>)}
+    </select></label>
+    <button onClick={()=>{active.current++;setRun(null);setHealth(null);setKey("");setHistory([]);setError("")}}>Disconnect</button>
+   </div>
+  </>}
+  {error&&<p role="alert" className="bad">{error} {run&&<button onClick={()=>select(run.id)}>Retry</button>}</p>}
+  {run?<div className="line" role="status"><span>{run.config.model} / {run.status}</span>
+    <strong>{run.error|| (pending? (run.progress.stage?pretty(run.progress.stage)+" · "+run.progress.calls+" / "+run.progress.budget:"Waiting for worker"):run.result?.calls+" calls")}</strong></div>:
+    <div className="line"><span>Recorded · Qwen3 0.6B · CPU</span><strong>Local exercise / 19 calls</strong></div>}
+  {r&&selected&&<>
+   <div className="grid">
+    <article className="report"><small>Development</small><h2>{r.candidates[0].passed} → {selected.passed} / {selected.total}</h2></article>
+    <article className="report"><small>Reserved</small><h2>{r.reserved.baseline} → {r.reserved.selected} / {r.reserved.total}</h2></article>
+    <article className="report"><small>Twin groups passed</small><h2>{r.stress?.selected??0} / {r.stress?.pairs??0}</h2></article>
+   </div>
+   <h3>Selected instructions · V{r.selected}</h3>
+   <p>{selected.policy.guidance||"Original policy retained."}</p>
+   {(run?.export_blockers??example.export_blockers).map(reason=><p className="bad" key={reason}>Release blocked · {reason}</p>)}
+   {r.candidates.map(c=><details key={c.id}><summary>V{c.id} · {c.passed}/{c.total} correct · {c.losses.length} regressions</summary>
+    {c.evidence.map(e=><div className="line" key={e.key}><span>{e.key}<br/>Expected · {e.expected}</span><strong className={e.passed?"good":"bad"}>{e.actual}</strong></div>)}
+   </details>)}
+   <div className="row tools"><button onClick={()=>download(r,"model-run.json")}>Save evidence ↓</button>
+    {run&&<button onClick={()=>api("runs/"+run.id+"/policy",undefined,"policy.json").catch(e=>setError(msg(e)))}>Policy ↓</button>}
+    {run&&run.export_blockers?.length===0&&<button onClick={()=>api("runs/"+run.id+"/agent.zip",undefined,"agent.zip").catch(e=>setError(msg(e)))}>Export agent ↓</button>}
+   </div>
+  </>}
+ </section>
+}

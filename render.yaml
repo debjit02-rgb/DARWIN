@@ -5,5 +5,5 @@ services:
     plan: free
     region: singapore
     buildCommand: pip install -r requirements.txt && python -m unittest darwin evolve workbench test_lab test_hosted
-    startCommand: gunicorn hosted:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 30
+    startCommand: sh start.sh
     healthCheckPath: /healthz

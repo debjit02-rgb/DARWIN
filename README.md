@@ -1,5 +1,7 @@
 # DARWIN
 
+**Integrated build** · [Start Django, PostgreSQL and the React lab](DEPLOY.md). The Model runs screen separates recorded evidence from private live inference.
+
 **Change the agent. Challenge the fix. Keep what survives.**
 
 Future AGI Hacks · Problem 02, Engineering at enterprise scale · Track 03, Beat our agent

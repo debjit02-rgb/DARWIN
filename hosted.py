@@ -52,6 +52,11 @@ def app(env, start_response):
         start_response(f"{code} {HTTPStatus(code).phrase}", headers)
         return [] if method == "HEAD" else [body]
 
+    if path.startswith("/api/"):
+        if not os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+            return reply(503, {"error":"Use the local Django server for private runs."})
+        from backend.wsgi import application
+        return application(env, start_response)
     if method in ("GET", "HEAD"):
         if path == "/healthz":
             return reply(200, {"status": "ok"})

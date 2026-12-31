@@ -1404,3 +1404,4 @@ select:focus-visible {
     flex: 1 1 140px;
   }
 }
+.brain .tools label,.brain select,.brain input{max-width:100%;min-width:0}.brain input{display:block;padding:12px;border:1px solid var(--rule);background:transparent}.brain p{overflow-wrap:anywhere}.brain .grid{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}.brain .report{padding:18px;border:1px solid var(--rule)}.brain h2{font-size:clamp(22px,3vw,38px)}

@@ -1,3 +1,4 @@
+import { ModelRuns } from "./ModelRuns";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -31,6 +32,7 @@ const liveLabel = hosted ? "Render" : "Local";
 const pages: Record<string, string> = {
   overview: "Overview",
   experiments: "Experiments",
+  models: "Model runs",
   genome: "Agent genome",
   evolution: "Evolution engine",
   "twin-test": "Twin Test",
@@ -315,10 +317,10 @@ function Lab({
             Menu {menu ? "−" : "+"}
           </button>
           <a href="#/lab/experiments">
-            {twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
+            {page === "models" ? "Model workspace" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
           </a>
           <small>
-            {busy
+            {page === "models" ? "Python signatures" : busy
               ? hosted
                 ? "Running on Render"
                 : "Running locally"
@@ -349,6 +351,7 @@ function Lab({
               <Activity r={r} log={logs[index] ?? []} />
             </>
           )}
+          {page === "models" && <ModelRuns hosted={hosted}/>}
           {page === "experiments" && (
             <Setup
               {...{
