@@ -1,0 +1,5185 @@
+{
+  "digest": "1b07e2a525fb257d29483aae56addd3a82f58b356894e5d07affef957c9aa76e",
+  "model": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "fixes": {
+    "filter": "Use Python call semantics. Discard a bound receiver. Scan all parameters including keyword-only ones after a star. Keep each bare name. Skip every assignment (including zero or None), separator and variadic collector. Do not stop scanning at a star.",
+    "checklist": "Python signatures: a parameter without an equals sign is mandatory, including after a lone star. A parameter with any equals sign is optional. Ignore variadic parameters. Omit the first parameter of bound methods only."
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "candidates": [
+        {
+          "genes": [
+            "filter",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "a96984f1ea4b1e45e7ce2b81545a18f6beab1eddf9c6427b2bcd13fe56e5ddf6",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 1054,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "ca9cff1340440319f388a935ead021659200a74c5dbde57270b3aad8a907a901",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 637,
+              "input": 108,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "a1b218cf7cdb72f53ed97c46497f17985042d9d3eafbc3ff5af0f7f29fe3444c",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1385,
+              "input": 128,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "38181968db044d0dc7aa2d5519401911db7794e3bec3fb12fa9227adb217e9a9",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 437,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "5c428b19e213770cb29e4c2c7e8d8d299f9a8181b6ae9efe4060162753cdbe01",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 682,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "543c2dcad196a8a5555dd82bf53fb99fa172703344c469d5286f519d576fdf52",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task, limit, use_fi",
+              "ms": 1189,
+              "input": 114,
+              "output": 18,
+              "raw": "{\n  \"names\": [\"task\", \"limit\", \"use_fi\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "9c9b5d9ba7cb2031bd2618aa000ab0bde85be7f66e7536c8d3e865305e3749a8",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 775,
+              "input": 114,
+              "output": 13,
+              "raw": "{\"names\": [\"text\", \"width\", \"kwargs\"]}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "c08e78e64f99d225a362360029058d90c910d1cdaa7ed1abd0e225c5589e2e2c",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 1050,
+              "input": 114,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"text\", \"width\", \"kwargs\"]\n}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "912b1db00516e399b925ecbe99c824fe63a5d226ce88b4a75fc2b28333efe22f",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 612,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "7111fdcb68f82bdf815e3c9e1e560f2bb67221d05b2e390d55f5e47a62cf56b3",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1256,
+              "input": 117,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "f025ae09e9b3590fc5ce846148bd024c001a048f4eb1e73cee339ca48817cf92",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1542,
+              "input": 118,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "535e1a1e2b28f278bb29cc62637a0cceb61c490465b70f18e1bd31aa3f8662e6",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "data",
+              "ms": 452,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"data\"]}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "fa12039163c1d1e7006fca9af2e86af4589a243a3fc256f84325b103d6240d6b",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data, n, method",
+              "ms": 1073,
+              "input": 116,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"data\", \"n\", \"method\"]\n}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "10187cc777b01e3059356fb3b4eca42250b998b4940ef6f5e47e320c856e12e9",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 605,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"x\"]\n}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "33f87bc56a4c2fcf5489bdc49c4e7a6da2e923994605d5957982013cf2515e97",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 620,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "0a1201ad1de94577faf445d83faa694541318aab314dce7c927178d0d2477219",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 576,
+              "input": 116,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "d4de38660ba3aacf167142f07747bd04b46226949a0fe9d6436477895496386a",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1185,
+              "input": 121,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "4d4ffdf214b8a4d69c414a5b3920586f3b8003d55d6cb66e8bbd53e3f229f042",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1006,
+              "input": 119,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/quantiles",
+            "text/fill",
+            "text/wrap"
+          ],
+          "twins": [
+            {
+              "id": "d0626cf559e2783f1e92b8377a83daa526d2b70a3c8617b3d242a58b60bf0620",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy, revision",
+              "ms": 777,
+              "input": 110,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "c523df53735a21ed8776ff25182aa238152e30fbf5a9cd5db10fb318ad32add0",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy, revision",
+              "ms": 756,
+              "input": 109,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy, revision",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "20b85f62d9b09947641f81bb0f01dbe41afb959091e1a4c6feb1ec39bf6ef372",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "option",
+              "ms": 434,
+              "input": 109,
+              "output": 7,
+              "raw": "{\"names\": [\"option\"]}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "789031630bf35f7434c382afac9f4beb11c9cdbb1f4d9b1ce1575a5e673e6e8f",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "policy",
+              "ms": 629,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "343da35dea66315649e74eb3b0e399d14f597386bfcfbbcb439fdfba8bc95fd4",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "policy",
+              "ms": 431,
+              "input": 107,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "1a1b7dc6b8ee3ab9c218c231394747c105f190c516aafe3c698db48b82cd8367",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 617,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "2823b664b909a6b71ef69b99797012274719877a8d1a6c0549edd0463749141c",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "revision",
+              "ms": 689,
+              "input": 112,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"revision\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "63be1e7cca6fdb840025f9ad3c64bf1e615f344c04b4f6ddcbf269c051951b6e",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 439,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "a811979ec7bd24ce09a8720c2a62919e8c35d85891b4d6e7305e7d381e366aa5",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "option",
+              "ms": 611,
+              "input": 111,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"option\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "8bdb57f54f328acad1d50c74aa6f7addee8c4a025e88ca09f9ff03df32a67f04",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 491,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "9c51479b266bfab24c71567487e0b4a694d2247af47989cec0a5546b810047cd",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 513,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "3842491fb117fcdc837016df43f3b9ceba995c10dc2fe44fecde096f73b95e28",
+              "seed": 11,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 504,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        },
+        {
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "b18d34d46eb23c67c33594a5fe86e6f33ca8aac5057fdcd81f38a8be49ac8309",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 891,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "1e0bf7aa98ce69a938aab35d7419ba29f4b33eef958f9c64c90049599b5792b9",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 630,
+              "input": 100,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "6de1cec263fb80721fe916dc3ba469187ed253cc16a4f46defef4b46626047af",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1410,
+              "input": 120,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "2a9b029873520c19d1d2dcaa839cba0ae89239e3b8be921c21427333be27ed70",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 411,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "7035ed95ec4da25ca90a6f95dff782096ac34b0fb5111a0a7e1b7c8f3d048879",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 394,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "f5babae4a34b077ee505a2d688348436a157dc0218e559fd068bc4e64a321814",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task",
+              "ms": 686,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"task\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "ac63bb3498173fc4e9c9ec47570354f24c5019ffbf802dbc8ac01ef74062f6d5",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 628,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "4fe26b12b56be57d1354f753ff83b22ca0014c30e281dfac26266f2747fa94b6",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 623,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "b802f8c4d3fb20f9f07212d793ef6520124fa9b0946f856c9047cb0cefafa608",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 464,
+              "input": 101,
+              "output": 7,
+              "raw": "{\"names\": [\"text\"]}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "615a605f56124102a32995f82b9fcc4e6d957dcf29a316f87928238a87223146",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1231,
+              "input": 109,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "f7bbf642d2852474a5ec4280134800487a3a9b23186eaa5b0e841835188896ac",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1455,
+              "input": 110,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "d8eecf486ab9b248b2830eed66de721389548347375b9100de353ed5a8ff4864",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "(none)",
+              "ms": 381,
+              "input": 98,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "b9470980545e7c0a1782e3bbe316914c854040ca8b2930349b05a40343a9018b",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data",
+              "ms": 706,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "06849d9334f82433b6b254d4e955d6f4fc258faf8dc02a89dba34e1439d54100",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 463,
+              "input": 102,
+              "output": 7,
+              "raw": "{\"names\": [\"x\"]}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "eb51eb869678a60cc8063fb0184f0630db0f849ba1f0de006647ffb358938eeb",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 638,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "f972334426233d3cc13e45a3fc2c6b09262142373eb178447a2c6e974cda5383",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 595,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "d94dfdd8665663531a6a41b84375b6701af12bd01643a2936717c664eea1f81b",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1175,
+              "input": 113,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "a1af40063f00aad843735eaeeaedc04391eaba147d893980c862b1fe60d01932",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1021,
+              "input": 111,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/mean"
+          ],
+          "twins": [
+            {
+              "id": "8f834515604311cc70dab5ef95c350a9f79f4d1f401ee27cc991a461029d5aaf",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy",
+              "ms": 627,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "c7d47562916b2d07a7c693a39d10ebd5ee2cf5e742c71332b3563c91e7fd5086",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy",
+              "ms": 564,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy, revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "d932fe35c426f7951dd0f968b74789af55b7045e24674a0eafc9392a362a2378",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "(none)",
+              "ms": 505,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "bf58f64f48bc617beecf6c4104671b9801e348384983d156e700d7327dd06266",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "(none)",
+              "ms": 408,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "f2395216d337a3a57988d0325294d24e8f937a363533023a6b94f7c65539600c",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "(none)",
+              "ms": 405,
+              "input": 99,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "36d7673b56d8e8f0a2ec3e9bc9a4bbc7c4e41b66db81b545559e2055b26a4b58",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 638,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "254a105fa4e10d066a1629d0a018c4f71263750b85d14ff8467124623db65b0b",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "(none)",
+              "ms": 612,
+              "input": 104,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "7988925985b71ff6c5a669af1aaec2befd8d346a2e0d423123f9173032e8b241",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 493,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "5fa7b9f01f9e810ec795bc67b37a5aa658082949d92aa0b26dc07a2022875f15",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "(none)",
+              "ms": 546,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "d8ba1be63c21a865c6977c601c66540b2fcb4fd7210eab0a6164f091f63e6f75",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 530,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "ca66a8f915a05e3354b668d3ee9ea42efef06859fc61a439f4cecc9bd3a5a957",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 404,
+              "input": 101,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "dc08a0a334ce24d4623475f09431b45f995cde69e9a0bfd38087d81259a8507d",
+              "seed": 11,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 548,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        }
+      ],
+      "base": [
+        {
+          "id": "14df3b37d073a3c6a75a48497bc82ce01cb0fdc36b022906e90f49e399cbe681",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/run",
+          "question": "Callable type: function\nSignature: run(policy)",
+          "actual": "policy",
+          "ms": 6895,
+          "input": 62,
+          "output": 2,
+          "expected": "policy",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": true
+        },
+        {
+          "id": "dcf38214a08ec9e1f6f6db4df8c56468da7d1350347018f2d244e2ff7d70052f",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/assess",
+          "question": "Callable type: function\nSignature: assess(results, reference)",
+          "actual": "results, reference",
+          "ms": 328,
+          "input": 64,
+          "output": 4,
+          "expected": "results, reference",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "e18a70b6e29cc0a7f141bf7289b1412aa1a9d62a6f3e939d64909d8356d4ea92",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/evolve",
+          "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+          "actual": "cases, genes, predict_fn, budget, score",
+          "ms": 777,
+          "input": 84,
+          "output": 11,
+          "expected": "cases, genes, predict_fn",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "c6a22393830a546b375f4fb76b6cfe9a000a0b28ad01d19cb00278afaa03acd8",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/report",
+          "question": "Callable type: function\nSignature: report(r)",
+          "actual": "report",
+          "ms": 136,
+          "input": 62,
+          "output": 2,
+          "expected": "r",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "5d7bcde788a31c8be01bd8cfcd46a53087ac0ec66bcf2e8ffe11bc0b817b8ac9",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/Checks.test_budget",
+          "question": "Callable type: bound method\nSignature: test_budget(self)",
+          "actual": "(self),",
+          "ms": 237,
+          "input": 64,
+          "output": 3,
+          "expected": "(none)",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "51670deec998a3ac4d720c6626ee570ea9e02f1d9056d61fc33f71386a041fda",
+          "seed": 11,
+          "genes": [],
+          "case": "DARWIN/experiment",
+          "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+          "actual": "task",
+          "ms": 257,
+          "input": 70,
+          "output": 2,
+          "expected": "task, limit",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "7651c491d37e74987fd430cbce81046f9e77be9317580652713da885c237f20a",
+          "seed": 11,
+          "genes": [],
+          "case": "text/wrap",
+          "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 184,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "bf2552ec241e784ee7813907625ba04fb94ecd4b5184f5fd87d6c645a75c95d1",
+          "seed": 11,
+          "genes": [],
+          "case": "text/fill",
+          "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 190,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "e0098d608998be9a32b2c6e060ffbe79e2c46d063c75d0332f995d86635a4a1f",
+          "seed": 11,
+          "genes": [],
+          "case": "text/TextWrapper.wrap",
+          "question": "Callable type: bound method\nSignature: wrap(self, text)",
+          "actual": "self, text",
+          "ms": 299,
+          "input": 65,
+          "output": 4,
+          "expected": "text",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "1c51a8fb9692c5fa7a991edf093e04eb17a7e1652e3833350e85a1d7d7cd6ebd",
+          "seed": 11,
+          "genes": [],
+          "case": "text/split",
+          "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+          "actual": "pattern, string, maxsplit, flags",
+          "ms": 636,
+          "input": 73,
+          "output": 9,
+          "expected": "pattern, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "dbf1e23867435e2c27f76a5269cde22edf5811ce9cf3dce0f883654c09bbab00",
+          "seed": 11,
+          "genes": [],
+          "case": "text/sub",
+          "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+          "actual": "pattern, repl, string, count, flags",
+          "ms": 678,
+          "input": 74,
+          "output": 10,
+          "expected": "pattern, repl, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "fbd941249f695cc5ad8236b0a79352da6addd0ac888959427292d81acdf1f9e4",
+          "seed": 11,
+          "genes": [],
+          "case": "statistics/mean",
+          "question": "Callable type: function\nSignature: mean(data)",
+          "actual": "data",
+          "ms": 158,
+          "input": 62,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "976a7cd8090588e5fbd081e477b4f0e218107e4cfc82a8d73dbb63ecc846e242",
+          "seed": 11,
+          "genes": [],
+          "case": "statistics/quantiles",
+          "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+          "actual": "data",
+          "ms": 258,
+          "input": 72,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "83ba33566a81b7e74ef5b93e92fb7aa18d66e48b1b0cac3ed6fe0f6e72906e72",
+          "seed": 11,
+          "genes": [],
+          "case": "statistics/NormalDist.cdf",
+          "question": "Callable type: bound method\nSignature: cdf(self, x)",
+          "actual": "self, x",
+          "ms": 302,
+          "input": 66,
+          "output": 4,
+          "expected": "x",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "a5306c6f1fbab2793d04d9f39759918f5fb22af21d8ec172d33160374980fab2",
+          "seed": 11,
+          "genes": [],
+          "case": "statistics/NormalDist.from_samples",
+          "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+          "actual": "cls, data",
+          "ms": 301,
+          "input": 66,
+          "output": 4,
+          "expected": "data",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "462020f1f08de14526d9cd3242f3e5c9b9be501405722228af0449c770bd3ca3",
+          "seed": 11,
+          "genes": [],
+          "case": "functools/lru_cache",
+          "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+          "actual": "maxsize, typed",
+          "ms": 419,
+          "input": 72,
+          "output": 5,
+          "expected": "(none)",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "9290dfd25c9e9285e8fad387b75617a927c33e8820d31a81aef219fec95e0928",
+          "seed": 11,
+          "genes": [],
+          "case": "functools/update_wrapper",
+          "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapper, wrapped, assigned, updated",
+          "ms": 605,
+          "input": 77,
+          "output": 8,
+          "expected": "wrapper, wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "3207bfb6643aaec4d6041e1126eb17644991955093fa459abd1882b504e833eb",
+          "seed": 11,
+          "genes": [],
+          "case": "functools/wraps",
+          "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapped, assigned, updated",
+          "ms": 468,
+          "input": 75,
+          "output": 6,
+          "expected": "wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        }
+      ],
+      "selected": [
+        "checklist",
+        "schema"
+      ],
+      "before": [
+        {
+          "id": "8ce5812c802a3e6e77e9d0d82f28d056bc8c7b11504c41c712a16f355f0ec671",
+          "seed": 11,
+          "genes": [],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "self, section, option",
+          "ms": 570,
+          "input": 79,
+          "output": 6,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "6df229a2e07320cc01199f89c2574897d69f575cfb7882e4be7f3fed5da12c5b",
+          "seed": 11,
+          "genes": [],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "self, section, option, value=None",
+          "ms": 632,
+          "input": 70,
+          "output": 9,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "a10de393b17736b4035d68dbfe94b6e01325ed25b2794da50bf023e9edc978be",
+          "seed": 11,
+          "genes": [],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "self, string",
+          "ms": 359,
+          "input": 70,
+          "output": 4,
+          "expected": "string",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "7f79d81a4b654cae27076284e3d566d9c22037dbb90a9d972abd65f251dd47a1",
+          "seed": 11,
+          "genes": [],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 353,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "7e4edc3931bcdc9f018e6e0a6f7ada53a8c44395aa2825110fbb4613fb8a5a11",
+          "seed": 11,
+          "genes": [],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 385,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "8f5f3e0f4381e44c3ab2e6e06f2de45b8300fce6ed4f2c36dddaadbd56dd1d87",
+          "seed": 11,
+          "genes": [],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "self, s, idx",
+          "ms": 499,
+          "input": 70,
+          "output": 6,
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "b85feafb02413162415cac343ec24940c8df5ab6a0f95886bbc13e3c660f6cd2",
+          "seed": 11,
+          "genes": [],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "self, o",
+          "ms": 376,
+          "input": 65,
+          "output": 4,
+          "expected": "o",
+          "passed": false,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "45e8ccf03f61e33b905cdc48ee7fc188dc7d80ff4da2ef571f4191c5efd19f98",
+          "seed": 11,
+          "genes": [],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 292,
+          "input": 66,
+          "output": 3,
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ],
+      "after": [
+        {
+          "id": "0a54c7a3eeebdf63d4551bebd25cd470ac2857a6311c34292a3cf98a30f61d24",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "section, option",
+          "ms": 969,
+          "input": 115,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "28f7ad1093b4e32b00053db2f4c63b396e00a2a0e62965fd9d2a434cb70d3bd7",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "section, option",
+          "ms": 802,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "d8bd98d54fe8d38a1c1531e7ee68e08906270186af01e0cc24233954af83242b",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "string",
+          "ms": 672,
+          "input": 106,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"string\"]\n}",
+          "expected": "string",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "bd52d1b4dabe21c6b788a8beecb01d61ac105de81e97c33c3ba5db72b98dc9e2",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 875,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "d57b1321e8a19bc28c7d31c4286f9fabc355cff0d1e297081418729fc1ef4082",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 865,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "7753b0a3f2094613859b0dbae9c8b4f9f0f2ef3dfe7e45a62913e1ab4eadaac5",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "s, idx",
+          "ms": 778,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"s\", \"idx\"]\n}",
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "b561bd149731d7fc3fcdd14feba25337eb9183216541bb2325f421c94adac8dd",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "o",
+          "ms": 648,
+          "input": 101,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"o\"]\n}",
+          "expected": "o",
+          "passed": true,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "41801b559012fea51b4b496b164b5aef83724502dfb77d0652ede4a7a4729fa1",
+          "seed": 11,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 764,
+          "input": 102,
+          "output": 11,
+          "raw": "{\n  \"names\": [\"rowdict\"]\n}",
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "candidates": [
+        {
+          "genes": [
+            "filter",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "684cb321dec2ddc06f243c76b4db62c63fb1b2d87dbc95d441ee69483538d23d",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 469,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "f6294fa5da02412d15a9ce102edb76f0b7b85b3435f1bb8b57202c0702e8ddba",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 603,
+              "input": 108,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "4f3c0f42c5438a9efb4893434f415a356a064e8721d05b09b30bc939ec56e178",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1405,
+              "input": 128,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "7e49a03613f9a293369dd5955fe630bd67bfb18371742ade6536d949fca9e840",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 429,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "74dbcca123fa0e8c9dc0718a44f5f849aa1b4f5f49b35c7353b76b6c56a09f96",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 519,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "ce0777afcb6c3dff71f91aaf1dbc22f7d2e727e2607c2a4ed6e1aed820484cae",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task, limit, use_fi",
+              "ms": 1111,
+              "input": 114,
+              "output": 18,
+              "raw": "{\n  \"names\": [\"task\", \"limit\", \"use_fi\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "2ec2c9baf72771d37c8789d8efb7b3b5a943f2484d9de1d62a06fb0ac3e6d1cf",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 780,
+              "input": 114,
+              "output": 13,
+              "raw": "{\"names\": [\"text\", \"width\", \"kwargs\"]}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "291d99c18f59db7aeaba6ae68500b0ec84b26b8a9b560ef9730b57d2dafa9f98",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 959,
+              "input": 114,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"text\", \"width\", \"kwargs\"]\n}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "76504085b558cf254a83c500a9b5971dd457d29f41284c39a797f577429f33b7",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 633,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "c6b77538475746c38271d69f5a6fd14e02a47b5667b8a1e3d508dea2d8a6ba95",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1230,
+              "input": 117,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "60d0d5231384bc8abb472381a1462eeda030afcd808632e82f3f09282f6b4485",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1485,
+              "input": 118,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "0a8eb64f30c19631060a903ff57c795946d1cf3e860ca8bdc9c4321ffba898b3",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "data",
+              "ms": 447,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"data\"]}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "8f7c137b8e1db643515b9c47980dd95fb339060039ceeb7937419ee800eb9ca3",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data, n, method",
+              "ms": 1072,
+              "input": 116,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"data\", \"n\", \"method\"]\n}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "5e5dbdfe68b4fe4e5c9b31043453ef432259f5b0aac76a52fd9db9e7855f14db",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 670,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"x\"]\n}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "c5ad3edca7ea09a74023aa21479ee3d7018ba8c4620e3c2847632db91d1d3f59",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 649,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "ad0d94ffc44dd533b9b7e04de5ebcdd5525bca05a8e3880d4cd0af8282b0708a",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 659,
+              "input": 116,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "62fbf2fd7c84acc7a13f3ead10a742630d8bfe66ea34436ba1351792251668d1",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1198,
+              "input": 121,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "86d42b313cb9c98e331298fd36f5a629b75ad7a5686b9ccc6e2adaeb23b7d5ed",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1006,
+              "input": 119,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/quantiles",
+            "text/fill",
+            "text/wrap"
+          ],
+          "twins": [
+            {
+              "id": "f157c92f7f6833dfb6adccbf25609a3374837f1b9afcbd05f1ef95979a18d412",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy, revision",
+              "ms": 784,
+              "input": 110,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "a8878013997546973bf04229d42389af41b7b8ccebab2f3d4a8a2cc5cc961475",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy, revision",
+              "ms": 751,
+              "input": 109,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy, revision",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "e74f39ed3df1624f8d6fe930216a99441ed3473beeffca3c8ff68e6f28c857fa",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "option",
+              "ms": 493,
+              "input": 109,
+              "output": 7,
+              "raw": "{\"names\": [\"option\"]}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "7a905e4aa0b930da4863539fef45d129700a456bb003b610158d167c1960fa9f",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "policy",
+              "ms": 603,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "88ff7abda491529e31ccc184ee133c4b6138ea2b49e98186a8f9d20a9dd866a5",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "policy",
+              "ms": 466,
+              "input": 107,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "4ae3fe764a30a325e24d2c640cf4b85dfd78fdd3c451846b78f345a95ea1b2b0",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 655,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "3502f61498c050504d8e4a97c144ba15b21ea9a00bcaf0a78d1ab86a0706b7c5",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "revision",
+              "ms": 694,
+              "input": 112,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"revision\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "5b0045a63bff1df98a47fba8bf22214959f090ccd98a71cb40cd0689cd231b4d",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 475,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "b058b9397408aa8371141207c499b5ad5cf85b5eaa21cd7327b38944851bf514",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "option",
+              "ms": 630,
+              "input": 111,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"option\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "f2f89019e2b6b0dedd3cedbdacc30c419db11e9c4753d6b25ee1b5bea67cc063",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 524,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "5dc1dfa731e6037f1d36c9cfce36870d46dfe05456439418ca6b4ca561c2888b",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 523,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "03d5a5ffa5a18aceb46a4c5a776a8638bbd74d2598c69dc553ef98e7faeb63db",
+              "seed": 23,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 531,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        },
+        {
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "437c825d6c6baf6030fe98507603ad54ecf6530433f969f8e3f377e764be26db",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 490,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "e17164af37913e779bb3fc334923932b92a89a63f9b880b23d5b00b66cabed4e",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 656,
+              "input": 100,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "8a61b001071e684828c7101eb1aabe5f30b25d2c87345b9cb48920ffcf327c54",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1467,
+              "input": 120,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "28328fd32d560d6f8f778f1ed5612ee5a058ee77431ab9e4a2b84b65e6a5bc43",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 440,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "9641b1f4587294290a4259bcad11c3e170eed15f1a131b27aeda409852cfb43c",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 456,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "a525910c26618c9fcdfa4d382ea2db5a85e0845eec3925df45f34a1365285900",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task",
+              "ms": 771,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"task\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "64aaeeb1a48b6371dac80624c83d2808635a116596f389b12f7e26147bf56e41",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 668,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "3526b3e18e2e8f8187ec31920e92f5b6454c0c0fcdacf7aa8b9980db03992bdf",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 630,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "04fb0175a720b51ad1f71c8a181052461908ee828124e099717e64a7217db84e",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 468,
+              "input": 101,
+              "output": 7,
+              "raw": "{\"names\": [\"text\"]}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "c354392d500df06dce4b2bee054094b84e9f56f47131541a60a65f96dec80265",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1236,
+              "input": 109,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "e8b2e53a96793b87da4bdf0c82ff51df8d02779ae57f4ac93a9e5ad4b7d03248",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1478,
+              "input": 110,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "cf4380c1ddbd378dcc4745b2b6bfdf477799b99de675c7968909b49fd45469fd",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "(none)",
+              "ms": 378,
+              "input": 98,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "c05a27d7e9bf2cc801556cdd67d5106b657c49ca5adb0645697edec21ad19f47",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data",
+              "ms": 760,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "dd0ae618ceacc5625b66b3e3e808b63de7c4d208753b13c526b20ee7d25dae74",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 471,
+              "input": 102,
+              "output": 7,
+              "raw": "{\"names\": [\"x\"]}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "80752dd0bd7ca8a08c67ff8c95145f048cbf9cf22225be2dd2fa20de26962f47",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 681,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "457f641b68f52896a3077de097fe6cc9b1aca71369801fc3fe478f855c3d7b23",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 636,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "ea7d17c691e89f974b3c9772f7a76241e7b4b24d9d5a8232bbe0d7a4caee4cb5",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1307,
+              "input": 113,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "4dc72831c692b4bcd387e72753bd68eaa9b043157c0442ac61c0c7fcd262bd29",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1076,
+              "input": 111,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/mean"
+          ],
+          "twins": [
+            {
+              "id": "dd2bcc2ca109d00e3367c1fe9ed51e0477e64c218fcb8e856d1141433a4c5def",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy",
+              "ms": 670,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "999dfa68ac748dd3d1eaa1d142ecdc87a41342f1db5d3ba577317a79a0cfc1bc",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy",
+              "ms": 593,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy, revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "71a16bca8655e68c79b2e76d5f4225f4468aaeac3a7dc76defda94e53cae3b1e",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "(none)",
+              "ms": 551,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "3163dc4e92e9adacb87566a5be120a7e870048f8a9cf95067ea22d055dbe2f26",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "(none)",
+              "ms": 441,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "f86810e3100a744996e8540d58483aad4127748f94b9d4c46e5ff6513ba1e6c3",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "(none)",
+              "ms": 439,
+              "input": 99,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "06596148e48a1d8d998f81c1611f291b6ab84f76dbd9e80114d126178a7fc79d",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 654,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "0930afee5fa36ef158bacb9d922d0dfc79f13f9e9e1c46d93e5fd4c6b6a3e5b8",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "(none)",
+              "ms": 658,
+              "input": 104,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "16a16b82583b299fb7151e7537990893b1e1b5c1ddead2504d9c10cecf114466",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 472,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "b7f74fcc84ede148ec7e01908b3641e55d6667de444d25f30d2c170bec793b42",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "(none)",
+              "ms": 528,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "280b67e98b4c48bae940abf1ebe0a2f06083d45a7af4acba33cdd17dfa65c5b2",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 538,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "f9ed6ed63e614ecf0e1cd3d19ebe623a42f05568ee72b7fc54a55b0872366024",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 456,
+              "input": 101,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "5c7cc7da5a6db04ca1e0916eb044a6a8085314a185db2c170780d8d8e5ab36ab",
+              "seed": 23,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 644,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        }
+      ],
+      "base": [
+        {
+          "id": "bf82bfab879b5cb7016055fc108a922ee53f3ba26b762e54df630fbddcec2de0",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/run",
+          "question": "Callable type: function\nSignature: run(policy)",
+          "actual": "policy",
+          "ms": 156,
+          "input": 62,
+          "output": 2,
+          "expected": "policy",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": true
+        },
+        {
+          "id": "27b5b9d9f52cb2c34edc595283bb880086050e1f11e7be0d7fcec3f223018689",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/assess",
+          "question": "Callable type: function\nSignature: assess(results, reference)",
+          "actual": "results, reference",
+          "ms": 303,
+          "input": 64,
+          "output": 4,
+          "expected": "results, reference",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "1c2a75c9b660f6d11e3f183ac153a3bd29b8a8c427ae3b68dfef2e018e46110d",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/evolve",
+          "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+          "actual": "cases, genes, predict_fn, budget, score",
+          "ms": 762,
+          "input": 84,
+          "output": 11,
+          "expected": "cases, genes, predict_fn",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "2891cdaa75ee700c1d5e7c217694a6e04adba932cee2216280e5c77b4dbec96f",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/report",
+          "question": "Callable type: function\nSignature: report(r)",
+          "actual": "report",
+          "ms": 143,
+          "input": 62,
+          "output": 2,
+          "expected": "r",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "c379283d44bbf97178670cda7fcc1ac2229c6e34efad1bc4720aeb28c7cf886b",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/Checks.test_budget",
+          "question": "Callable type: bound method\nSignature: test_budget(self)",
+          "actual": "(self),",
+          "ms": 243,
+          "input": 64,
+          "output": 3,
+          "expected": "(none)",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "ec7795e3af9e249822a57364feb8f2ce1324af815845fa3ac7c306625ca6f933",
+          "seed": 23,
+          "genes": [],
+          "case": "DARWIN/experiment",
+          "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+          "actual": "task",
+          "ms": 257,
+          "input": 70,
+          "output": 2,
+          "expected": "task, limit",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "acd3590b2ec86ea527d9e0ff9cdc459ebebced4d76fb94d67d27e986410bb6a5",
+          "seed": 23,
+          "genes": [],
+          "case": "text/wrap",
+          "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 200,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "90b0d8806266b51872897ce4e29bf2aa74b6575549e0080b1c2868b304384162",
+          "seed": 23,
+          "genes": [],
+          "case": "text/fill",
+          "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 189,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "6f75904533dcc4f3769afada771de88da2b50c905b5e0c613b46326eb6f758f0",
+          "seed": 23,
+          "genes": [],
+          "case": "text/TextWrapper.wrap",
+          "question": "Callable type: bound method\nSignature: wrap(self, text)",
+          "actual": "self, text",
+          "ms": 308,
+          "input": 65,
+          "output": 4,
+          "expected": "text",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "bf92ab7d8c11f0c3b2d0ec5caad98505d237d5c92872e4d3d006a68c81683f18",
+          "seed": 23,
+          "genes": [],
+          "case": "text/split",
+          "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+          "actual": "pattern, string, maxsplit, flags",
+          "ms": 618,
+          "input": 73,
+          "output": 9,
+          "expected": "pattern, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "661254fd826dde0979e87cc424e35f06fa1d707a2f8e0147bc4a391166459b0f",
+          "seed": 23,
+          "genes": [],
+          "case": "text/sub",
+          "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+          "actual": "pattern, repl, string, count, flags",
+          "ms": 687,
+          "input": 74,
+          "output": 10,
+          "expected": "pattern, repl, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "f47605c7acf93495c6c54c9c21ee005da0ef4a29dafe3bfb74d20ce373cf0902",
+          "seed": 23,
+          "genes": [],
+          "case": "statistics/mean",
+          "question": "Callable type: function\nSignature: mean(data)",
+          "actual": "data",
+          "ms": 140,
+          "input": 62,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "145795de57f3a419f8d85a324ee1b930e2373a7a49566ffb2b9f7c5fbec5e29a",
+          "seed": 23,
+          "genes": [],
+          "case": "statistics/quantiles",
+          "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+          "actual": "data",
+          "ms": 272,
+          "input": 72,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "425aae8aa09e46c678ed0d0913a24830fd62ccc1ec0f05066d6768057f3c4375",
+          "seed": 23,
+          "genes": [],
+          "case": "statistics/NormalDist.cdf",
+          "question": "Callable type: bound method\nSignature: cdf(self, x)",
+          "actual": "self, x",
+          "ms": 301,
+          "input": 66,
+          "output": 4,
+          "expected": "x",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "ce367f9cd9eadc6a34ad4a7e35315772b1a35e65b6406034bc7c1ab46da8502d",
+          "seed": 23,
+          "genes": [],
+          "case": "statistics/NormalDist.from_samples",
+          "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+          "actual": "cls, data",
+          "ms": 284,
+          "input": 66,
+          "output": 4,
+          "expected": "data",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "5543a88e96a0fa3d99361a0645dfb79fdbb7264d10073ee9cccf1736ce3ee825",
+          "seed": 23,
+          "genes": [],
+          "case": "functools/lru_cache",
+          "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+          "actual": "maxsize, typed",
+          "ms": 416,
+          "input": 72,
+          "output": 5,
+          "expected": "(none)",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "edf7830c6c04f8d6f0ecc660318acdbdf190161c6f65a98a28a3815df0d27d14",
+          "seed": 23,
+          "genes": [],
+          "case": "functools/update_wrapper",
+          "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapper, wrapped, assigned, updated",
+          "ms": 602,
+          "input": 77,
+          "output": 8,
+          "expected": "wrapper, wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "0ff0115ff9ed97165814824863bbf68656904b2fe9926cdbc2c4977b4870107f",
+          "seed": 23,
+          "genes": [],
+          "case": "functools/wraps",
+          "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapped, assigned, updated",
+          "ms": 497,
+          "input": 75,
+          "output": 6,
+          "expected": "wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        }
+      ],
+      "selected": [
+        "checklist",
+        "schema"
+      ],
+      "before": [
+        {
+          "id": "28eb2d28669432751bf30f8ae489d97767e3dd769bdef046b1748a43d70afc1f",
+          "seed": 23,
+          "genes": [],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "self, section, option",
+          "ms": 567,
+          "input": 79,
+          "output": 6,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "ed87d896099dd135dd3ee6cb48e45df956bafc7d3b2db2082f686fa12137157c",
+          "seed": 23,
+          "genes": [],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "self, section, option, value=None",
+          "ms": 672,
+          "input": 70,
+          "output": 9,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "fa885a2937ed04d8ea7a0fd28dd346a3ad02b1a4accc9a8b58d8ec5febdc6f24",
+          "seed": 23,
+          "genes": [],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "self, string",
+          "ms": 339,
+          "input": 70,
+          "output": 4,
+          "expected": "string",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "2f5e3b88e2bc4124cd3bb61c1ab810a54e8bff36354d6960400d2fe7cde523a4",
+          "seed": 23,
+          "genes": [],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 358,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "5f78f0fd0adc2b4041fca54644250b883c345ece84a4a4bea412a2cf0940d692",
+          "seed": 23,
+          "genes": [],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 384,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "7ee56753f17eaa01b7dbaec3436ba8042837396abfdd150c7bec14c087d4c2fd",
+          "seed": 23,
+          "genes": [],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "self, s, idx",
+          "ms": 519,
+          "input": 70,
+          "output": 6,
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "d4677941e1cfa56fd9eccc359410be11347f18221a9aa87b7079252b42fc08fe",
+          "seed": 23,
+          "genes": [],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "self, o",
+          "ms": 364,
+          "input": 65,
+          "output": 4,
+          "expected": "o",
+          "passed": false,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "23c742c8769b1640e54da93ab9a2067f302b9a0b946ab0a871caf4f37aabab86",
+          "seed": 23,
+          "genes": [],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 314,
+          "input": 66,
+          "output": 3,
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ],
+      "after": [
+        {
+          "id": "5e945564c9017e3e84bbea6b1cc24a2c0e296ff405c4cdf4ced70aec88111cf6",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "section, option",
+          "ms": 916,
+          "input": 115,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "1f20c1feaf65192b494f42d1f203db332f907ae7f6e0d01b5c8232af115e4771",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "section, option",
+          "ms": 886,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "93a40a21842f13f8e5e5221373a3495a122817ba2fa5a06cc05de0043ceab9c0",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "string",
+          "ms": 787,
+          "input": 106,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"string\"]\n}",
+          "expected": "string",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "4fe2322ad53736e9cf335b1b7eb4504813e0743ffd3ba27c5d071e549ac1bbdd",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 966,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "3008113b350b81b1e38f52e8b84819a63d2a6232736de119061c049edb39e27b",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 927,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "5d42afcd925089c77074002580668cd4851ba10e9c549477372a731022b35b04",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "s, idx",
+          "ms": 968,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"s\", \"idx\"]\n}",
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "b18a984971dc087f36e190955ef9db82dab572185aa38e01f7f0e8c1cee6a7e8",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "o",
+          "ms": 771,
+          "input": 101,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"o\"]\n}",
+          "expected": "o",
+          "passed": true,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "b390b5f510fd57d5614836ca0bf5486dc02e40b5955f3f7501b2daf2730c6ead",
+          "seed": 23,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 804,
+          "input": 102,
+          "output": 11,
+          "raw": "{\n  \"names\": [\"rowdict\"]\n}",
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "candidates": [
+        {
+          "genes": [
+            "filter",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "883610450bcd68f9b96bb140b01c1943227d20f1d6b792f88f34445ddfe4f829",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 470,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "dfbcf9f676e6233a52271e92cbf632d793c01da26e234e6fdd46adcce5b7eaee",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 617,
+              "input": 108,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "6bc6564e031187d34fe5d2185748dc184f999a0f59615589ed75f2bae9150e50",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1469,
+              "input": 128,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "7c49229d1989d6e30564601d0b89d13a7b6f47ea889eb2c14a644edf52d49328",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 434,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "2864ae19385e77d0c9c370d58eda05a1691e63edc3ea210f22fa2470a5076478",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 527,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "45e053136a89608880c21f58f2b6b3b5ab3dcd89fd4dd78eda13d7882c806491",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task, limit, use_fi",
+              "ms": 1165,
+              "input": 114,
+              "output": 18,
+              "raw": "{\n  \"names\": [\"task\", \"limit\", \"use_fi\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "8f154308d76eb2480a187ad6694ea5f862c962cedc1816d4df60aa72c5858024",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 849,
+              "input": 114,
+              "output": 13,
+              "raw": "{\"names\": [\"text\", \"width\", \"kwargs\"]}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "187f7f14a99b3c12f894a68fab5f1675424b63cf420d7324987357a0243cac58",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text, width, kwargs",
+              "ms": 983,
+              "input": 114,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"text\", \"width\", \"kwargs\"]\n}",
+              "expected": "text",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "aac7b2656834f57fc77bf32faa8eb68eca880f2028e237d1bb35d6dd97eb4456",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 636,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "67089e4e749281c1a76d5d35841116637d6dff028ac2c4e44113de65b1347c24",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1339,
+              "input": 117,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "3984862cd11b0824e25691e52f6af032672f3213df45c57ab100cde245847e1e",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1470,
+              "input": 118,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "0e4b68b5e950ee6aef62cbb6536fd5bc28dc27093ba3a94693e0d620f8e5d417",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "data",
+              "ms": 436,
+              "input": 106,
+              "output": 7,
+              "raw": "{\"names\": [\"data\"]}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "2d6f4a42ca2f374ba2aee93b6aad25a8ebdf9f686dddc49fb5ab1e4b68f5a266",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data, n, method",
+              "ms": 1094,
+              "input": 116,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"data\", \"n\", \"method\"]\n}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "dc5c76b869a9d2f4187e06a836df15385a607ca13219774532fc704c1d897d9f",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 652,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"x\"]\n}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "23ec522f25986df8c02979d2fa83d7dc29ce0498d36e85cc5fc6bef9c11ce87a",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 636,
+              "input": 110,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "a8f332411ead5eec032d02b05e347ea93216b8f2268640ac841a1fa90165a134",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 614,
+              "input": 116,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "8a3e313ce9e7aee74ee2f3a59443336d2cd65ab10575f157830cd67e4b8b532f",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1195,
+              "input": 121,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "ff48b311bc043b28c3e0ca537ed96fd525a18371199a2d6b37012f1a518c35ed",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1103,
+              "input": 119,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/quantiles",
+            "text/fill",
+            "text/wrap"
+          ],
+          "twins": [
+            {
+              "id": "5f8d45c603856787bd320f5f9c5f761da679ddb7ad3463e20368067c5c50b9fc",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy, revision",
+              "ms": 844,
+              "input": 110,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "4e9ed2b4fd505491f8798c8bda5cbc4ac9239ba837eef6ed92ac36a7d129a832",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy, revision",
+              "ms": 726,
+              "input": 109,
+              "output": 13,
+              "raw": "{\n  \"names\": [\"policy\", \"revision\"]\n}",
+              "expected": "policy, revision",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "d20dfeb221942ddf02bf6cd25a2952a39c5665fe9fddef253953032fa8355392",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "option",
+              "ms": 485,
+              "input": 109,
+              "output": 7,
+              "raw": "{\"names\": [\"option\"]}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "1a60c31a98c4b716dcd998c709aaa65c6c92da5bbb64a88baabdda156848f90e",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "policy",
+              "ms": 657,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "ab2da3dd0026543726ec9100d361d2884811928d47927584693b0cd2d5e5a424",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "policy",
+              "ms": 580,
+              "input": 107,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "6f12ab2cfc8d493eac9d9251d2c290906157f31eaa18c3ec5995cc7997cf807a",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 629,
+              "input": 109,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "4aa6b7401c270e16964c443c2ea2c9f8bd6b40d8ab92c97b692314c5cc5d5d75",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "revision",
+              "ms": 732,
+              "input": 112,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"revision\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "424c49fb5ab61cec052051deadecbddcc7e75c69ebdc902d9b0bb944b303314e",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 516,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "44d0c53e97c4850499d2dbd4c023b3da054d8b6c01df0e6ac8fb9d45efa54a71",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "option",
+              "ms": 702,
+              "input": 111,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"option\"]\n}",
+              "expected": "(none)",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "e3d60f9a92523d2189f46f27b16c1c32543eda357aea221a2b27d3415ec72e00",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 586,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "43207c28697999d1a588a5e9093c0c87825aefeda9e1e4734995b2c833f98357",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 583,
+              "input": 109,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "cbe340d71f210b65d0481227d769f237693bbe8357ff68bc0999f3dccab321d8",
+              "seed": 41,
+              "genes": [
+                "filter",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 562,
+              "input": 111,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        },
+        {
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "dev": [
+            {
+              "id": "ef8a956815d912c5aed501496e411edc8e8fd2321e3312f6f385087e6a8296d9",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run",
+              "question": "Callable type: function\nSignature: run(policy)",
+              "actual": "policy",
+              "ms": 551,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"policy\"]}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "e841bc33a12f16ab191daae34c8b01a8600a8935733faa334b1d7dd6ae068b50",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/assess",
+              "question": "Callable type: function\nSignature: assess(results, reference)",
+              "actual": "results, reference",
+              "ms": 702,
+              "input": 100,
+              "output": 10,
+              "raw": "{\"names\": [\"results\", \"reference\"]}",
+              "expected": "results, reference",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "8313cc21763bdaba073ed809c4d91b83a0749fe07e79fdb206f15906a07af1a9",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/evolve",
+              "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+              "actual": "cases, genes, predict_fn, budget, score",
+              "ms": 1574,
+              "input": 120,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"cases\", \"genes\", \"predict_fn\", \"budget\", \"score\"]\n}",
+              "expected": "cases, genes, predict_fn",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "3255b8d200f52e0a2404d8b7b7a71a24b38d8de39d126ef41664bade6db85414",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/report",
+              "question": "Callable type: function\nSignature: report(r)",
+              "actual": "r",
+              "ms": 457,
+              "input": 98,
+              "output": 7,
+              "raw": "{\"names\": [\"r\"]}",
+              "expected": "r",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "b7b0deea33b7817e324c4d6020697bd57fa1e71b0ed4517183ab1f3610d714ec",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget",
+              "question": "Callable type: bound method\nSignature: test_budget(self)",
+              "actual": "(none)",
+              "ms": 503,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "505d727c255bb7895bffbdd4a63d81f3af895f94982c1bdd337a176bcf3034f4",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/experiment",
+              "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+              "actual": "task",
+              "ms": 817,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"task\"]\n}",
+              "expected": "task, limit",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "d786c98a36b6d14d206c92a2f1b271f7fa4ceabcc048523db81801d9e4d6b6c8",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/wrap",
+              "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 719,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "be15bce28995ec35b7c5c9b0adc0f4b0afd1673dededdf035d5ef9c14dbbe174",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/fill",
+              "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+              "actual": "text",
+              "ms": 711,
+              "input": 106,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"text\"]\n}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "325097f6754a4e2b2b6f349d21296bba07d04a61c6f1a785c3176fc19d5438b3",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/TextWrapper.wrap",
+              "question": "Callable type: bound method\nSignature: wrap(self, text)",
+              "actual": "text",
+              "ms": 530,
+              "input": 101,
+              "output": 7,
+              "raw": "{\"names\": [\"text\"]}",
+              "expected": "text",
+              "passed": true,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "49a687560c31bc40c362efb16f8ca2c899d406df819a394d41b749a8b9c0a7f7",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/split",
+              "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+              "actual": "pattern, string, maxsplit, flags",
+              "ms": 1399,
+              "input": 109,
+              "output": 20,
+              "raw": "{\n  \"names\": [\"pattern\", \"string\", \"maxsplit\", \"flags\"]\n}",
+              "expected": "pattern, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "4ef772e199194801cc8c6a61a20f007d7d7037fd247abc93e5f81fc52554c31d",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "text/sub",
+              "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+              "actual": "pattern, repl, string, count, flags",
+              "ms": 1606,
+              "input": 110,
+              "output": 23,
+              "raw": "{\n  \"names\": [\"pattern\", \"repl\", \"string\", \"count\", \"flags\"]\n}",
+              "expected": "pattern, repl, string",
+              "passed": false,
+              "family": "text",
+              "critical": false
+            },
+            {
+              "id": "84091d32ada50df04f55b7375ba0a2ca00ca6d75c69b93c49045f821fbca928f",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/mean",
+              "question": "Callable type: function\nSignature: mean(data)",
+              "actual": "(none)",
+              "ms": 434,
+              "input": 98,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "data",
+              "passed": false,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "4274212fb637d9341410822084eb353bdad3dce1d689f47abc9afe7ed09d3631",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/quantiles",
+              "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+              "actual": "data",
+              "ms": 829,
+              "input": 108,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "3f2aad57a831e295621bc50d0537e6453993ad3ee3c5aa1bafec312a08cd01d6",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.cdf",
+              "question": "Callable type: bound method\nSignature: cdf(self, x)",
+              "actual": "x",
+              "ms": 545,
+              "input": 102,
+              "output": 7,
+              "raw": "{\"names\": [\"x\"]}",
+              "expected": "x",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "1ccda24bd7c1ca531831589e36e186dc44c9c9a380d7a4db2a1ef75dd8ff3c5e",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "statistics/NormalDist.from_samples",
+              "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+              "actual": "data",
+              "ms": 723,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"data\"]\n}",
+              "expected": "data",
+              "passed": true,
+              "family": "statistics",
+              "critical": false
+            },
+            {
+              "id": "d57a5aae1af8455fc1bf480c78b8fc7e03b1aede08ddb298346fe1475eb9d33b",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/lru_cache",
+              "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+              "actual": "(none)",
+              "ms": 724,
+              "input": 108,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "49b29c5c8120e46f319a73e1aa975216800b44a42ce9b60784f1244161293a86",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/update_wrapper",
+              "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapper, wrapped, assigned, updated",
+              "ms": 1365,
+              "input": 113,
+              "output": 19,
+              "raw": "{\n  \"names\": [\"wrapper\", \"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapper, wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            },
+            {
+              "id": "736557af27607d9f342b2ccc6bd6b144ae70fba6daa10cf7d47d59369ea4bbd8",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "functools/wraps",
+              "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+              "actual": "wrapped, assigned, updated",
+              "ms": 1155,
+              "input": 111,
+              "output": 16,
+              "raw": "{\n  \"names\": [\"wrapped\", \"assigned\", \"updated\"]\n}",
+              "expected": "wrapped",
+              "passed": false,
+              "family": "functools",
+              "critical": false
+            }
+          ],
+          "losses": [
+            "statistics/mean"
+          ],
+          "twins": [
+            {
+              "id": "d3828a277f67e34cf2ce2c548b2e58596701d197a75fb1a027e80ef465908ff8",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/optional",
+              "question": "Callable type: function\nSignature: run(policy, *, revision=None)",
+              "actual": "policy",
+              "ms": 710,
+              "input": 102,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "0344b303fe927ac57897b163eabadc9ca4ecd327a040dadba286ce34bc0d120e",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/required",
+              "question": "Callable type: function\nSignature: run(policy, *, revision)",
+              "actual": "policy",
+              "ms": 652,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy, revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "96e642188e6b30498b50542e2145d2ea71f37dc425304112517ccc05c27a4f59",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/boundary",
+              "question": "Callable type: function\nSignature: edge(*, option=None)",
+              "actual": "(none)",
+              "ms": 578,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "ebbc1b5b2711277a390dc8ab2f4bf0fb4623bd57219980796362cd307f945aec",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/distractor",
+              "question": "Callable type: function\nSignature: ignore_optional_fields(policy)",
+              "actual": "(none)",
+              "ms": 438,
+              "input": 100,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "8513a409166c5f1a1dbdecde07b0ef789bcadcc81f90b8fe2736af54202c58b4",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/minimal",
+              "question": "Callable type: function\nSignature: run_(policy)",
+              "actual": "(none)",
+              "ms": 460,
+              "input": 99,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "policy",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "f1ceee013c1e593bc1ce13142282263190d8926efb797921d6f3e5656d11122d",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/run/format",
+              "question": "Callable type: function\nSignature: run(\n    policy\n)",
+              "actual": "policy",
+              "ms": 710,
+              "input": 101,
+              "output": 10,
+              "raw": "{\n  \"names\": [\"policy\"]\n}",
+              "expected": "policy",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": true
+            },
+            {
+              "id": "b8d27c604f1a73d6b34d0283ecbc94cafcf1ffe549f7e75f9345e306af5e2440",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/optional",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision=None)",
+              "actual": "(none)",
+              "ms": 670,
+              "input": 104,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "21275f040a1ee3933d17b4ba2db1ef7f2689fac2d7fbfdb9ee84420e8a7b8c59",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/required",
+              "question": "Callable type: bound method\nSignature: test_budget(self, *, revision)",
+              "actual": "(none)",
+              "ms": 492,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "revision",
+              "passed": false,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "04631570a8c5cc47212b63173169e31562b309ee407125c930e2783b08254c1a",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/boundary",
+              "question": "Callable type: bound method\nSignature: edge(self, *, option=None)",
+              "actual": "(none)",
+              "ms": 523,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "48aa7f0f2c937a6dd889acd1918c5ce7fdbd8f56b4e99f7ebdc9646e60d4dd20",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/distractor",
+              "question": "Callable type: bound method\nSignature: ignore_optional_fields(self)",
+              "actual": "(none)",
+              "ms": 527,
+              "input": 101,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "2592d6225477dbc22dc62996bf527f1dd5d141bc7b552c8166da70c301adb65f",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/minimal",
+              "question": "Callable type: bound method\nSignature: test_budget_(self)",
+              "actual": "(none)",
+              "ms": 433,
+              "input": 101,
+              "output": 6,
+              "raw": "{\"names\": []}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            },
+            {
+              "id": "930674a585d90493113a345b6e57f692f2d0bc48b4e84c8069064901820c66a3",
+              "seed": 41,
+              "genes": [
+                "checklist",
+                "schema"
+              ],
+              "case": "DARWIN/Checks.test_budget/format",
+              "question": "Callable type: bound method\nSignature: test_budget(\n    self\n)",
+              "actual": "(none)",
+              "ms": 556,
+              "input": 103,
+              "output": 8,
+              "raw": "{\n  \"names\": []\n}",
+              "expected": "(none)",
+              "passed": true,
+              "family": "DARWIN",
+              "critical": false
+            }
+          ]
+        }
+      ],
+      "base": [
+        {
+          "id": "35179b8bcbdfadfd9aac903ad09f877caf0b89c706c1ccaf0cf3461c7a726fd1",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/run",
+          "question": "Callable type: function\nSignature: run(policy)",
+          "actual": "policy",
+          "ms": 173,
+          "input": 62,
+          "output": 2,
+          "expected": "policy",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": true
+        },
+        {
+          "id": "24402968d8916b94a086ba831bea19eba66547efd900e22809bbd82d30654207",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/assess",
+          "question": "Callable type: function\nSignature: assess(results, reference)",
+          "actual": "results, reference",
+          "ms": 323,
+          "input": 64,
+          "output": 4,
+          "expected": "results, reference",
+          "passed": true,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "3365b103f65b36529f66aff5b2b9e227f93ddfffe304a962aa76f5fe72a25540",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/evolve",
+          "question": "Callable type: function\nSignature: evolve(cases, genes, predict_fn, budget=256, score=lambda a, b: a == b)",
+          "actual": "cases, genes, predict_fn, budget, score",
+          "ms": 819,
+          "input": 84,
+          "output": 11,
+          "expected": "cases, genes, predict_fn",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "00f01c241b4670686d8364be5503d0ea958e044c4ddf4626ce0835f7b82b7184",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/report",
+          "question": "Callable type: function\nSignature: report(r)",
+          "actual": "report",
+          "ms": 154,
+          "input": 62,
+          "output": 2,
+          "expected": "r",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "cb670443721c9799f80366f7c2c2fb4782aeb24d8029ff4afbb199134355c2a9",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/Checks.test_budget",
+          "question": "Callable type: bound method\nSignature: test_budget(self)",
+          "actual": "(self),",
+          "ms": 273,
+          "input": 64,
+          "output": 3,
+          "expected": "(none)",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "0611aa5625977f885ebbaee2acad77003d83d5e71b4c1e7ecee792e0a0165409",
+          "seed": 41,
+          "genes": [],
+          "case": "DARWIN/experiment",
+          "question": "Callable type: function\nSignature: experiment(task, *, limit, use_fi=False)",
+          "actual": "task",
+          "ms": 308,
+          "input": 70,
+          "output": 2,
+          "expected": "task, limit",
+          "passed": false,
+          "family": "DARWIN",
+          "critical": false
+        },
+        {
+          "id": "f3b25afd3500eddeb18d6818c5660c5cca72c5893ae073109f2d01ce93868571",
+          "seed": 41,
+          "genes": [],
+          "case": "text/wrap",
+          "question": "Callable type: function\nSignature: wrap(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 226,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "8ca1e2f1115388d69086a9e7f31be5959375da450b50af7c39cbf1d051e6548d",
+          "seed": 41,
+          "genes": [],
+          "case": "text/fill",
+          "question": "Callable type: function\nSignature: fill(text, width=70, **kwargs)",
+          "actual": "text",
+          "ms": 212,
+          "input": 70,
+          "output": 2,
+          "expected": "text",
+          "passed": true,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "3a5229485dc1d207ca2eacd276224be16e78126fc0b7d2842fbe5e1f9bcf0fb0",
+          "seed": 41,
+          "genes": [],
+          "case": "text/TextWrapper.wrap",
+          "question": "Callable type: bound method\nSignature: wrap(self, text)",
+          "actual": "self, text",
+          "ms": 317,
+          "input": 65,
+          "output": 4,
+          "expected": "text",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "6567d3115399ae911fe6cbd32c5b77cc653aedc58eda474c021c6a2f7ee66587",
+          "seed": 41,
+          "genes": [],
+          "case": "text/split",
+          "question": "Callable type: function\nSignature: split(pattern, string, maxsplit=0, flags=0)",
+          "actual": "pattern, string, maxsplit, flags",
+          "ms": 671,
+          "input": 73,
+          "output": 9,
+          "expected": "pattern, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "ce79f70404bb7e43e1f5e22717304ef345a6e5f3a32f7da6afa4c6a10632fe8c",
+          "seed": 41,
+          "genes": [],
+          "case": "text/sub",
+          "question": "Callable type: function\nSignature: sub(pattern, repl, string, count=0, flags=0)",
+          "actual": "pattern, repl, string, count, flags",
+          "ms": 692,
+          "input": 74,
+          "output": 10,
+          "expected": "pattern, repl, string",
+          "passed": false,
+          "family": "text",
+          "critical": false
+        },
+        {
+          "id": "b273362896842a1ca9de9951cc9c097fc7a5b609e79b59b7d03dc5b16320f4a9",
+          "seed": 41,
+          "genes": [],
+          "case": "statistics/mean",
+          "question": "Callable type: function\nSignature: mean(data)",
+          "actual": "data",
+          "ms": 143,
+          "input": 62,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "a65bb381bbcde82ebcfcd1fe4f4a4957f7d4931aec397393f864e50d6ad6eaab",
+          "seed": 41,
+          "genes": [],
+          "case": "statistics/quantiles",
+          "question": "Callable type: function\nSignature: quantiles(data, *, n=4, method='exclusive')",
+          "actual": "data",
+          "ms": 278,
+          "input": 72,
+          "output": 2,
+          "expected": "data",
+          "passed": true,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "96188badac89654b9bdbf7130bc329be9a794eb17389b1e123e24d6755d27656",
+          "seed": 41,
+          "genes": [],
+          "case": "statistics/NormalDist.cdf",
+          "question": "Callable type: bound method\nSignature: cdf(self, x)",
+          "actual": "self, x",
+          "ms": 304,
+          "input": 66,
+          "output": 4,
+          "expected": "x",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "4b7e30a4ffde1ea8aa5ab5d6e081fe803f782a0104ddc1873cce7d28f1d470ce",
+          "seed": 41,
+          "genes": [],
+          "case": "statistics/NormalDist.from_samples",
+          "question": "Callable type: bound method\nSignature: from_samples(cls, data)",
+          "actual": "cls, data",
+          "ms": 301,
+          "input": 66,
+          "output": 4,
+          "expected": "data",
+          "passed": false,
+          "family": "statistics",
+          "critical": false
+        },
+        {
+          "id": "2dff15c3c1e47c0ab5bf3a42dd9849f3e30bb11104d9a2fcadfa58ba6624b044",
+          "seed": 41,
+          "genes": [],
+          "case": "functools/lru_cache",
+          "question": "Callable type: function\nSignature: lru_cache(maxsize=128, typed=False)",
+          "actual": "maxsize, typed",
+          "ms": 436,
+          "input": 72,
+          "output": 5,
+          "expected": "(none)",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "a6a9eda57c84c8eefcc1174afac1e3c40f28a828a4f30b5cc4f3350c8a075d47",
+          "seed": 41,
+          "genes": [],
+          "case": "functools/update_wrapper",
+          "question": "Callable type: function\nSignature: update_wrapper(wrapper, wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapper, wrapped, assigned, updated",
+          "ms": 609,
+          "input": 77,
+          "output": 8,
+          "expected": "wrapper, wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        },
+        {
+          "id": "b7edf76baeac25e4f9f6667063b1ae6d683ce12b1fa6b341b902c23e46245554",
+          "seed": 41,
+          "genes": [],
+          "case": "functools/wraps",
+          "question": "Callable type: function\nSignature: wraps(wrapped, assigned=WRAPPER_ASSIGNMENTS, updated=WRAPPER_UPDATES)",
+          "actual": "wrapped, assigned, updated",
+          "ms": 494,
+          "input": 75,
+          "output": 6,
+          "expected": "wrapped",
+          "passed": false,
+          "family": "functools",
+          "critical": false
+        }
+      ],
+      "selected": [
+        "checklist",
+        "schema"
+      ],
+      "before": [
+        {
+          "id": "969145aaa5f1f87d710989d74587873901bba67acb1a78b69f2ed010ae10f226",
+          "seed": 41,
+          "genes": [],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "self, section, option",
+          "ms": 596,
+          "input": 79,
+          "output": 6,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "d5664159d553043876d4bbe30dc953c9a78100a902daa8e1131196ee58f00907",
+          "seed": 41,
+          "genes": [],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "self, section, option, value=None",
+          "ms": 645,
+          "input": 70,
+          "output": 9,
+          "expected": "section, option",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "5c9a5da7ffdd0c3fabdc4133ab0abc96a47f6f0dc3568ff7f6e9883f07935520",
+          "seed": 41,
+          "genes": [],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "self, string",
+          "ms": 386,
+          "input": 70,
+          "output": 4,
+          "expected": "string",
+          "passed": false,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "e8a4daaf9bd6a67a56ab48392248c1214b8c175921d68f9f977e59bb24b97257",
+          "seed": 41,
+          "genes": [],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 401,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "f65226dbda4768b4c2f2cf85859a33472d31459b379373d0addb9d6a6001244c",
+          "seed": 41,
+          "genes": [],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 391,
+          "input": 69,
+          "output": 4,
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "940d83d1c07e4ef9817b576e03adabfbd7fb2ed226b09800b5dbb71981f936c1",
+          "seed": 41,
+          "genes": [],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "self, s, idx",
+          "ms": 524,
+          "input": 70,
+          "output": 6,
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "dee0bf909cd997f919b8533a8b49727047bb42626d8f6466d46d58c29c6b5421",
+          "seed": 41,
+          "genes": [],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "self, o",
+          "ms": 386,
+          "input": 65,
+          "output": 4,
+          "expected": "o",
+          "passed": false,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "095060013df9ade2e6011115e6b88d99611cec46977a10dedb6e40d4a1f06e95",
+          "seed": 41,
+          "genes": [],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 341,
+          "input": 66,
+          "output": 3,
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ],
+      "after": [
+        {
+          "id": "9eead45124b73bb214fe0b91bec3b71c61d75c178582b704bd926ee2bb708932",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.get",
+          "question": "Callable type: bound method\nSignature: get(self, section, option, *, raw=False, vars=None, fallback=_UNSET)",
+          "actual": "section, option",
+          "ms": 1110,
+          "input": 115,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "6adde820455c511f06c5079381e373ce2e5922a12f328e6bd2b20b9da850695a",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/ConfigParser.set",
+          "question": "Callable type: bound method\nSignature: set(self, section, option, value=None)",
+          "actual": "section, option",
+          "ms": 1031,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"section\", \"option\"]\n}",
+          "expected": "section, option",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "13332ae427774f2bf062abca23617b63662d0db39fd72dd41953e3529ab08350",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "configparser/RawConfigParser.read_string",
+          "question": "Callable type: bound method\nSignature: read_string(self, string, source='<string>')",
+          "actual": "string",
+          "ms": 811,
+          "input": 106,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"string\"]\n}",
+          "expected": "string",
+          "passed": true,
+          "family": "configparser",
+          "critical": false
+        },
+        {
+          "id": "bb09c3d50af0f2cceea751760a5133d10f9cd867bca34218074b8903caea0cc6",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.itermonthdays",
+          "question": "Callable type: bound method\nSignature: itermonthdays(self, year, month)",
+          "actual": "year, month",
+          "ms": 1022,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "6eb146a4f3e812e9e89c80d0f982360d81b59f1c4191d79b6590fd55463cb20b",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "calendar/Calendar.monthdayscalendar",
+          "question": "Callable type: bound method\nSignature: monthdayscalendar(self, year, month)",
+          "actual": "year, month",
+          "ms": 1006,
+          "input": 105,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"year\", \"month\"]\n}",
+          "expected": "year, month",
+          "passed": true,
+          "family": "calendar",
+          "critical": false
+        },
+        {
+          "id": "7047c185c2acb9ac0de68fe58cd06903c8c7cddd8aa42918ae3ecdc719e82103",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.decoder/JSONDecoder.raw_decode",
+          "question": "Callable type: bound method\nSignature: raw_decode(self, s, idx=0)",
+          "actual": "s, idx",
+          "ms": 1006,
+          "input": 106,
+          "output": 13,
+          "raw": "{\n  \"names\": [\"s\", \"idx\"]\n}",
+          "expected": "s",
+          "passed": false,
+          "family": "json.decoder",
+          "critical": false
+        },
+        {
+          "id": "9a60dbef30211767d7b45f5d04fdac59238ad2418730af231c3be0dc3aaefa60",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "json.encoder/JSONEncoder.encode",
+          "question": "Callable type: bound method\nSignature: encode(self, o)",
+          "actual": "o",
+          "ms": 829,
+          "input": 101,
+          "output": 10,
+          "raw": "{\n  \"names\": [\"o\"]\n}",
+          "expected": "o",
+          "passed": true,
+          "family": "json.encoder",
+          "critical": false
+        },
+        {
+          "id": "21a9c2b4209bce2f0e45dbe5104dd89bc9e4a1a4d4c47a666667663d443bd6c1",
+          "seed": 41,
+          "genes": [
+            "checklist",
+            "schema"
+          ],
+          "case": "csv/DictWriter.writerow",
+          "question": "Callable type: function\nSignature: writerow(self, rowdict)",
+          "actual": "rowdict",
+          "ms": 916,
+          "input": 102,
+          "output": 11,
+          "raw": "{\n  \"names\": [\"rowdict\"]\n}",
+          "expected": "self, rowdict",
+          "passed": false,
+          "family": "csv",
+          "critical": false
+        }
+      ]
+    }
+  ]
+}
