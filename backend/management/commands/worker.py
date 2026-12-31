@@ -1,4 +1,7 @@
 import time
+from datetime import timedelta
+from django.utils import timezone
+from django.db import OperationalError
 from django.core.management.base import BaseCommand
 from django.db import transaction, close_old_connections
 from backend.audit import run_audit
@@ -7,6 +10,15 @@ from backend.models import Run
 from backend.provider import Ollama
 from backend.cloud import FreeModel
 from backend.suite import signature_suite
+
+
+def expire_interrupted():
+    # Each hosted call emits progress before a 13s rate limit and a 90s timeout.
+    # Never replay requests automatically, even if a deploy interrupted a trial.
+    now = timezone.now()
+    return Run.objects.filter(status="running", config__cloud=True,
+                              updated__lt=now-timedelta(minutes=3)).update(
+        status="failed", updated=now, error="Worker interrupted or timed out. Start a new trial.")
 
 
 def process_one():
@@ -18,7 +30,9 @@ def process_one():
         run.save()
     def emit(event):
         run.progress = event
-        run.save(update_fields=["progress", "updated"])
+        if not Run.objects.filter(pk=run.pk, status="running").update(
+                progress=event, updated=timezone.now()):
+            raise RuntimeError("Inactive run")
     try:
         cloud = run.config.get("cloud",False)
         chat = (FreeModel if cloud else Ollama)(run.config["model"])
@@ -32,7 +46,9 @@ def process_one():
         result = run_audit(cases, chat, pairs=run.config.get("pairs", 0), rounds=run.config["rounds"],
                           budget=run.config["budget"], emit=emit, **kwargs)
         result["tokens"] = chat.tokens
-        complete(run, result)
+        with transaction.atomic():
+            if Run.objects.select_for_update().get(pk=run.pk).status == "running":
+                complete(run, result)
         return True
     except OSError:
         run.error = ("Check hosted model availability and free request limits." if run.config.get("cloud") else "Check Ollama and the selected model.")
@@ -43,7 +59,8 @@ def process_one():
     except Exception as exc:
         run.error = "Evaluation failed: " + type(exc).__name__
         run.status = "failed"
-    run.save(update_fields=["status", "error", "updated"])
+    Run.objects.filter(pk=run.pk, status="running").update(
+        status="failed", error=run.error, updated=timezone.now())
     return True
 
 
@@ -54,9 +71,20 @@ class Command(BaseCommand):
         parser.add_argument("--once", action="store_true")
 
     def handle(self, *args, **opts):
+        next_check = 0
         while True:
             close_old_connections()
-            worked = process_one()
+            try:
+                if time.monotonic() >= next_check:
+                    expire_interrupted()
+                    next_check = time.monotonic() + 30
+                worked = process_one()
+            except OperationalError:
+                if opts["once"]:
+                    raise
+                self.stderr.write("Database unavailable. Retrying worker in five seconds.")
+                time.sleep(5)
+                continue
             if opts["once"]:
                 return
             if not worked:

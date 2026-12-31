@@ -52,3 +52,18 @@ class HostedTests(TestCase):
         self.assertEqual(request.full_url,"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
         self.assertEqual(request.get_header("Authorization"),"Bearer test")
         self.assertIn(b"gemini-3.1-flash-lite",request.data)
+
+    def test_expire_only_interrupted_hosted_runs(self):
+        from datetime import timedelta
+        from django.utils import timezone
+        from backend.management.commands.worker import expire_interrupted
+        stale = Run.objects.create(status="running", config={"cloud": True})
+        local = Run.objects.create(status="running", config={})
+        fresh = Run.objects.create(status="running", config={"cloud": True})
+        Run.objects.filter(pk__in=[local.pk, stale.pk]).update(
+            updated=timezone.now()-timedelta(minutes=4))
+        self.assertEqual(expire_interrupted(), 1)
+        stale.refresh_from_db()
+        self.assertEqual(stale.status, "failed")
+        self.assertEqual(Run.objects.filter(status="running").count(), 2)
+        self.assertEqual(expire_interrupted(), 0)
