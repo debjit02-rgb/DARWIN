@@ -1,9 +1,7 @@
 import time
 from urllib.error import HTTPError
-from datetime import time
-from urllib.error import HTTPErrordelta
-from django.utils import time
-from urllib.error import HTTPErrorzone
+from datetime import timedelta
+from django.utils import timezone
 from django.db import OperationalError
 from django.core.management.base import BaseCommand
 from django.db import transaction, close_old_connections
