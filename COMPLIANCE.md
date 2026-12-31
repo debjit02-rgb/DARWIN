@@ -16,13 +16,19 @@ Reviewed the [event page](https://spaces.geekroom.co.in/hackathons/future-agi-ha
 | Public runnable repo, problem, setup and stack | README, deployment guide and committed app | Prepared |
 | Demo video up to three minutes | Script prepared. Form link fields do not supersede the participant guide | Recording pending |
 | Explain hallucination safeguards | README and submission paragraph | Prepared |
-| Disclose work before Dec 15 | Owner must confirm prior work and identify reused components | Pending |
+| Disclose work before Dec 15 | Owner confirmed no prior DARWIN work | Confirmed |
 | Live and presentation links | Live demo available. Form lists presentation as optional | Partial |
 | Real value, works live, hallucination handling, agent design | Four equal 25% rubric categories. Show real failure, public run, release veto and search trace | Evidence prepared, no self-awarded score |
-| Potential +10 for Future AGI traces and evals | Local replay trace and evaluator evidence only. Still need suitable trace and evaluation screenshots and an on-screen walkthrough | Unclaimed |
+| Potential +10 for Future AGI traces and evals | Local inference and replay traces plus evaluator evidence only. Still need suitable trace and evaluation screenshots and an on-screen walkthrough | Unclaimed |
 
 ## Integration boundary
 
 The signed-in dashboard did not expose a downloadable Track 03 kit in the reviewed areas. Obtain the organizer's exact version, public or authorized dataset, harness and compute rules. Pin their hashes, run the reference unchanged first, map scores to the offline adapter, constrain settings to the actual allowed set, then run all arms under the same budget. Keep private and hidden fixtures out of the repository. No official run can be inferred from this study.
 
 For hosted evidence, open [Future AGI Keys](https://app.futureagi.com/dashboard/keys) as a workspace administrator, create a project-specific key pair, and store FI_API_KEY and FI_SECRET_KEY in an owner-controlled server secret store. See [key management](https://docs.futureagi.com/docs/admin-settings/api-keys). Do not paste keys into chat or public screenshots. The local study deliberately uses an in-memory exporter. Setting keys alone does not send spans. Before any upload, verify free allowance and organizer data policy, connect a hosted exporter, then capture a genuine live trace, evaluation and repair. Hosted datasets and experiment tracking are unverified.
+
+## Recheck and disclosure
+
+Debjit Modak confirmed that no DARWIN code, assets or experiments predate December 15, 2026. The event page still gives January 7, 2027 at 11:59 PM IST. The guide lists the four 25% criteria and potential ten-point bonus. The [December 28 qualification document](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit) linked by the registered dashboard describes itself as a draft. It names Future AGI evals but supplies no direct starter or practice download. The reviewed organizer emails had no matching kit. Ask the dashboard participants group for the starter revision, practice tests, evaluation command, permitted modifications and resource limits. Do not treat Omega, this repository or a guessed interface as the organizer baseline.
+
+The project now scans actual direct callers under a proposed interface change. This is static analysis of selected Python files. It does not implement general repository-wide symbol resolution or enforce a merge policy. The contract tool remains separate from the competition agent. Use backend.intake only as a provenance preflight. No official benchmark result or prize entitlement is asserted.

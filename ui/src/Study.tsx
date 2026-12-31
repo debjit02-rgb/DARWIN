@@ -1,3 +1,4 @@
+import { ContractEvidence } from "./ContractEvidence";
 import { useState } from "react";
 import data from "./study.json";
 import { download } from "./model";
@@ -105,6 +106,7 @@ export function Study() {
         structured names and received an explicit rule for defaults. Inspect
         seed {data.seed} below.
       </p>
+      <ContractEvidence />
       <div className="row tools">
         {(["twins", "dev", "hold"] as const).map((id, i) => (
           <button

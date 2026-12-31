@@ -231,6 +231,16 @@ export function ModelRuns({ hosted }: { hosted: boolean }) {
             </button>
           </div>
           {health.cloud && (
+            <details>
+              <summary>Private backup</summary>
+              <p>Includes all saved runs and failure history. Keep the current workspace key separately. You need it to restore this file after key rotation.</p>
+              <button disabled={busy || pending} onClick={() =>
+                api("snapshot", {}, "darwin.snapshot.fernet").catch(e => setError(msg(e)))}>
+                Download encrypted backup
+              </button>
+            </details>
+          )}
+          {health.cloud && (
             <p>
               Hosted trial · 5 development and 2 reserved cases. Requests send
               bundled Python signatures and model outputs to Google Gemini. Free

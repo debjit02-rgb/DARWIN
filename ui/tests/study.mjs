@@ -36,3 +36,24 @@ test("the signed-off display includes every miss and the rejection", () => {
     });
   }
 });
+
+test("local contract comparison links each seed to actual spans and predictions", () => {
+  const report = JSON.parse(readFileSync(new URL("../src/contracts.json", import.meta.url)));
+  const run = JSON.parse(gunzipSync(readFileSync(new URL("../../evidence/contracts.json.gz", import.meta.url))));
+  assert.equal(run.official, false);
+  for (const [name,id,n] of [["inference", report.trace,17],["equals",report.replay,151]]) {
+    const saved=JSON.parse(gunzipSync(readFileSync(new URL("../../evidence/"+name+".json.gz",import.meta.url))));
+    assert.equal(saved.trace,id);
+    assert.equal(saved.spans.length,n);
+    assert.ok(saved.spans.every(x=>x.context.trace_id==="0x"+id));
+  }
+  assert.equal(report.calls,150);
+  assert.deepEqual(report.examples,run.rows.filter(x=>x.seed===11));
+  for (const part of report.parts) for (const [i,seed] of [11,23,41].entries()) {
+    const group=run.rows.filter(x=>x.seed===seed && x.split===part.name);
+    assert.equal(group.length,part.count);
+    assert.equal(group.filter(x=>x.before===x.expected).length,part.original[i]);
+    assert.equal(group.filter(x=>x.after===x.expected).length,part.passed[i]);
+    assert.equal(group.filter(x=>x.tool_only).length,part.tool_only[i]);
+  }
+});

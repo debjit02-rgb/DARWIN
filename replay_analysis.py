@@ -78,8 +78,10 @@ def summary(raw, transfer):
             summary[metric+"_sd"]=round(statistics.stdev(values),3)
         summary["count"]=len(section)//3
         parts.append(summary)
-    if len(rows)!=150 or len(raw["spans"])!=301: raise ValueError("Incomplete evidence")
-    compact=dict(parts=parts,trace=raw["trace"],calls=len(rows),
+    live=json.loads(gzip.decompress(Path("evidence/inference.json.gz").read_bytes()))
+    replay=json.loads(gzip.decompress(Path("evidence/equals.json.gz").read_bytes()))
+    if len(rows)!=150 or len(live["spans"])!=17 or len(replay["spans"])!=151: raise ValueError("Incomplete evidence")
+    compact=dict(parts=parts,trace=live["trace"],replay=replay["trace"],calls=len(rows),
         losses=sum(r["original"] and not r["passed"] for r in rows),
         milliseconds=sum(r["ms"] for r in rows),findings=transfer["findings"],
         totals=transfer["totals"],examples=[r for r in rows if r["seed"]==11])

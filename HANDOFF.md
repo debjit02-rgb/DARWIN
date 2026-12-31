@@ -22,3 +22,11 @@ Render auto-deploy was off. Use the free darwin-agent-lab service, manual deploy
 3. Improve keyword-only handling without regressing correct functions. Repeat with fresh cases. Test memory on many independent failures and compare at matched spend.
 4. Before the reported January 30 database expiry, make an off-service private snapshot and rehearse restoration using DEPLOY.md. Never commit archives or credentials.
 5. Use a clean checkout for new tests. Run the README test commands. Rebuild DARWIN.html whenever the UI changes. The signed-in private tab should not be refreshed until its work is saved.
+
+## Contract study release
+
+Start from GitHub main. The earlier checkpoint is 75843fc22fc15e81add15ea361d79ea23793bd4f. This section supersedes the preceding status on disclosure and research. Debjit confirmed no pre-December 15 work. Read BENCHMARK.md for the tool-only control, negative memory transfer result, local trace IDs and reproduction commands. The fresh cases are now public. Do not use them for another blind claim. The official baseline, organizer harness and hosted trace evidence remain outstanding. Use backend.intake only for offline artifact consistency. Follow DEPLOY.md for encrypted owner backups. Render showed January 30, 2027 as the expiry date. Keep the original key private.
+
+Local checks included PostgreSQL and 46 tests, 24 standalone tests, 15 frontend tests, TypeScript, a bundled browser test at 390, 820 and 1440 pixels, and a separate HTTP stand-in for the model workflow. Trace and evaluation evidence are local. The deployment record accompanying this release identifies the exact GitHub revision and remaining issues. Do not assume a later deploy still serves that version.
+
+Next, obtain the authorized Track 03 reference and practice kit. Confirm permitted changes, pin the original, execute it unchanged and review observed failures. Preserve the internal tool study separately. Confirm free Future AGI allowance before exporting any traces. Record the JUDGES.md demo on public pages only and obtain approval before publishing or submitting.

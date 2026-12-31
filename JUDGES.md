@@ -39,7 +39,7 @@ Record only public screens. Warm the service before recording. If genuine organi
 6. **Where does truth come from?** Python inspection labels trusted callables. A syntax parser checks labels and variations without executing generated code.
 7. **How do you prevent leakage?** Families are separated before optimization. Only development errors enter search, and all seeds choose policies before reserved scoring.
 8. **Is the holdout untouched by humans?** The original seven cases were known from earlier work. A follow-up introduced eight other functions in four different modules.
-9. **How much did memory help?** No improvement in selected score or call count appeared in this comparison. A broader study is needed.
+9. **How much did memory help?** No score advantage appeared in the first comparison. In the separate matched replay, cross-family ranking performed worse than shuffling. We did not deploy that ranking.
 10. **Why pay for twins?** A changed keyword exposed a failure missed by ordinary scores. The main comparison spent 72 logical requests across three seeds on this check.
 11. **Are the ablations equally expensive?** They share ceilings and use identical response records where possible. Actual usage varies with early exits and disabled stages.
 12. **Do three seeds establish significance?** No. Temperature-zero agreement is repeatability on a small suite. A broader sample is needed to estimate uncertainty.
@@ -48,6 +48,12 @@ Record only public screens. Warm the service before recording. If genuine organi
 15. **Is attribution causal?** A single-removal contrast measures dependence in this configuration. It does not establish a universal contribution.
 16. **What happens after a crash?** A stale hosted job is marked failed after inactivity. The worker restarts without resubmitting old inference calls.
 17. **How do you avoid duplicate spend?** An advisory lock guards job creation, active jobs block new submissions and rate limits bound starts. No automatic provider retries occur.
-18. **Where is Future AGI used?** The local Equals metric validates answers and FITracer records replay spans. Hosted observability is pending.
+18. **Where is Future AGI used?** The local Equals metric validates answers and FITracer records both replay and separate local inference spans. Hosted observability is pending.
 19. **What protects workspace data?** The private API checks access and CSRF. Public studies use separate packaged data. Database archives should stay encrypted and private.
 20. **What would change for enterprise use?** Add per-user authorization, durable independent workers, monitored recovery, repository-specific validation, broader blinded tests and human approval for deployment.
+
+## Recording update
+
+Replace seconds 95–115 with **Can a Python checker catch the mistake?** Show a required keyword missed by the local model. Scroll to the direct caller in backend/audit.py. Say “A Python checker catches this mistake without needing a model. Here is the actual caller that would fail if we introduced a required keyword. We can trace each inference and its evaluation locally. The official baseline comparison remains pending.” Keep the original video within 165 seconds. Capture only public pages at 1440×960. Never record the workspace connection, provider dashboards containing keys or private history.
+
+Disclose that the owner reports no DARWIN work before December 15. Demonstrate the current negative transfer result if asked about memory. Use the exact counts from BENCHMARK.md. A private recording and owner approval are still required before sharing.

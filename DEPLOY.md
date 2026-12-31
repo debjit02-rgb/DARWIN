@@ -52,3 +52,25 @@ Gunicorn serves one instance with four threads. Private requests require the bea
 ## External results
 
 After checking data-use rights, normalize externally scored outputs into one JSON object per line with exactly four fields. Use strings for id and family, and booleans for passed and critical. Run python -m backend.benchmark reference.jsonl candidate.jsonl. This local interchange format rejects invalid, duplicate and mismatched records and reports losses, critical outcomes and source hashes. It does not implement an unknown organizer protocol. No model or submitted agent is executed by the importer.
+
+## Owner recovery on the free service
+
+Render confirmed that managed exports are disabled on the free plan. In **Model runs**, unlock the private workspace, open **Private backup** and choose **Download encrypted backup**. The export contains all experiment rows and case history. It requires the workspace bearer key and CSRF token, refuses active jobs and has no corresponding online import. Restore from trusted copies only. This is an application snapshot, not a complete PostgreSQL server backup.
+
+Keep the random workspace key used at export in private credential storage, separate from the archive. A replacement key cannot decrypt a previous export. Never put a key on a command line. The snapshot uses authenticated Fernet encryption with a separate key derived via HKDF from the generated high-entropy workspace credential. Anyone with workspace access can export the workspace. Do not give that credential to judges.
+
+Create an empty disposable PostgreSQL database and use a clean checkout. Unset DATABASE_URL and Render variables before pointing Django at it. For a local installation using peer authentication, run the following after activating the Python environment.
+
+    createdb darwin_restore
+    export PGDATABASE=darwin_restore PGHOST=/tmp
+    python3 manage.py migrate
+    python3 manage.py restore_private ~/Downloads/darwin.snapshot.fernet
+    python3 manage.py check
+
+Change PGHOST to your PostgreSQL socket directory or configured test server. The restore command prompts privately for the original workspace key. Check counts and timestamps before considering a migration. Never restore into production.
+
+## External intake preflight
+
+Keep all inputs outside the checkout. Run `python3 -m backend.intake /private/path`. The directory needs manifest.json with source and revision strings, an allowed list of top-level configuration keys taken from the rules and an artifacts object. Its entries are starter, practice, harness, rules, baseline_config, candidate_config, baseline_results and candidate_results. Each entry holds a relative file name in file and the SHA-256 hex digest in sha256. Archive directories first. Configs are JSON objects. Reports follow the normalized format above. See tests/test_intake.py for a small example.
+
+This checks consistency against a supplied manifest. It cannot verify organizer authorship, inspect nested permissions or establish which agent produced the scores. Review provenance and permissions before running any external agent. Keep an untouched reference archive. This utility executes nothing and never marks a run official.

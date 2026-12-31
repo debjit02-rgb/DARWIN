@@ -159,7 +159,7 @@ export function download(value: unknown, name: string) {
   a.href = URL.createObjectURL(
     new Blob([JSON.stringify(value, null, 2)], { type: "application/json" }),
   );
-  a.download = "darwin-" + name + ".json";
+  a.download = "darwin-" + name.replace(/^darwin-/, "").replace(/\.json$/, "") + ".json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }

@@ -48,3 +48,46 @@ The workbench reads 18 functions from DARWIN, text utilities, statistics and fun
 The search ranks observed failure patterns, adds a single instruction or verification setting to the elite, and penalizes failed additions. It screens in batches of four, five and nine, with critical cases and prior misses first. An impossible win, critical loss or two stale attempts can end evaluation early. Gates in study.Gates require at least one extra pass, no development or reserved regressions, all tested twins, 18,000 tokens, 240 seconds and agreement over three runs. The operational Django worker uses its own shorter hosted protocol and export checks. It does not automatically deploy experimental policies.
 
 Local Future AGI Equals agreed with exact comparison for all 1,017 responses. FITracer emitted 1,088 local spans under trace **18abeba859e798e3a27980d01991479b** for replay, search, candidate decisions and evaluation. Model timings are measurements from capture, not live inference spans. This trace was not uploaded to a dashboard.
+
+## Transfer and attribution audit
+
+Rebuild with `python3 replay_analysis.py` in Python 3.12. [Per-case contrasts and exact prediction IDs](evidence/transfer.json) permit independent reanalysis of the original Qwen2.5 study. The observed factor scores in each seed were 6 for neither change, 11 for defaults only, 11 for schema only and 15 for both. The joint effect beyond the sum of individual gains was 15 − 11 − 11 + 6 = −1 case, despite the gain over the baseline. This is conditional on these inputs and decoding choices.
+
+We also compared two selectors over the stored, fully evaluated development policies. For each of four families and three seeds, hold that development family out of ranking. Shuffle the policies ten ways. Evaluate the first two policies either in shuffled order or after sorting by fewest regressions and most repairs on the remaining families. Counts refer to pooled predictions from both proposals, not the best score picked after seeing the test family.
+
+| Selector | Logical evaluations | Passes | Previously correct lost | Replayed tokens |
+|---|---:|---:|---:|---:|
+| Shuffled | 1,080 | 731 | 71 | 111,785 |
+| Ranked on other families | 1,080 | 580 | 80 | 94,294 |
+
+All 2,160 reads reuse earlier predictions. New physical requests and service fees were zero. The 120 paired orders reuse cases and predictions. They are not independent observations suitable for a binomial confidence interval. This is post-hoc analysis on a policy pool informed by the full development set. It neither estimates unseen performance nor tests the production duplicate filter. The transfer rule lost 151 passes and was excluded from production. The original search often stopped before a duplicate could matter. The live worker now looks back at up to 20 matching completed runs, using at most 30 proposals. It rejects exact ineffective repeats after normalizing whitespace and case, and keeps evidence of helpful alternatives. Only development feedback enters proposals. The duplicate test saves 18 model calls on a controlled repeated proposal. Production savings are unknown.
+
+## Repository impact
+
+The proposed addition of a required keyword named approval to optimize is tested in memory. It would invalidate five direct calls across backend/audit.py and tests/test_engine.py. Nothing in those files was changed to introduce that keyword. The tool compares explicit bindings under both signatures, flags rebindings, abstains on dynamic expansion and ignores indirect calls. Aliasing, shadowing, decorators, changes in default values and runtime dispatch require review. This is not a full dependency graph.
+
+## Local tool comparison • Qwen3 0.6B
+
+[Actual screen](screenshots/Contract-study.jpg) · [150 predictions](evidence/contracts.json.gz) · [Inference probe](evidence/inference.json.gz) · [Evaluation replay](evidence/equals.json.gz)
+
+| Set | Model correct, seeds 11 / 23 / 41 | Model plus checker | Checker alone |
+|---|---|---|---|
+| Development, 18 inputs | 3 / 2 / 2 | 18 / 18 / 18 | 18 / 18 / 18 |
+| Variations, 24 inputs | 3 / 3 / 4 | 24 / 24 / 24 | 24 / 24 / 24 |
+| Fresh, 8 inputs | 0 / 1 / 0 | 8 / 8 / 8 | 8 / 8 / 8 |
+
+The typed model answered 18 of 150 correctly. The checker replaced 132 incorrect outputs and lost zero correct ones. This is a deterministic repair of the interface contract, not evidence that a model learned. The parser alone matched the hybrid on every case. We would use the parser directly for this task. No competition permission for this tool is assumed. The sample SD of raw scores was 0.577 cases in each split and zero for the tool. Three seeds share inputs and do not support population claims.
+
+The fixed checker maps source declarations to inspect.Signature without executing the target. Fresh labels came from runtime inspection of eight functions across seven previously unused modules. The six variants per development anchor cover optional, required, boundary, distractor, minimal and formatting edits. The syntax oracle and checker both reason from Python declarations, so their shared assumptions limit independence. The fresh set is now public. Use new families for further blind evaluation.
+
+The three-seed capture used a Qwen3 0.6B GGUF on CPU, temperature 0.2, 42 generated tokens maximum and structured output. Invalid JSON counts as a miss. No cache, no paid API and 418.619 summed seconds including startup and scheduling. Exact token usage was unavailable. The initial trace was sampled out. Do not cite its empty span collection. A separate eight-request live probe produced 17 local spans under d1f20bfda991c080f9579a4971e83212. The independent evaluation replay used Future AGI Equals twice per row, retained all 151 spans under 9ec4b34c52c9453973367ee256cce2af and agreed with exact comparison throughout. Neither is hosted.
+
+Run with Python 3.12 and the V2.md model digest. Use a clean environment and new output names to preserve the archive.
+
+    python3 -m pip install -r requirements-study.txt
+    npm install --prefix tools node-llama-cpp@3.22.5
+    python3 contract_study.py "$GGUF" ../study-new.json.gz
+    python3 contract_study.py "$GGUF" ../probe-new.json.gz --probe
+    python3 replay_analysis.py
+
+The last command regenerates the public summary from the committed files. Run trace_replay.py only in a disposable checkout because it writes a new replay ID. For optional hosted tracing use the probe with --hosted only after confirming the free allowance and permission to transmit metadata. Supply FI_API_KEY, FI_SECRET_KEY and DARWIN_FI_FREE_CONFIRMED=yes in the process environment. Never include credentials in command history. Check dashboard ingestion before reporting any remote success. This path uses the pinned SDK register function for the standalone study. It does not instrument the Render worker or create a hosted dataset.

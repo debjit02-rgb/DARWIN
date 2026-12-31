@@ -39,21 +39,27 @@ def tracing(hosted):
         from fi_instrumentation.fi_types import ProjectType
         provider = register(project_name="DARWIN-contracts", project_type=ProjectType.OBSERVE, verbose=False)
     else:
-        provider = TracerProvider()
+        from opentelemetry.sdk.trace.sampling import ALWAYS_ON
+        provider = TracerProvider(sampler=ALWAYS_ON)
     provider.add_span_processor(SimpleSpanProcessor(sink))
     return provider, FITracer(provider.get_tracer("darwin.contracts")), sink
 
 
-def measure(path, output, hosted=False):
+def measure(path, output, hosted=False, probe=False):
     from evolve import fi_equal
-    groups = splits()
+    groups = {"fresh":list(fresh())} if probe else splits()
     provider, tracer, sink = tracing(hosted)
+    if not hosted:
+        with tracer.start_as_current_span("sampling check") as test:
+            if not test.is_recording():
+                raise RuntimeError("Local trace disabled")
+        sink.clear()
     proc = subprocess.Popen(["node",str(Path(__file__).parent/"tools/cpu.mjs"),str(path),"typed"],
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE,text=True)
     rows=[]
     try:
         with tracer.start_as_current_span("DARWIN internal contract audit") as root:
-            for seed in [11,23,41]:
+            for seed in ([11] if probe else [11,23,41]):
                 for split, cases in groups.items():
                     for c in cases:
                         with tracer.start_as_current_span("Qwen3 local inference") as span:
@@ -96,7 +102,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("gguf",type=Path)
     p.add_argument("output",type=Path)
+    p.add_argument("--probe",action="store_true")
     p.add_argument("--hosted",action="store_true")
     a=p.parse_args()
     if a.output.exists(): p.error("Choose a new output")
-    measure(a.gguf,a.output,a.hosted)
+    measure(a.gguf,a.output,a.hosted,a.probe)

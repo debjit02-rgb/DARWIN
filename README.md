@@ -17,7 +17,7 @@ Future AGI Hacks · PS02 Engineering at enterprise scale · Track 03 Beat Our Ag
 3. Expand **Which change helped?** to compare the two single-removal runs. Open **Evaluation record** to save the study.
 4. For a live run without inference costs, open **Experiments**, select synthetic approvals and run exact match. Inspect the lineage and champion. This demonstration uses a separate deterministic policy search.
 
-A sleeping free service may need time to start. Opening the packaged DARWIN.html locally gives access to recordings without a service. A private key is needed only for the hosted model queue.
+A sleeping free service may need time to start. Opening the packaged DARWIN.html locally gives access to recordings without a service. A private key is needed for the hosted model queue and encrypted recovery downloads.
 
 ## Architecture
 
@@ -65,7 +65,7 @@ In a second terminal activate the same environment, export the same PG variables
 ## Engineering notes
 
 - React, TypeScript and Vite compile to a self-contained HTML bundle. Gunicorn serves the public application, same-origin deterministic runs and Django API. No frontend build contains provider credentials.
-- Live worker proposals accept only guidance and a boolean verification setting. PostgreSQL stores runs and per-case outcomes. Failed repairs inform subsequent proposals within each run. The separate research runner explores a small set of instructions and structured output settings.
+- Live worker proposals accept only guidance and a boolean verification setting. PostgreSQL stores runs and per-case outcomes. Previously ineffective proposals inform later runs on the same suite, scorer, deployment type and model. The separate research runner explores a small set of instructions and structured output settings.
 - **Hallucination handling.** DARWIN compares model output with trusted labels, tracks extra and missing arguments, tests controlled edits and flags regressions. The model never supplies its own answer key. A failed release check prevents runnable agent export. Checks cover only tested cases. A policy JSON is an inspection artifact and does not certify safety.
 - [Operations and recovery](DEPLOY.md) · [Technical limitations and method](BENCHMARK.md) · [Demo script, pitch and questions](JUDGES.md) · [Release tracker](HANDOFF.md)
 
@@ -74,3 +74,9 @@ In a second terminal activate the same environment, export the same PG variables
 Earlier captures of the original interface. Current study results are available in the interactive replay.
 
 [Desktop](screenshots/DARWIN-Desktop.jpg) · [Mobile](screenshots/DARWIN-Mobile.jpg) · [Laboratory](screenshots/DARWIN-Laboratory.jpg) · [Orbit](screenshots/DARWIN-Orbit.jpg)
+
+## Inspect a breaking change
+
+Open **Model runs → Can a Python checker catch the mistake?** to explore the internal model-versus-tool experiment and the direct calls affected by a proposed signature change. Run the static check locally with `python3 -m backend.contracts SYMBOL before.py after.py callers.py`. It does not import the target. Verify the results before relying on them, particularly where local names can be shadowed. [Evidence and reproduction](BENCHMARK.md) · [Recovery and intake](DEPLOY.md) · [Recording and questions](JUDGES.md)
+
+[Open the contract checker screenshot](screenshots/Contract-study.jpg). Three local Qwen3 seeds exposed a concrete limit. The checker alone matched every corrected output. The original 7B candidate remains blocked.
