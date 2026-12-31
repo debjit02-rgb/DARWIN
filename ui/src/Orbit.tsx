@@ -1,5 +1,7 @@
-import { useEffect, useId, useRef, useState, memo } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pad } from "./model.ts";
+import { rings, heroFrame, stageAt, approach } from "./orbitMotion.ts";
+import { getAtlas, paint } from "./ringAtlas.ts";
 const stages = [
   [
     "Baseline agent",
@@ -55,192 +57,270 @@ export function Mark() {
     </svg>
   );
 }
-const Dial = memo(function Dial({
-  active = -1,
-  flip = -1,
-}: {
-  active?: number;
-  flip?: number;
-}) {
-  const uid = useId();
-  return (
-    <svg viewBox="-540 -540 1080 1080" className="dial" aria-hidden="true">
-      {Array.from({ length: 26 }, (_, j) => {
-        const i = j % 21,
-          s = Math.floor(i / 3),
-          r = 24 + j * 20,
-          len = 2 * Math.PI * r,
-          fs = 9 + j * 0.35;
-        const word =
-          (j % 3 === 0 ? stages[s][2] : stages[s][0].toUpperCase()) +
-          "  ·  DARWIN  /  ";
-        const span = len * (0.43 + 0.51 * (0.5 + 0.5 * Math.sin(j * 8.91)));
-        const label = word
-          .repeat(Math.ceil(span / (fs * 0.6 * word.length)))
-          .slice(0, Math.floor(span / (fs * 0.61)));
-        const pathId = uid + "r" + j;
-        return (
-          <g
-            key={j}
-            transform={"rotate(" + (j * 137 + 20) + ")"}
-            className={active === s ? "lit" : ""}
-          >
-            <circle
-              r={r}
-              stroke="currentColor"
-              opacity=".29"
-              strokeWidth="1"
-              fill="none"
-              strokeDasharray=".9 8"
-            />
-            <path
-              id={pathId}
-              fill="none"
-              d={
-                "M0 -" +
-                r +
-                "a" +
-                r +
-                " " +
-                r +
-                " 0 1 1 0 " +
-                2 * r +
-                "a" +
-                r +
-                " " +
-                r +
-                " 0 1 1 0 " +
-                -2 * r
-              }
-            />
-            <g
-              className="revolve"
-              style={{
-                animationDuration: 65 + j * 4 + (j % 4) * 15 + "s",
-                animationDirection:
-                  (j % 4 === 0) !== (s === flip) ? "reverse" : "normal",
-                animationPlayState: s === active ? "paused" : undefined,
-              }}
-            >
-              <text
-                fontSize={fs}
-                fill="currentColor"
-                style={{ opacity: 0.74 + 0.24 * Math.sin(j * 0.8) }}
-                dy={fs * 0.34}
-              >
-                <textPath
-                  href={"#" + pathId}
-                  textLength={span}
-                  lengthAdjust="spacingAndGlyphs"
-                >
-                  {label}
-                </textPath>
-              </text>
-            </g>
-          </g>
-        );
-      })}
-      <circle r="4" fill="currentColor" />
-    </svg>
-  );
-});
+type Options = {
+  active: number;
+  flip: number;
+  paused: boolean;
+  inspecting: boolean;
+};
+
+function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
+  const canvas = el.querySelector("canvas")!;
+  const ctx = canvas.getContext("2d", { alpha: false })!;
+  const section = el.closest<HTMLElement>(".intro");
+  const paper = section?.querySelector<HTMLElement>(".paper");
+  const portal = el.querySelector<HTMLElement>(".portal");
+  const info = el.querySelector<HTMLElement>(".orbitInfo");
+  const horizon = el.parentElement!.classList.contains("horizon");
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  const angles = rings.map((r) => r.start);
+  let options: Options = {
+    active: -1,
+    flip: -1,
+    paused: false,
+    inspecting: false,
+  };
+  let atlas: Awaited<ReturnType<typeof getAtlas>> | undefined;
+  let width = 0,
+    height = 0,
+    ratio = 1,
+    start = 0,
+    travel = 1;
+  let frame = 0,
+    last = 0,
+    visible = false,
+    disposed = false;
+  let dx = 0,
+    dy = 0,
+    targetX = 0,
+    targetY = 0,
+    previousProgress = -1;
+  let geometry = heroFrame(0, 0, 0);
+  let pointer: { x: number; y: number } | undefined;
+  let hover = -1;
+  function highlight(next: number) {
+    if (next !== hover) onHover((hover = next));
+  }
+  function locate(x: number, y: number) {
+    const { x: cx, y: cy, scale, hole } = geometry;
+    if (!scale || Math.hypot(x - width / 2, y - height / 2) < hole) return -1;
+    return stageAt(Math.hypot(x - cx - dx, y - cy - dy) / scale);
+  }
+  function schedule() {
+    if (
+      visible &&
+      !document.hidden &&
+      !frame &&
+      !disposed &&
+      atlas &&
+      width &&
+      height
+    )
+      frame = requestAnimationFrame(render);
+  }
+  function measure() {
+    width = el.clientWidth;
+    height = el.clientHeight;
+    if (!width || !height) return;
+    ratio = Math.min(
+      devicePixelRatio,
+      2,
+      Math.sqrt(2400000 / (width * height)),
+    );
+    if (section) {
+      start = section.getBoundingClientRect().top + window.scrollY;
+      travel = Math.max(1, section.offsetHeight - height);
+      portal!.style.width = Math.max(width, height) * 2 + "px";
+    }
+    previousProgress = -1;
+    schedule();
+  }
+  function render(now: number) {
+    frame = 0;
+    if (!visible || document.hidden || !width || !height) return;
+    const dt = last ? Math.min(50, now - last) : 0;
+    last = now;
+    const moving = !options.paused && !mq.matches;
+    const progress =
+      section && !mq.matches
+        ? Math.min(1, Math.max(0, (window.scrollY - start) / travel))
+        : 0;
+    if (progress !== previousProgress) {
+      previousProgress = progress;
+      const g = (geometry = heroFrame(width, height, progress));
+      if (section) {
+        const shift = -100 * g.split + "%";
+        paper!.style.transform = g.mobile
+          ? "translate3d(0," + shift + ",0)"
+          : "translate3d(" + shift + ",0,0)";
+        info!.style.transform = "translate3d(" + g.left + "px,0,0)";
+        portal!.style.transform =
+          "translate(-50%,-50%) scale(" +
+          g.hole / Math.max(width, height) +
+          ")";
+      } else {
+        g.x = width / 2;
+        g.y = horizon ? 0 : height / 2;
+        g.scale = (horizon ? Math.max(1.7 * width, 900) : 1.47 * width) / 1080;
+        g.left = g.top = 0;
+      }
+    }
+    const { x, y, scale, turn, hole, left, top } = geometry;
+    if (hole >= Math.hypot(width, height) / 2) {
+      last = 0;
+      return;
+    }
+    if (pointer) {
+      const { x: px, y: py } = pointer;
+      targetX = 18 * ((px - left) / (width - left) - 0.5);
+      targetY = 18 * ((py - top) / (height - top) - 0.5);
+      if (section && !options.inspecting) highlight(locate(px, py));
+      pointer = undefined;
+    }
+    if (moving) {
+      dx = approach(dx, targetX, dt);
+      dy = approach(dy, targetY, dt);
+      rings.forEach(({ stage, speed }, j) => {
+        if (stage !== options.active)
+          angles[j] +=
+            ((speed * dt) / 1000) * (options.flip === stage ? -1 : 1);
+      });
+    } else if (mq.matches) dx = dy = 0;
+    if (canvas.width !== Math.round(width * ratio))
+      canvas.width = Math.round(width * ratio);
+    if (canvas.height !== Math.round(height * ratio))
+      canvas.height = Math.round(height * ratio);
+    paint(
+      ctx,
+      atlas!,
+      angles,
+      options.active,
+      (x + dx) * ratio,
+      (y + dy) * ratio,
+      scale * ratio,
+      turn,
+      left * ratio,
+      top * ratio,
+      Math.max(0, hole - Math.hypot(dx, dy)) * ratio,
+    );
+    if (moving) schedule();
+    else last = 0;
+  }
+  function leave() {
+    pointer = undefined;
+    targetX = targetY = 0;
+    highlight(-1);
+  }
+  function scroll() {
+    if (!visible) return;
+    leave();
+    schedule();
+  }
+  function visibility() {
+    last = 0;
+    if (!visible || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else schedule();
+  }
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    visibility();
+  });
+  const ro = new ResizeObserver(measure);
+  io.observe(el);
+  ro.observe(el);
+  if (section) {
+    ro.observe(section);
+    window.addEventListener("scroll", scroll, { passive: true });
+  }
+  document.addEventListener("visibilitychange", visibility);
+  mq.addEventListener("change", measure);
+  window.addEventListener("resize", measure);
+  getAtlas(stages).then((value) => {
+    atlas = value;
+    schedule();
+  });
+  return {
+    update(next: Options) {
+      options = next;
+      schedule();
+    },
+    move(x: number, y: number) {
+      pointer = { x, y };
+      schedule();
+    },
+    leave,
+    locate,
+    dispose() {
+      disposed = true;
+      cancelAnimationFrame(frame);
+      io.disconnect();
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", visibility);
+      mq.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", scroll);
+    },
+  };
+}
+
 export function Orbit({ hero = false }: { hero?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
+  const controller = useRef<ReturnType<typeof mountOrbit> | null>(null);
   const [hover, H] = useState(-1),
     [open, O] = useState(-1),
     [paused, P] = useState(false),
     [flip, F] = useState(-1);
+  const active = open >= 0 ? open : hover;
   useEffect(() => {
-    const el = root.current!,
-      section = el.closest<HTMLElement>(".intro");
-    const io = new IntersectionObserver(([e]) =>
-      el.classList.toggle("off", !e.isIntersecting),
-    );
-    io.observe(el);
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    function update() {
-      if (!section) return;
-      const b = section.getBoundingClientRect(),
-        h = innerHeight;
-      if (b.bottom < 0 || b.top > h) return;
-      const p = mq.matches
-        ? 0
-        : Math.min(
-            1,
-            Math.max(
-              0,
-              -b.top /
-                (b.height - section.firstElementChild!.clientHeight || h),
-            ),
-          );
-      const set = (k: string, v: number) =>
-        section.style.setProperty("--" + k, String(v));
-      set("p", Math.min(1, p * 2.1));
-      set("scale", 1 + 2.4 * p * p);
-      set("turn", p * 45);
-      set("hole", Math.pow(Math.max(0, (p - 0.48) / 0.52), 2) * 84);
-    }
-    update();
-    if (section) {
-      window.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      mq.addEventListener("change", update);
-    }
+    const instance = (controller.current = mountOrbit(root.current!, H));
     return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      mq.removeEventListener("change", update);
+      instance.dispose();
+      controller.current = null;
     };
   }, []);
-  const active = open >= 0 ? open : hover;
-  function locate(x: number, y: number) {
-    const dial = root.current!.querySelector("svg.dial") as SVGSVGElement;
-    const matrix = dial.getScreenCTM();
-    if (!matrix) return 0;
-    const pt = new DOMPoint(x, y).matrixTransform(matrix.inverse());
-    const radius = Math.hypot(pt.x, pt.y);
-    return Math.floor((Math.max(0, Math.round((radius - 24) / 20)) % 21) / 3);
-  }
+  useEffect(() => {
+    controller.current?.update({
+      active,
+      flip,
+      paused: paused || open >= 0,
+      inspecting: open >= 0,
+    });
+  }, [active, flip, paused, open]);
   return (
     <div
       ref={root}
-      className={
-        "orbit " +
-        (paused || open >= 0 ? "paused " : "") +
-        (hero ? "interactive" : "")
-      }
-      onPointerMove={(e) => {
-        const b = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty(
-          "--dx",
-          ((e.clientX - b.x) / b.width - 0.5) * 18 + "px",
-        );
-        e.currentTarget.style.setProperty(
-          "--dy",
-          ((e.clientY - b.y) / b.height - 0.5) * 18 + "px",
-        );
-        if (hero && e.pointerType === "mouse" && open < 0)
-          H(
-            (e.target as Element).closest(".rotor")
-              ? locate(e.clientX, e.clientY)
-              : -1,
-          );
-      }}
-      onPointerLeave={() => H(-1)}
+      className={hero ? "orbit interactive" : "orbit"}
       onKeyDown={(e) => {
         if (e.key === "Escape") O(-1);
       }}
     >
-      <div
-        className="rotor"
-        onClick={hero ? (e) => O(locate(e.clientX, e.clientY)) : undefined}
-      >
-        <Dial active={active} flip={flip} />
-      </div>
+      <canvas
+        className="dial"
+        aria-hidden="true"
+        onPointerMove={(e) => {
+          if (e.pointerType === "mouse" && open < 0)
+            controller.current?.move(
+              e.nativeEvent.offsetX,
+              e.nativeEvent.offsetY,
+            );
+        }}
+        onPointerLeave={() => controller.current?.leave()}
+        onClick={
+          hero
+            ? (e) =>
+                O(
+                  controller.current?.locate(
+                    e.nativeEvent.offsetX,
+                    e.nativeEvent.offsetY,
+                  ) ?? -1,
+                )
+            : undefined
+        }
+      />
       {hero && (
         <>
-          <div className="orbitMeta mono">Illustration / 07 stages</div>
           <div className="orbitKeys">
             <button
               onClick={() => P(!paused)}
@@ -256,36 +336,39 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
               {open >= 0 ? "−" : "+"}
             </button>
           </div>
-          {active >= 0 && (
-            <div className={"readout " + (open < 0 ? "tip" : "")}>
-              <span className="mono">
-                {pad(active + 1)} / {stages[active][0]}
-              </span>
-              {open >= 0 && (
-                <>
-                  <p>{stages[active][1]}</p>
-                  <div className="row">
-                    <button
-                      onClick={() => O((open + 6) % 7)}
-                      aria-label="Previous ring"
-                    >
-                      ←
-                    </button>
-                    <button
-                      onClick={() => O((open + 1) % 7)}
-                      aria-label="Next ring"
-                    >
-                      →
-                    </button>
-                    <button onClick={() => F(flip === open ? -1 : open)}>
-                      {flip === open ? "Restore" : "Reverse"}
-                    </button>
-                    <button onClick={() => O(-1)}>Close</button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
+          <div className="orbitInfo">
+            <div className="orbitMeta mono">Illustration / 07 stages</div>
+            {active >= 0 && (
+              <div className={"readout " + (open < 0 ? "tip" : "")}>
+                <span className="mono">
+                  {pad(active + 1)} / {stages[active][0]}
+                </span>
+                {open >= 0 && (
+                  <>
+                    <p>{stages[active][1]}</p>
+                    <div className="row">
+                      <button
+                        onClick={() => O((open + 6) % 7)}
+                        aria-label="Previous ring"
+                      >
+                        ←
+                      </button>
+                      <button
+                        onClick={() => O((open + 1) % 7)}
+                        aria-label="Next ring"
+                      >
+                        →
+                      </button>
+                      <button onClick={() => F(flip === open ? -1 : open)}>
+                        {flip === open ? "Restore" : "Reverse"}
+                      </button>
+                      <button onClick={() => O(-1)}>Close</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>{" "}
           <div className="portal" />
         </>
       )}

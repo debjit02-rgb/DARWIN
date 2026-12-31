@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type Run,
   type Candidate,
@@ -45,12 +45,25 @@ export function Lineage({
     [query, Q] = useState(""),
     [list, L] = useState(false),
     [playing, P] = useState(false);
-  const drag = useRef<number[]>([]),
-    box = useRef<HTMLDivElement>(null);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    dx: number;
+    dy: number;
+    frame: number;
+  } | null>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  useEffect(
+    () => () => {
+      if (drag.current) cancelAnimationFrame(drag.current.frame);
+    },
+    [],
+  );
   const c = r.candidates[choice],
     path = lineage(r, c),
     best = lineage(r, r.candidates[r.selected]);
-  const { edges, y, height, width } = tree(r);
+  const { edges, y, height, width } = useMemo(() => tree(r), [r]);
   const visible = r.candidates.filter(
     (a) =>
       (!branch || path.includes(a) || lineage(r, a).includes(c)) &&
@@ -159,29 +172,54 @@ export function Lineage({
         <>
           <div
             className="tree"
-            ref={box}
             onPointerDown={(e) => {
-              if ((e.target as Element).closest('[role="button"]')) return;
+              if (
+                drag.current ||
+                !e.isPrimary ||
+                e.button !== 0 ||
+                (e.target as Element).closest('[role="button"]')
+              )
+                return;
               e.currentTarget.setPointerCapture(e.pointerId);
-              drag.current = [e.clientX, e.clientY, ...offset];
+              drag.current = {
+                id: e.pointerId,
+                x: e.clientX,
+                y: e.clientY,
+                dx: 0,
+                dy: 0,
+                frame: 0,
+              };
             }}
             onPointerMove={(e) => {
-              if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-              const [a, b, u, v] = drag.current;
-              D([u + e.clientX - a, v + e.clientY - b]);
+              const d = drag.current;
+              if (!d || d.id !== e.pointerId) return;
+              d.dx = e.clientX - d.x;
+              d.dy = e.clientY - d.y;
+              if (!d.frame)
+                d.frame = requestAnimationFrame(() => {
+                  d.frame = 0;
+                  if (svg.current)
+                    svg.current.style.translate =
+                      offset[0] + d.dx + "px " + (offset[1] + d.dy) + "px";
+                });
+            }}
+            onLostPointerCapture={(e) => {
+              const d = drag.current;
+              if (!d || d.id !== e.pointerId) return;
+              drag.current = null;
+              cancelAnimationFrame(d.frame);
+              if (svg.current)
+                svg.current.style.translate =
+                  offset[0] + d.dx + "px " + (offset[1] + d.dy) + "px";
+              D(([x, y]) => [x + d.dx, y + d.dy]);
             }}
           >
             <svg
+              ref={svg}
               viewBox={"0 0 " + width + " " + height}
               style={{
-                transform:
-                  "translate(" +
-                  offset[0] +
-                  "px," +
-                  offset[1] +
-                  "px) scale(" +
-                  zoom +
-                  ")",
+                translate: offset[0] + "px " + offset[1] + "px",
+                scale: String(zoom),
               }}
               aria-label="Agent family tree"
             >

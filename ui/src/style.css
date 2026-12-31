@@ -299,11 +299,7 @@ details,
   height: 6px;
 }
 .intro {
-  --p: 0;
-  --scale: 1;
-  --turn: 0;
-  --hole: 0;
-  height: 310svh;
+  height: 270svh;
 }
 .pin {
   height: 100svh;
@@ -320,7 +316,8 @@ details,
   align-items: center;
   padding: 0 var(--gutter);
   background: var(--paper);
-  transform: translateX(calc(-100% * var(--p)));
+  z-index: 1;
+  will-change: transform;
 }
 .heroText {
   margin-top: 16px;
@@ -397,59 +394,33 @@ details,
   color: #f6f5ef;
   isolation: isolate;
 }
-.interactive {
-  left: calc(50.55% * (1 - var(--p)));
-}
-.rotor,
 .dial {
+  display: block;
   position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
 }
-.rotor {
-  width: 147%;
-  pointer-events: none;
-  transition: translate 0.6s var(--ease);
-  translate: calc(-50% + var(--dx, 0px)) calc(-50% + var(--dy, 0px));
-}
-.interactive .rotor {
-  width: max(73vw, 128svh);
-  transform: scale(var(--scale)) rotate(calc(var(--turn) * 1deg));
-  pointer-events: auto;
+.interactive .dial {
   cursor: crosshair;
 }
-.dial {
-  font-family: var(--mono);
-  user-select: none;
+.orbitInfo {
+  position: absolute;
+  width: min(100%, 49.45vw);
+  inset: auto 0 0;
+  pointer-events: none;
 }
-.revolve {
-  animation: spin linear infinite;
-  transform-origin: 0 0;
-}
-.paused .revolve,
-.off .revolve {
-  animation-play-state: paused;
-}
-.lit {
-  color: #ffa660;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.readout:not(.tip) {
+  pointer-events: auto;
 }
 .portal {
   position: absolute;
-  width: calc(var(--hole) * 2vmax);
   aspect-ratio: 1;
   background: var(--paper);
-  border-radius: 100%;
+  border-radius: 50%;
   left: 50%;
   top: 50%;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%) scale(0);
   pointer-events: none;
 }
 .orbitMeta,
@@ -648,10 +619,10 @@ mark {
   height: 100%;
   width: 100%;
   font-family: var(--mono);
-  transition: transform 0.18s var(--ease);
+  transition: scale 0.22s var(--ease);
 }
 .tree:active svg {
-  transition: none;
+  will-change: translate;
 }
 .tree g {
   cursor: pointer;
@@ -689,10 +660,6 @@ details[open] summary {
   height: 46svh;
   position: relative;
   overflow: hidden;
-}
-.horizon .rotor {
-  width: max(170vw, 900px);
-  top: 0;
 }
 .fringe {
   position: absolute;
@@ -1144,13 +1111,8 @@ dialog nav a:hover {
   .scrollLink {
     display: none;
   }
-  .interactive {
-    left: 0;
-    top: calc(62% * (1 - var(--p)));
-  }
-  .interactive .rotor {
-    width: max(211vw, 95svh);
-    top: calc(96% - 46% * var(--p));
+  .orbitInfo {
+    width: 100%;
   }
   .orbitMeta {
     font-size: 10px;
@@ -1290,9 +1252,6 @@ dialog nav a:hover {
   .pin {
     position: relative;
   }
-  .rotor {
-    translate: -50% -50%;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -1369,9 +1328,6 @@ dialog nav a:hover {
 @media (min-width: 761px) and (max-width: 920px) {
   .heroText h1 {
     font-size: 3.25vw;
-  }
-  .interactive .rotor {
-    width: 114vw;
   }
 }
 @supports (animation-timeline: view()) {

@@ -25,16 +25,34 @@ function Navigation() {
     [active, A] = useState("overview");
   useEffect(() => {
     const sectionsOnPage = sections.map((s) => document.getElementById(s)!);
+    let positions: number[] = [];
+    let current = -1;
     function check() {
-      A(
-        sectionsOnPage
-          .filter((e) => e.getBoundingClientRect().top <= innerHeight * 0.4)
-          .at(-1)?.id ?? "overview",
-      );
+      const marker = window.scrollY + window.innerHeight * 0.4;
+      let index = 0;
+      while (index + 1 < positions.length && positions[index + 1] <= marker)
+        index++;
+      if (index !== current) {
+        current = index;
+        A(sections[index]);
+      }
     }
-    check();
+    function measure() {
+      const y = window.scrollY;
+      positions = sectionsOnPage.map(
+        (el) => el.getBoundingClientRect().top + y,
+      );
+      check();
+    }
+    const observer = new ResizeObserver(measure);
+    sectionsOnPage.forEach((el) => observer.observe(el));
     window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", measure);
+    };
   }, []);
   return (
     <nav

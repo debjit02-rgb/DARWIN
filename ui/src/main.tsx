@@ -1,5 +1,5 @@
 import { ModelRuns } from "./ModelRuns";
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   type Demo,
@@ -501,7 +501,8 @@ function App() {
     document.getElementById("boot")?.remove();
     return () => window.removeEventListener("hashchange", change);
   }, []);
-  useEffect(() => {
+  const previousHash = useRef<string | null>(null);
+  useLayoutEffect(() => {
     document.title =
       "DARWIN / " +
       (lab
@@ -510,7 +511,10 @@ function App() {
           ? "Synthetic replay"
           : "Agent evolution system");
     if (hash.startsWith("#/")) window.scrollTo({ top: 0, behavior: "instant" });
-    else document.getElementById(hash.slice(1) || "overview")?.scrollIntoView();
+    // Leave same-page links and history restoration to the browser.
+    else if (previousHash.current === null || previousHash.current.startsWith("#/"))
+      document.getElementById(hash.slice(1) || "overview")?.scrollIntoView({behavior:"instant"});
+    previousHash.current = hash;
   }, [hash]);
   function pick(n: number) {
     I(n);
