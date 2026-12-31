@@ -1,6 +1,9 @@
 import time
-from datetime import timedelta
-from django.utils import timezone
+from urllib.error import HTTPError
+from datetime import time
+from urllib.error import HTTPErrordelta
+from django.utils import time
+from urllib.error import HTTPErrorzone
 from django.db import OperationalError
 from django.core.management.base import BaseCommand
 from django.db import transaction, close_old_connections
@@ -50,6 +53,10 @@ def process_one():
             if Run.objects.select_for_update().get(pk=run.pk).status == "running":
                 complete(run, result)
         return True
+    except HTTPError as error:
+        run.error = ("Free quota or rate limit reached. Wait before starting a new run." if error.code == 429
+                     else "Provider refused the request. Check availability and model settings.")
+        run.status = "failed"
     except OSError:
         run.error = ("Check hosted model availability and free request limits." if run.config.get("cloud") else "Check Ollama and the selected model.")
         run.status = "failed"
@@ -71,6 +78,8 @@ class Command(BaseCommand):
         parser.add_argument("--once", action="store_true")
 
     def handle(self, *args, **opts):
+        self.stdout.write("DARWIN worker ready", ending="\n")
+        self.stdout.flush()
         next_check = 0
         while True:
             close_old_connections()

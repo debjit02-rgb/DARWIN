@@ -1,4 +1,6 @@
 from django.conf import settings
+from datetime import timedelta
+from django.utils import timezone
 from .cloud import configured_model
 import json
 from django.db import connection
@@ -74,6 +76,11 @@ def runs(request):
                 cur.execute("SELECT pg_advisory_xact_lock(4329167)")
             if Run.objects.filter(status__in=["queued","running"]).exists():
                 return JsonResponse({"error":"A hosted experiment is already active."},status=409)
+            # Limit bursts across worker restarts without relying on proxy headers.
+            recent = Run.objects.filter(config__cloud=True, created__gte=timezone.now()-timedelta(minutes=10))
+            if recent.count() >= 4:
+                return JsonResponse({"error":"Hosted run limit reached. Try again in ten minutes."},
+                                    status=429, headers={"Retry-After":"600"})
             run = Run.objects.create(config=config)
     else:
         run = Run.objects.create(config=config)
