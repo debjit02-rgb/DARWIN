@@ -8,9 +8,62 @@ Future AGI Hacks · Problem 02, Engineering at enterprise scale · Track 03, Bea
 
 DARWIN is an experiment runner for developers improving an existing AI agent. It answers a practical question before a change ships. Did the agent learn to follow the rule, or did it just get better at the examples we showed it?
 
-**Status** · Local prototype with synthetic fixtures. The official starter, practice suite and Future AGI evaluations are pending integration. No competition scores are claimed. The entry will be the improved starter agent, with DARWIN providing the evidence behind its changes.
+**Status** · Local search and reporting work on synthetic fixtures. Future AGI's local Equals metric has been tested. The Track 03 starter, practice suite, official scoring and hosted tracing are still pending. No competition scores are claimed.
 
-## Run the prototype
+## Quick start · Experiment runner
+
+Use Python 3.12 for the tested setup. Run from the repository root after cloning. The standard path needs no dependencies or keys.
+
+```sh
+python3 -m unittest darwin evolve
+python3 evolve.py --budget 256 --out ../darwin-run-01
+open ../darwin-run-01/index.html
+```
+
+On Linux or Windows, open the HTML file in your browser. Use a new directory for each run. Keep private data and run reports outside Git. The report compares every candidate with the baseline. Expand a row to see wins, losses and critical regressions. The other files are run.json (comparison evidence) and policy.json (selected flags only, requires the same adapter).
+
+### Future AGI local evaluation
+
+```sh
+python3 -m venv ../darwin-env
+source ../darwin-env/bin/activate
+python3 -m pip install agent-learning-kit==0.3.9
+python3 evolve.py --fi --out ../darwin-fi-01
+```
+
+The optional scorer runs the SDK's case-sensitive Equals metric locally. This validates the scoring path for deterministic string outputs. It does not measure hallucinations or call an official benchmark.
+
+### Measured synthetic example
+
+| Split | Original | Selected |
+| --- | ---: | ---: |
+| Development | 6/12 | 12/12 |
+| Reserved | 4/8 | 8/8 |
+
+The search used 208 prediction calls, including two reserved passes. It chose identity normalisation, unique approvals and author exclusion. Disabling health checks introduced critical regressions. These cases share a hand-written policy, so the results demonstrate the mechanics only. Re-running after inspecting reserved outcomes makes that split unsuitable for independent validation.
+
+### Connect a deterministic adapter
+
+Create a trusted Python module, e.g. local_agent.py, with these exports.
+
+```python
+from evolve import Case
+
+GENES = ("strip",)
+CASES = (
+    Case("space", "format", {"value": " yes "}, "yes"),
+    Case("clean", "format", {"value": "no"}, "no", critical=True),
+    Case("newline", "separate", {"value": "ok\\n"}, "ok", reserved=True),
+)
+
+def predict(inputs, flags):
+    text = inputs["value"]
+    return text.strip() if "strip" in flags else text
+```
+
+Run `python3 evolve.py --adapter local_agent --budget 6`. The empty flag set defines the baseline. The search adds one flag per child, expands eligible parents first and never uses reserved scores to pick a policy. A budget limits prediction calls only. Agent code runs in the same Python process and must be trusted. Rollback compares already tested configurations and marks missing comparisons untested. Use a dedicated official adapter once the starter contract is available.
+
+## Original seven-case demo
 
 Use Python 3.10+ with no API keys or dependencies.
 
@@ -46,7 +99,7 @@ An agent that always says hold can look safe. An agent that counts rows can look
 5. **Budget-aware search.** Screen candidates on cheap development cases. Spend repeat runs on close contenders. Log calls, latency and cost. Stop at a configured cap.
 6. **Champion export.** Freeze a versioned agent patch and evaluation manifest. The submitted agent runs without the optimiser or access to test labels.
 
-The prototype implements the paired checks, regression ledger and a conservative selection rule. The remaining capabilities are planned.
+The runner implements paired checks, family isolation, a regression ledger, bounded search and rollback comparisons. Automated proposal generation, durable failure memory and standalone agent export remain planned.
 
 ## Product workflow
 
