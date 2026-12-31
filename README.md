@@ -53,7 +53,7 @@ GENES = ("strip",)
 CASES = (
     Case("space", "format", {"value": " yes "}, "yes"),
     Case("clean", "format", {"value": "no"}, "no", critical=True),
-    Case("newline", "separate", {"value": "ok\\n"}, "ok", reserved=True),
+    Case("newline", "separate", {"value": "ok\n"}, "ok", reserved=True),
 )
 
 def predict(inputs, flags):
