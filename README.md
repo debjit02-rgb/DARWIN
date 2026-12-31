@@ -10,6 +10,12 @@ DARWIN is an experiment runner for developers improving an existing AI agent. It
 
 **Status** · Local search and reporting work on synthetic fixtures. Future AGI's local Equals metric has been tested. The Track 03 starter, practice suite, official scoring and hosted tracing are still pending. No competition scores are claimed.
 
+## Render deployment
+
+The free web service in [render.yaml](render.yaml) hosts both the interface and the two built-in exact-match tasks. The same-origin API uses Render's automatic `RENDER_EXTERNAL_HOSTNAME` and `PORT` settings. No keys or databases are required. The shared demo worker allows 90 runs per minute. Recordings remain available in the loaded page if a run fails.
+
+Render installs [requirements.txt](requirements.txt) and runs the Python tests before starting Gunicorn. The health check is `/healthz`. The server uses the committed HTML bundle, so rebuild it after frontend changes. The public server does not expose the classic workbench or optional Future AGI scorer. Use the local instructions below for those features.
+
 ## Interactive lab
 
 The included **DARWIN.html** is the compiled application. Open it directly for six recorded searches and the 90-second synthetic Twin Test. For new local runs, use the Python server from the extracted project directory.

@@ -21,8 +21,13 @@ import "./style.css";
 const { runs, demo } = JSON.parse(
   document.getElementById("recordings")!.textContent!,
 ) as { runs: Run[]; demo: Demo };
-const online =
+const hosted =
+  location.protocol === "https:" &&
+  document.documentElement.dataset.runtime === "render";
+const loopback =
   location.protocol === "http:" && location.hostname === "127.0.0.1";
+const online = hosted || loopback;
+const liveLabel = hosted ? "Render" : "Local";
 const pages: Record<string, string> = {
   overview: "Overview",
   experiments: "Experiments",
@@ -107,7 +112,7 @@ function Setup({
       add(await api(task, budget, fi));
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : "Could not reach the local workbench.",
+        e instanceof Error ? e.message : "Could not reach the workbench.",
       );
     } finally {
       setBusy(false);
@@ -116,9 +121,11 @@ function Setup({
   return (
     <>
       <p>
-        {online
-          ? "Runs use the bundled deterministic adapters. No hosted calls."
-          : "Offline edition. Choose a recorded run or start python3 workbench.py for fresh evaluations."}
+        {hosted
+          ? "Run the built-in experiments on Render. Exact match uses no external model or API key."
+          : online
+            ? "Runs use the bundled deterministic adapters. No hosted calls."
+            : "Offline edition. Choose a recorded run or start python3 workbench.py for fresh evaluations."}
       </p>
       <form
         onSubmit={(e) => {
@@ -149,7 +156,7 @@ function Setup({
             Scorer
             <select value={Number(fi)} onChange={(e) => F(!!+e.target.value)}>
               <option value="0">Exact match</option>
-              {online && <option value="1">Future AGI Equals</option>}
+              {loopback && <option value="1">Future AGI Equals</option>}
             </select>
           </label>
           <button className="solid">
@@ -168,7 +175,7 @@ function Setup({
       )}
       <h3>Run history</h3>
       <p>
-        Six packaged runs plus local results until reload. All times use your
+        Six packaged runs plus new results until reload. All times use your
         browser’s time zone.
       </p>
       {history.map((a, i) => (
@@ -178,7 +185,7 @@ function Setup({
           aria-pressed={i === index}
           onClick={() => pick(i)}
         >
-          <span>{i < runs.length ? "Replay" : "Local"}</span>
+          <span>{i < runs.length ? "Replay" : liveLabel}</span>
           {tasks[a.task]} / {a.budget} · {a.scorer} ·{" "}
           {new Date(a.started).toLocaleTimeString()}
           <span>{id(a.selected)} ↗</span>
@@ -312,10 +319,12 @@ function Lab({
           </a>
           <small>
             {busy
-              ? "Running locally"
+              ? hosted
+                ? "Running on Render"
+                : "Running locally"
               : twin
                 ? "Recorded / darwin.py"
-                : (index < runs.length ? "Recorded" : "Local") +
+                : (index < runs.length ? "Recorded" : liveLabel) +
                   " · G" +
                   r.policy.flags.length +
                   " · " +
@@ -410,8 +419,12 @@ function Lab({
           {page === "settings" && (
             <>
               <p>
-                {online ? "Loopback workbench" : "Offline recordings"} ·{" "}
-                {r.scorer} · Python {r.python}
+                {hosted
+                  ? "Render workbench"
+                  : online
+                    ? "Loopback workbench"
+                    : "Offline recordings"}{" "}
+                · {r.scorer} · Python {r.python}
               </p>
               <button onClick={() => C(!collapse)}>
                 Toggle desktop sidebar
@@ -428,12 +441,12 @@ function Lab({
               <a className="solid" href="#/documentation">
                 Setup guide ↗
               </a>
-              {online && <a href="/classic"> Classic workbench ↗</a>}
+              {loopback && <a href="/classic"> Classic workbench ↗</a>}
             </>
           )}
           <div className="line tail">
             <a href="#overview">← DARWIN</a>
-            <a href="#/methodology">Local evidence only · Methodology ↗</a>
+            <a href="#/methodology">Unofficial results · Methodology ↗</a>
           </div>
         </div>
       </div>

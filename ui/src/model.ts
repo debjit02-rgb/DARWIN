@@ -139,10 +139,10 @@ export const api = async (
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ task, limit, use_fi }),
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(100000),
   });
   const result = await response.json();
-  if (!response.ok) throw Error(result.error || "Local evaluation failed.");
+  if (!response.ok) throw Error(result.error || "Evaluation failed.");
   if (
     result.task !== task ||
     result.budget !== limit ||
@@ -151,7 +151,7 @@ export const api = async (
       (c: Candidate) => c.answers?.length === result.size,
     )
   )
-    throw Error("Incomplete response. Restart the bundled Python server.");
+    throw Error("Incomplete response. Try again or open a recording.");
   return result;
 };
 export function download(value: unknown, name: string) {
