@@ -6,7 +6,7 @@ from backend.models import Run
 
 GATE = ["backend.access.WorkspaceGate", "django.middleware.csrf.CsrfViewMiddleware"]
 HOST_ENV = {"DARWIN_ACCESS_KEY": "A"*32, "DATABASE_URL":"postgresql://example.invalid/db",
-            "OPENROUTER_API_KEY":"test", "DARWIN_FREE_MODEL":"owner/test:free"}
+            "GEMINI_API_KEY":"test", "DARWIN_GEMINI_FREE_TIER":"confirmed"}
 
 
 @override_settings(PUBLIC=True,MIDDLEWARE=GATE)
@@ -19,9 +19,9 @@ class HostedTests(TestCase):
     def test_key(self):
         self.assertEqual(self.client.get("/api/runs").status_code,401)
         self.client.defaults["HTTP_AUTHORIZATION"] = "Bearer " + "A"*32
-        self.assertEqual(self.client.get("/api/health").json()["models"],["owner/test:free"])
+        self.assertEqual(self.client.get("/api/health").json()["models"],["gemini-3.1-flash-lite"])
         self.assertEqual(self.client.post("/api/runs",{},content_type="application/json").status_code,400)
-        with patch.dict("os.environ",{"DARWIN_FREE_MODEL":"owner/paid"}):
+        with patch.dict("os.environ",{"DARWIN_GEMINI_FREE_TIER":"owner/paid"}):
             self.assertIsNone(configured_model())
             with self.assertRaises(ValueError):
                 FreeModel("owner/paid")
@@ -30,7 +30,7 @@ class HostedTests(TestCase):
     @patch("backend.cloud.FreeModel.__call__",side_effect=lambda s,p,t: '{"guidance":"Improve order"}' if t=="proposal" else "(none)")
     def test_hosted_trial(self,chat):
         self.client.defaults["HTTP_AUTHORIZATION"]="Bearer " + "A"*32
-        payload=dict(model="owner/test:free",budget=19,rounds=1,pairs=1)
+        payload=dict(model="gemini-3.1-flash-lite",budget=19,rounds=1,pairs=1)
         def start():
             return self.client.post("/api/runs",payload,content_type="application/json")
         self.assertEqual(start().status_code,202)
@@ -40,4 +40,15 @@ class HostedTests(TestCase):
         self.assertEqual(run.status,"completed",run.error)
         self.assertEqual(run.result["calls"],19)
         self.assertEqual(chat.call_count,19)
-        self.assertNotIn("OPENROUTER_API_KEY",str(run.result))
+        self.assertNotIn("GEMINI_API_KEY",str(run.result))
+
+    @patch.dict("os.environ",HOST_ENV)
+    @patch("backend.cloud.build_opener")
+    def test_gemini_transport(self,opener):
+        response=opener.return_value.open.return_value.__enter__.return_value
+        response.read.return_value=b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}'
+        self.assertEqual(FreeModel(configured_model())("system","input","proposal"),"ok")
+        request=opener.return_value.open.call_args.args[0]
+        self.assertEqual(request.full_url,"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions")
+        self.assertEqual(request.get_header("Authorization"),"Bearer test")
+        self.assertIn(b"gemini-3.1-flash-lite",request.data)

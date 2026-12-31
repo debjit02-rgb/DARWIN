@@ -39,14 +39,14 @@ import argparse
 import json
 from pathlib import Path
 from provider import Ollama
-from cloud import FreeModel
+from cloud import FreeModel, GEMINI
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("question", help="Callable type and Python signature")
     args = parser.parse_args()
     policy = json.loads(Path(__file__).with_name("policy.json").read_text(encoding="utf-8"))
-    chat = (FreeModel if policy["model"].endswith(":free") else Ollama)(policy["model"])
+    chat = (FreeModel if policy["model"] == GEMINI else Ollama)(policy["model"])
     print(chat(policy["system"], args.question, "inference"))
 
 if __name__ == "__main__":
@@ -61,7 +61,7 @@ def archive(run):
         z.writestr("agent.py", RUNNER)
         z.write(Path(__file__).with_name("provider.py"), "provider.py")
         z.write(Path(__file__).with_name("cloud.py"), "cloud.py")
-        z.writestr("README.txt", "Python 3.12. Use Ollama locally or supply DARWIN_FREE_MODEL and OPENROUTER_API_KEY for a :free policy.\n"
+        z.writestr("README.txt", "Python 3.12. Use Ollama locally or supply GEMINI_API_KEY from a billing-disabled project and DARWIN_GEMINI_FREE_TIER=confirmed for Gemini.\n"
                    "Run python3 agent.py 'Callable type: function\nSignature: send(to, count=1)'\n"
                    "Local Python signature exercise. No official challenge compatibility implied.\n")
     return buffer.getvalue()

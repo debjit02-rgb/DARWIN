@@ -72,7 +72,7 @@ export function ModelRuns({hosted}:{hosted:boolean}){
     <button className="solid" disabled={busy||pending||!model} onClick={start}>Run · ≤ {budget} calls</button>
     <button onClick={connect} disabled={busy}>Refresh</button>
    </div>
-   {health.cloud&&<p>Hosted trial · 5 development and 2 reserved cases. Requests send bundled Python signatures and model outputs to OpenRouter. Free limits apply.</p>}
+   {health.cloud&&<p>Hosted trial · 5 development and 2 reserved cases. Requests send bundled Python signatures and model outputs to Google Gemini. Free limits apply. Allow about 4 minutes for 19 calls.</p>}
    {!model&&<p>{hosted?"Hosted inference is not configured.":"Start Ollama with a supported Qwen model, then refresh."}</p>}
    <div className="row tools">
     <label>Run history<select value={run?.id||""} onChange={e=>void select(e.target.value)}>

@@ -1,7 +1,6 @@
 """Optional hosted transport. Only fixed, explicitly free models are accepted."""
 import json
 import os
-import re
 import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -11,10 +10,12 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+GEMINI = "gemini-3.1-flash-lite"
+
+
 def configured_model():
-    model = os.environ.get("DARWIN_FREE_MODEL", "")
-    if os.environ.get("OPENROUTER_API_KEY") and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+:free", model):
-        return model
+    if os.environ.get("GEMINI_API_KEY") and os.environ.get("DARWIN_GEMINI_FREE_TIER") == "confirmed":
+        return GEMINI
     return None
 
 
@@ -30,15 +31,15 @@ class FreeModel:
         proposing = stage == "proposal"
         data = {"model": self.model, "messages": [{"role":"system","content":system},
                 {"role":"user","content":prompt}], "temperature": 0.65 if proposing else 0,
-                "max_tokens": 350 if proposing else 100, "stream":False}
+                "max_tokens": 1024 if proposing else 512, "stream":False}
         wait = self.next_request - time.monotonic()
         if wait > 0:
             time.sleep(wait)
-        self.next_request = time.monotonic() + 3.2
-        request = Request("https://openrouter.ai/api/v1/chat/completions",
+        self.next_request = time.monotonic() + 13.0
+        request = Request("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                           data=json.dumps(data).encode(), headers={
                               "Content-Type":"application/json",
-                              "Authorization":"Bearer "+os.environ["OPENROUTER_API_KEY"]})
+                              "Authorization":"Bearer "+os.environ["GEMINI_API_KEY"]})
         with build_opener(NoRedirect()).open(request, timeout=90) as response:
             result = json.load(response)
         choice = result["choices"][0]
