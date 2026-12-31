@@ -18,6 +18,9 @@ export function ModelRuns({hosted}:{hosted:boolean}){
  const pending=run?.status==="running"||run?.status==="queued";
  const r=run?run.result:example;
  const selected=r?.candidates[r.selected];
+ const guidance=selected?.policy.guidance?.trim() || "Original policy retained.";
+ const lines=guidance.split(/\r?\n/);
+ const numbered=lines.length>1 && lines.slice(1).every((line,i)=>line.startsWith((i+1)+". "));
  async function api(path:string,body?:unknown,file?:string){
   const res=await fetch("/api/"+path,{cache:"no-store",method:body?"POST":"GET",
    headers:{...(key?{Authorization:"Bearer "+key}:{}),...(body?{"Content-Type":"application/json","X-CSRFToken":health?.csrf||""}:{})},
@@ -95,10 +98,10 @@ export function ModelRuns({hosted}:{hosted:boolean}){
     <article className="report"><small>Twin groups passed</small><h2>{r.stress?.selected??0} / {r.stress?.pairs??0}</h2></article>
    </div>
    <h3>Selected instructions · V{r.selected}</h3>
-   {selected.policy.guidance?.includes(" 1. ") ? <>
-     <p>{selected.policy.guidance.split(" 1. ")[0]}</p>
-     <ol>{selected.policy.guidance.split(/\s+\d+\.\s+/).slice(1).map((step,i)=><li key={i}>{step}</li>)}</ol>
-   </> : <p>{selected.policy.guidance||"Original policy retained."}</p>}
+   {numbered ? <>
+     <p>{lines[0]}</p>
+     <ol>{lines.slice(1).map((step,i)=><li key={i}>{step.slice(step.indexOf(" ")+1)}</li>)}</ol>
+   </> : <p style={{whiteSpace:"pre-line"}}>{guidance}</p>}
    {(run?.export_blockers??example.export_blockers).map(reason=><p className="bad" key={reason}>Release blocked · {reason}</p>)}
    {r.candidates.map(c=><details key={c.id}><summary>V{c.id} · {c.passed}/{c.total} correct · {c.losses.length} regressions</summary>
     {c.evidence.map(e=><div className="line" key={e.key}><span>{e.key}<br/>Expected · {e.expected}</span><strong className={e.passed?"good":"bad"}>{e.actual}</strong></div>)}

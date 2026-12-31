@@ -444,7 +444,7 @@ export function Tour({ demo: d }: { demo: Demo }) {
             aria-current={section === i ? "step" : undefined}
             onClick={() => seek(beats[i])}
           >
-            <span>{pad(i + 1)}</span>
+            <span>{pad(i + 1)}</span>{" "}
             {label}
             <i
               style={{
