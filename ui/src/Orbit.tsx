@@ -69,6 +69,7 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
   const ctx = canvas.getContext("2d", { alpha: false })!;
   const section = el.closest<HTMLElement>(".intro");
   const paper = section?.querySelector<HTMLElement>(".paper");
+  const reveal = section?.querySelector<HTMLElement>(".revealScore");
   const portal = el.querySelector<HTMLElement>(".portal");
   const info = el.querySelector<HTMLElement>(".orbitInfo");
   const horizon = el.parentElement!.classList.contains("horizon");
@@ -154,6 +155,14 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
           ? "translate3d(0," + shift + ",0)"
           : "translate3d(" + shift + ",0,0)";
         info!.style.transform = "translate3d(" + g.left + "px,0,0)";
+        if (reveal) {
+          const amount = Math.max(
+            0,
+            Math.min(1, (g.hole / Math.min(width, height) - 0.3) / 0.22),
+          );
+          reveal.style.opacity = String(amount);
+          reveal.style.transform = "translateY(" + (1 - amount) * 24 + "px)";
+        }
         portal!.style.transform =
           "translate(-50%,-50%) scale(" +
           g.hole / Math.max(width, height) +
@@ -337,7 +346,7 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
             </button>
           </div>
           <div className="orbitInfo">
-            <div className="orbitMeta mono">Illustration / 07 stages</div>
+            <div className="orbitMeta mono">Explore / 07 stages</div>
             {active >= 0 && (
               <div className={"readout " + (open < 0 ? "tip" : "")}>
                 <span className="mono">
@@ -368,7 +377,7 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
                 )}
               </div>
             )}
-          </div>{" "}
+          </div>
           <div className="portal" />
         </>
       )}

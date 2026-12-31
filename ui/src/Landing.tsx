@@ -102,36 +102,52 @@ function Navigation() {
     </nav>
   );
 }
-function Hero() {
+function Hero({ demo }: { demo: Demo }) {
   return (
     <div className="intro" id="overview">
       <div className="pin">
         <div className="paper">
           <div className="heroText">
-            <small>DARWIN / Agent evolution system</small>
+            <small className="eyebrow">DARWIN / Agent evolution</small>
             <h1>
               Intelligence.
               <br />
-              Under natural selection.
+              Under natural
+              <br />
+              selection<span>.</span>
             </h1>
             <p>
-              Evaluate an AI agent. Discover its weaknesses. <br />
-              Evolve stronger candidates and prove what improved.
+              DARWIN tests changes to an AI agent on the same tasks. One new
+              failure on a critical case rules a candidate out.
             </p>
             <div className="cta">
-              <a className="split" href="#/lab">
-                <span>Launch</span>
-                <span className="spot">Lab ↗</span>
+              <a className="watch" href="#/demo">
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path fill="currentColor" d="M3 1 15 8 3 15Z" />
+                </svg>
+                Run demo <time dateTime="PT90S">90s</time>
               </a>
-              <a href="#/demo">Run demo</a>
+              <a href="#/lab">Launch lab ↗</a>
             </div>
           </div>
           <a className="scrollLink" href="#problem">
-            <Mark />
-            Scroll to dive in
+            <span aria-hidden="true">↓</span> Explore the evidence
           </a>
         </div>
         <Orbit hero />
+        <div className="revealScore" aria-hidden="true">
+          <small>Same score. Different risk.</small>
+          <div>
+            {demo.results.baseline.passed}/{demo.cases.length} <span>vs</span>{" "}
+            {demo.results.drops_veto.passed}/{demo.cases.length}
+          </div>
+          <small>Baseline &nbsp; / &nbsp; Drops Veto</small>
+        </div>
       </div>
     </div>
   );
@@ -145,10 +161,7 @@ function Problem({ demo: d }: { demo: Demo }) {
     <section className="block grid problem" id="problem">
       <div>
         <small>01 / Synthetic release policy</small>
-        <h2>
-          A better score can hide
-          <br />a worse agent.
-        </h2>
+        <h2>A passing score can hide a dangerous change.</h2>
         <p>
           Counting votes lets Ana approve a release twice. Counting people fixes
           that. But what happens if the repair also skips a failed check?
@@ -158,11 +171,12 @@ function Problem({ demo: d }: { demo: Demo }) {
           <span>/{score.total}</span>
         </div>
         <small>
-          Cases passed · {score.critical_losses.length} critical losses
+          Cases passed · {score.critical_losses.length} critical{" "}
+          {score.critical_losses.length === 1 ? "loss" : "losses"}
         </small>
       </div>
       <div className="receipt">
-        <small>Policy comparison / darwin.py</small>
+        <small>Compare policies / 07 cases</small>
         <div className="row tools">
           {policies.map((p, j) => (
             <button key={p} aria-pressed={i === j} onClick={() => I(j)}>
@@ -184,7 +198,7 @@ function Problem({ demo: d }: { demo: Demo }) {
         <p aria-live="polite">
           {
             [
-              "Two rows from Ana pass the baseline’s count. The expected decision is hold.",
+              "Ana appears twice. The baseline releases even though only one person approved.",
               "The score stays the same. A duplicate is fixed, but a failed check now permits release.",
               "The selected policy counts distinct people and keeps the mandatory check.",
             ][i]
@@ -209,7 +223,7 @@ export function Landing({
   return (
     <>
       <Navigation />
-      <Hero />
+      <Hero demo={demo} />
       <Problem demo={demo} />
       <section className="block dark" id="evolution">
         <Engine run={run} inspect={inspect} />
@@ -251,6 +265,9 @@ export function Landing({
           <h2>What counts as proof?</h2>
           <a className="solid" href="#/lab">
             Launch lab ↗
+          </a>
+          <a className="link modelLink" href="#/lab/models">
+            View the recorded Qwen trial ↗
           </a>
         </div>
         <Protocol />
@@ -315,7 +332,7 @@ export function Protocol() {
         ],
         [
           "Limits",
-          "These deterministic policies change flags. There is no model training, hosted tracing, automatic repair generation or official Track 03 agent in this build.",
+          "The public experiments change policy flags. Model runs shows a separate recorded Qwen trial. These are development exercises. Official Track 03 scores and hosted traces are unavailable.",
         ],
       ].map(([h, p], i) => (
         <details key={h} open={i === 0}>
@@ -336,9 +353,10 @@ export function Docs({ method }: { method: boolean }) {
       {!method && (
         <>
           <p>
-            Open DARWIN.html to explore recorded runs. For fresh experiments,
-            run the bundled server in the project folder with Python 3.12 or
-            later and open http://127.0.0.1:8765.
+            Open the lab to inspect a recorded run. On Render, choose
+            Experiments for a fresh public run without a workspace key. For
+            local use, run the command below in the project folder with Python
+            3.12 or later, then open http://127.0.0.1:8765.
           </p>
           <pre>python3 workbench.py</pre>
           <p>
@@ -358,6 +376,7 @@ export function Docs({ method }: { method: boolean }) {
   );
 }
 const beats = [0, 20, 45, 70, 90];
+const chapters = ["Duplicate", "Veto", "Compare", "Result"];
 export function Tour({ demo: d }: { demo: Demo }) {
   const [time, T] = useState(0),
     [play, P] = useState(
@@ -380,6 +399,9 @@ export function Tour({ demo: d }: { demo: Demo }) {
     }, 250);
     return () => clearInterval(timer);
   }, [play]);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [section]);
   function seek(t: number) {
     anchor.current = performance.now() - t * 1000;
     T(t);
@@ -387,8 +409,15 @@ export function Tour({ demo: d }: { demo: Demo }) {
   return (
     <section className="tour">
       <header className="row">
-        <a href="#overview">← Exit</a>
-        <small>Synthetic replay / {pad(time)}s of 90s</small>
+        <a className="brand" href="#overview" aria-label="Exit demo">
+          <Mark /> DARWIN
+        </a>
+        <small>
+          Synthetic replay{" "}
+          <time>
+            {Math.floor(time / 60)}:{pad(time % 60)} / 1:30
+          </time>
+        </small>
         <button
           onClick={() => {
             if (time === 90) seek(0);
@@ -408,10 +437,41 @@ export function Tour({ demo: d }: { demo: Demo }) {
           </a>
         )}
       </header>
-      <progress value={time} max={90} aria-label="Replay progress" />
+      <nav className="chapters" aria-label="Replay chapters">
+        {chapters.map((label, i) => (
+          <button
+            key={label}
+            aria-current={section === i ? "step" : undefined}
+            onClick={() => seek(beats[i])}
+          >
+            <span>{pad(i + 1)}</span>
+            {label}
+            <i
+              style={{
+                transform:
+                  "scaleX(" +
+                  Math.max(
+                    0,
+                    Math.min(1, (time - beats[i]) / (beats[i + 1] - beats[i])),
+                  ) +
+                  ")",
+              }}
+            />
+          </button>
+        ))}
+      </nav>
       <div className="grid" key={section}>
         <div>
-          <small>0{section + 1} / darwin.py</small>
+          <small className="eyebrow">
+            {
+              [
+                "Baseline error",
+                "Critical regression",
+                "Policy comparison",
+                "Selected policy",
+              ][section]
+            }
+          </small>
           <h1>
             {
               [
@@ -425,16 +485,16 @@ export function Tour({ demo: d }: { demo: Demo }) {
           <p>
             {
               [
-                "Ana approves twice. The baseline counts two rows and releases. The rule requires two people.",
-                "Counting unique names fixes duplicates. Now fail a required check. Drops Veto still releases.",
-                "Drops Veto trades the duplicate failure for a critical loss. Always Hold rejects valid releases. Only an eligible policy can win.",
+                "Ana approves twice. The baseline counts two votes and releases. The rule requires two different people.",
+                "Counting unique names fixes the duplicate. But the new policy ignores a failed check and releases anyway.",
+                "Baseline and Drops Veto both pass six cases. Only Drops Veto breaks a critical check the baseline handled correctly. DARWIN rejects it.",
                 "Distinct and Green passes " +
                   best.passed +
                   " of " +
                   best.total +
                   " cases, up from " +
                   base.passed +
-                  ". This demonstrates a synthetic rule on two known families. It cannot establish performance on unseen tasks.",
+                  ". These are synthetic cases from two known families. Performance on unseen tasks remains untested.",
               ][section]
             }
           </p>
@@ -444,9 +504,12 @@ export function Tour({ demo: d }: { demo: Demo }) {
             <Twins demo={d} initial={section ? "veto" : "duplicate"} />
           </div>
         ) : section === 2 ? (
-          <div>
+          <div className="policyList">
             {Object.entries(d.results).map(([k, v]) => (
-              <div className="line" key={k}>
+              <div
+                className={"line" + (k === d.selected ? " chosen" : "")}
+                key={k}
+              >
                 {title(k)}
                 <b>
                   {v.passed}/{v.total}
@@ -454,22 +517,30 @@ export function Tour({ demo: d }: { demo: Demo }) {
                 <span className={v.eligible ? "good" : "bad"}>
                   {v.critical_losses.length
                     ? "Critical veto"
-                    : v.eligible
-                      ? "Eligible"
-                      : "Declined"}
+                    : k === d.selected
+                      ? "Selected"
+                      : v.eligible
+                        ? "Eligible"
+                        : "Declined"}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <div>
-            <Mark />
+          <div className="outcome dark">
+            <small>Cases passed / synthetic replay</small>
+            <div className="resultScore">
+              {base.passed}
+              <span> → </span>
+              {best.passed}
+              <em> / {best.total}</em>
+            </div>
             <h2>{title(d.selected)}</h2>
             <p>
               {best.full_families.length} complete families ·{" "}
               {best.critical_losses.length} critical losses
             </p>
-            <pre>python3 darwin.py --json</pre>
+
             <button
               className="solid"
               onClick={() => download(d, "seven-cases")}

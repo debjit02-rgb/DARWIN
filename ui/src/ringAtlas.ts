@@ -131,8 +131,8 @@ export function paint(
     }
   }
   ctx.resetTransform();
-  ctx.fillStyle = "#f6f5ef";
+  ctx.fillStyle = "#ff803d";
   ctx.beginPath();
-  ctx.arc(x, y, 4 * scale, 0, tau);
+  ctx.arc(x, y, 6 * scale, 0, tau);
   ctx.fill();
 }

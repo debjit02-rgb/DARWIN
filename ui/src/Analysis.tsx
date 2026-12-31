@@ -33,18 +33,40 @@ export function Summary({ run: r, inspect }: Panel) {
         .includes(q.toLowerCase()),
   );
   const x = (a: Candidate) =>
-      4 + (92 * a.id) / Math.max(1, r.candidates.length - 1),
+      3 + (94 * a.id) / Math.max(1, r.candidates.length - 1),
     y = (a: Candidate) => 90 - (77 * a.passed) / r.size;
   const generations = [...new Set(r.candidates.map((a) => a.flags.length))];
   return (
     <>
+      <div className="resultStrip">
+        <div>
+          <small>
+            Development · {id(base.id)} to {id(best.id)}
+          </small>
+          <strong>
+            {base.passed} <span>→</span> {best.passed}
+            <em> / {r.size}</em>
+          </strong>
+        </div>
+        <div>
+          <small>
+            Reserved · {id(base.id)} to {id(best.id)}
+          </small>
+          <strong>
+            {r.reserved.baseline} <span>→</span> {r.reserved.selected}
+            <em> / {r.reserved.size}</em>
+          </strong>
+        </div>
+        <a href="#/lab/champion">Inspect {id(best.id)} ↗</a>
+      </div>
       <div className="metrics">
         {[
-          ["Baseline", base.passed + "/" + r.size],
-          ["Selected " + id(best.id), best.passed + "/" + r.size],
           ["Candidates", r.candidates.length],
           ["Generations", Math.max(...generations)],
-          ["Critical losses", findLosses(r).filter((x) => x.e.critical).length],
+          [
+            "Critical losses · all candidates",
+            findLosses(r).filter((x) => x.e.critical).length,
+          ],
           ["Calls", r.calls + "/" + r.budget],
         ].map(([h, v]) => (
           <div key={h}>
@@ -53,47 +75,69 @@ export function Summary({ run: r, inspect }: Panel) {
           </div>
         ))}
       </div>
-      <div className="row between">
+      <div className="row between graphHead">
         <h3>Development passes</h3>
-        <small>Evaluation order / {r.size} cases each</small>
+        <small>In evaluation order</small>
       </div>
-      <div className="plot">
-        <svg
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d={"M0 " + y(base) + " H100"}
-            stroke="#8c887c"
-            strokeDasharray="4 4"
-            vectorEffect="non-scaling-stroke"
-          />
-          <polyline
-            points={r.candidates.map((a) => x(a) + "," + y(a)).join(" ")}
-            stroke="currentColor"
-            strokeWidth="1.4"
-            vectorEffect="non-scaling-stroke"
-            fill="none"
-          />
-        </svg>
-        {r.candidates.map((a) => (
-          <button
-            key={a.id}
-            style={{ left: x(a) + "%", top: y(a) + "%" }}
-            aria-label={id(a.id) + " " + a.passed + " passed " + status(r, a)}
-            aria-pressed={c === a}
-            onMouseEnter={() => S(a.id)}
-            onFocus={() => S(a.id)}
-            onClick={() => inspect(a)}
-            className={a === best ? "good" : a.eligible ? "" : "bad"}
+      <div className="chart">
+        <div className="axis" aria-hidden="true">
+          {[r.size, Math.floor(r.size / 2), 0].map((value) => (
+            <span key={value} style={{ top: 90 - (77 * value) / r.size + "%" }}>
+              {value}
+            </span>
+          ))}
+        </div>
+        <div className="plot">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
           >
-            {a === best ? "◆" : a.eligible ? "●" : "×"}
-          </button>
-        ))}
+            {[r.size, Math.floor(r.size / 2), 0].map((value) => (
+              <path
+                key={value}
+                d={"M0 " + (90 - (77 * value) / r.size) + " H100"}
+                stroke="var(--rule)"
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+            <path
+              d={"M0 " + y(base) + " H100"}
+              stroke="#8c887c"
+              strokeDasharray="4 4"
+              vectorEffect="non-scaling-stroke"
+            />
+            <polyline
+              points={r.candidates.map((a) => x(a) + "," + y(a)).join(" ")}
+              stroke="currentColor"
+              strokeWidth="1.4"
+              vectorEffect="non-scaling-stroke"
+              fill="none"
+            />
+          </svg>
+          {r.candidates.map((a) => (
+            <button
+              key={a.id}
+              style={{ left: x(a) + "%", top: y(a) + "%" }}
+              aria-label={id(a.id) + " " + a.passed + " passed " + status(r, a)}
+              aria-pressed={c === a}
+              onMouseEnter={() => S(a.id)}
+              onFocus={() => S(a.id)}
+              onClick={() => inspect(a)}
+              className={a === best ? "good" : a.eligible ? "" : "bad"}
+            >
+              {a === best ? "◆" : a.eligible ? "●" : "×"}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="row between">
-        <small>● Eligible / × Rejected / ◆ Selected / – – Baseline</small>
+      <div className="row between chartKey">
+        <small>
+          <span>● Eligible</span>
+          <span className="bad">× Rejected</span>
+          <span className="good">◆ Selected</span>
+          <span>– – Baseline</span>
+        </small>
         <button onClick={() => inspect(c)}>
           {id(c.id)} · G{c.flags.length} · {c.passed}/{r.size} · {status(r, c)}{" "}
           ↗

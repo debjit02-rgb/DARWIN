@@ -58,12 +58,14 @@ export function ModelRuns({hosted}:{hosted:boolean}){
   }catch(e){setError(msg(e))}finally{setBusy(false)}
  }
  return <section className="brain">
-  <p>Compare language model instructions on Python signatures. Review regressions before exporting a policy.</p>
-  {!health?<form className="row tools" onSubmit={e=>{e.preventDefault();void connect()}}>
+  <p>Compare how different instructions affect a model’s ability to extract Python arguments. {!health && "Explore the recorded trial below without a key."}</p>
+  {!health?<details className="access">
+   <summary>{hosted?"Private workspace access":"Connect a local workspace"}</summary>
+   <form className="row tools" onSubmit={e=>{e.preventDefault();void connect()}}>
    {hosted&&<label>Private workspace key<input type="password" value={key} required autoComplete="off" onChange={e=>setKey(e.target.value)}/></label>}
    <button disabled={busy} className="solid">{busy?"Connecting…":hosted?"Unlock workspace":"Connect to Django"}</button>
    <a className="link" href="#/lab/experiments">Public experiments ↗</a>
-  </form>:<>
+  </form></details>:<>
    <div className="row tools">
     <label>Model<select value={model} onChange={e=>setModel(e.target.value)}>
     {health.models.length?health.models.map(m=><option key={m}>{m}</option>):<option value="">No model available</option>}</select></label>
@@ -93,7 +95,10 @@ export function ModelRuns({hosted}:{hosted:boolean}){
     <article className="report"><small>Twin groups passed</small><h2>{r.stress?.selected??0} / {r.stress?.pairs??0}</h2></article>
    </div>
    <h3>Selected instructions · V{r.selected}</h3>
-   <p>{selected.policy.guidance||"Original policy retained."}</p>
+   {selected.policy.guidance?.includes(" 1. ") ? <>
+     <p>{selected.policy.guidance.split(" 1. ")[0]}</p>
+     <ol>{selected.policy.guidance.split(/\s+\d+\.\s+/).slice(1).map((step,i)=><li key={i}>{step}</li>)}</ol>
+   </> : <p>{selected.policy.guidance||"Original policy retained."}</p>}
    {(run?.export_blockers??example.export_blockers).map(reason=><p className="bad" key={reason}>Release blocked · {reason}</p>)}
    {r.candidates.map(c=><details key={c.id}><summary>V{c.id} · {c.passed}/{c.total} correct · {c.losses.length} regressions</summary>
     {c.evidence.map(e=><div className="line" key={e.key}><span>{e.key}<br/>Expected · {e.expected}</span><strong className={e.passed?"good":"bad"}>{e.actual}</strong></div>)}
