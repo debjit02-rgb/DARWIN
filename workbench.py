@@ -6,6 +6,9 @@ Python version. This is a deterministic code tool, not the competition starter.
 Only the trusted functions listed below are inspected. Never import user code.
 """
 import ast
+import time
+from datetime import datetime, timezone
+import platform
 import functools
 import inspect
 import json
@@ -73,14 +76,25 @@ def experiment(task, *, limit, use_fi=False):
                         (evolve.CASES, evolve.GENES, evolve.predict))
     # Record actual responses, including the independently evaluated reserved pass.
     trace = []
+    timings = []
+    started = datetime.now(timezone.utc).isoformat()
+    clock = time.perf_counter_ns()
     def observe(inputs, flags):
+        start = time.perf_counter_ns()
         answer = fn(inputs, flags)
+        timings.append((time.perf_counter_ns() - start) / 1e6)
         trace.append(answer)
         return answer
     options = {"score": evolve.fi_equal} if use_fi else {}
     result = evolve.evolve(cases, genes, observe, limit, **options)
     dev = [x for x in cases if not x.reserved]
     reserved = [x for x in cases if x.reserved]
+    for row in result["candidates"]:
+        i = row["id"] * len(dev)
+        row["answers"] = trace[i:i+len(dev)]
+        row["predict_ms"] = sum(timings[i:i+len(dev)])
+    result.update(started=started, elapsed_ms=(time.perf_counter_ns()-clock)/1e6,
+                  python=platform.python_version(), genes=list(genes))
     best = result["candidates"][result["selected"]]
     offset = best["id"] * len(dev)
     end = len(trace) - len(reserved)
@@ -89,7 +103,8 @@ def experiment(task, *, limit, use_fi=False):
     evidence = []
     for case, before, after in zip(dev + reserved, answers, chosen, strict=True):
         evidence.append(dict(name=case.name, expected=case.expected, before=before,
-                             after=after, reserved=case.reserved))
+                             after=after, reserved=case.reserved, family=case.family,
+                             critical=case.critical, inputs=case.inputs if task == "release" else None))
     result.update(task=task, scorer="Future AGI Equals" if use_fi else "Exact match",
                   evidence=evidence, policy={"task": task, "flags": best["flags"]})
     return result
@@ -238,7 +253,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path != "/":
+        page = pathlib.Path(__file__).with_name("DARWIN.html")
+        if self.path == "/" and page.is_file():
+            return self.reply(200, page.read_text(encoding="utf-8"), "text/html")
+        if self.path not in ("/", "/classic"):
             return self.reply(404, {"error": "Unknown route"})
         self.reply(200, PAGE, "text/html")
 
@@ -258,6 +276,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {"error": "Invalid experiment settings"})
         except ImportError:
             return self.reply(503, {"error": "Install agent-learning-kit==0.3.9 in this environment or select Exact match."})
+        except Exception:
+            return self.reply(500, {"error": "Evaluation failed. Check the local scorer installation."})
         self.reply(200, result)
 
 

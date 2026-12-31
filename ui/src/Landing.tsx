@@ -1,0 +1,466 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  type Demo,
+  type Run,
+  type Candidate,
+  title,
+  download,
+  pad,
+} from "./model.ts";
+import { Mark, Orbit } from "./Orbit";
+import { Engine, Twins } from "./Experiments";
+import { Lineage, Extinction } from "./Lineage";
+export const repo = "https://github.com/debjit02-rgb/DARWIN";
+const sections = [
+  "overview",
+  "problem",
+  "evolution",
+  "twin",
+  "laboratory",
+  "extinction",
+  "research",
+];
+function Navigation() {
+  const [menu, M] = useState(false),
+    [active, A] = useState("overview");
+  useEffect(() => {
+    const sectionsOnPage = sections.map((s) => document.getElementById(s)!);
+    function check() {
+      A(
+        sectionsOnPage
+          .filter((e) => e.getBoundingClientRect().top <= innerHeight * 0.4)
+          .at(-1)?.id ?? "overview",
+      );
+    }
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+  return (
+    <nav
+      className={"float " + (menu ? "expanded" : "")}
+      aria-label="Primary"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") M(false);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) M(false);
+      }}
+    >
+      <div className="bar">
+        <a href="#overview" className="brand" onClick={() => M(false)}>
+          <Mark />
+          DARWIN
+        </a>
+        <button className="menu" aria-expanded={menu} onClick={() => M(!menu)}>
+          Menu <b>{menu ? "−" : "+"}</b>
+        </button>
+      </div>
+      <div className="navlinks" onClick={() => M(false)}>
+        {["overview", "evolution", "twin", "laboratory", "research"].map(
+          (s) => (
+            <a
+              key={s}
+              href={"#" + s}
+              aria-current={
+                active === s ||
+                (active === "problem" && s === "overview") ||
+                (active === "extinction" && s === "laboratory")
+                  ? "location"
+                  : undefined
+              }
+            >
+              {s === "twin" ? "Twin Test" : s}
+            </a>
+          ),
+        )}
+        <a href={repo} target="_blank" rel="noreferrer">
+          GitHub
+        </a>
+        <a className="spot" href="#/lab">
+          Launch lab ↗
+        </a>
+      </div>
+    </nav>
+  );
+}
+function Hero() {
+  return (
+    <div className="intro" id="overview">
+      <div className="pin">
+        <div className="paper">
+          <div className="heroText">
+            <small>DARWIN / Agent evolution system</small>
+            <h1>
+              Intelligence.
+              <br />
+              Under natural selection.
+            </h1>
+            <p>
+              Evaluate an AI agent. Discover its weaknesses. <br />
+              Evolve stronger candidates and prove what improved.
+            </p>
+            <div className="cta">
+              <a className="split" href="#/lab">
+                <span>Launch</span>
+                <span className="spot">Lab ↗</span>
+              </a>
+              <a href="#/demo">Run demo</a>
+            </div>
+          </div>
+          <a className="scrollLink" href="#problem">
+            <Mark />
+            Scroll to dive in
+          </a>
+        </div>
+        <Orbit hero />
+      </div>
+    </div>
+  );
+}
+function Problem({ demo: d }: { demo: Demo }) {
+  const [i, I] = useState(1),
+    policies = ["baseline", "drops_veto", d.selected],
+    k = policies[i],
+    score = d.results[k];
+  return (
+    <section className="block grid problem" id="problem">
+      <div>
+        <small>01 / Synthetic release policy</small>
+        <h2>
+          A better score can hide
+          <br />a worse agent.
+        </h2>
+        <p>
+          Counting votes lets Ana approve a release twice. Counting people fixes
+          that. But what happens if the repair also skips a failed check?
+        </p>
+        <div className="stat" key={k}>
+          {score.passed}
+          <span>/{score.total}</span>
+        </div>
+        <small>
+          Cases passed · {score.critical_losses.length} critical losses
+        </small>
+      </div>
+      <div className="receipt">
+        <small>Policy comparison / darwin.py</small>
+        <div className="row tools">
+          {policies.map((p, j) => (
+            <button key={p} aria-pressed={i === j} onClick={() => I(j)}>
+              {title(p)}
+            </button>
+          ))}
+        </div>
+        {d.cases.map((c) => {
+          const ok = d.answers[k][c.name] === c.expected;
+          return (
+            <div className="line" key={c.name}>
+              {c.name}
+              {c.critical ? " / critical" : ""}
+              <span />
+              <b className={ok ? "good" : "bad"}>{ok ? "PASS" : "FAIL"}</b>
+            </div>
+          );
+        })}
+        <p aria-live="polite">
+          {
+            [
+              "Two rows from Ana pass the baseline’s count. The expected decision is hold.",
+              "The score stays the same. A duplicate is fixed, but a failed check now permits release.",
+              "The selected policy counts distinct people and keeps the mandatory check.",
+            ][i]
+          }
+        </p>
+        <a className="link" href="#twin">
+          Change the evidence ↓
+        </a>
+      </div>
+    </section>
+  );
+}
+export function Landing({
+  run,
+  demo,
+  inspect,
+}: {
+  run: Run;
+  demo: Demo;
+  inspect: (c: Candidate) => void;
+}) {
+  return (
+    <>
+      <Navigation />
+      <Hero />
+      <Problem demo={demo} />
+      <section className="block dark" id="evolution">
+        <Engine run={run} inspect={inspect} />
+      </section>
+      <section className="block grid" id="twin">
+        <div>
+          <small>03 / Seven-case synthetic demo</small>
+          <h2>The Twin Test</h2>
+          <p>
+            One fact can change the right answer. Keep the original fixed and
+            choose a twin. Try a veto after removing the duplicate.
+          </p>
+        </div>
+        <Twins demo={demo} />
+      </section>
+      <section className="block" id="laboratory">
+        <small>04 / Recorded approvals search · {run.calls} calls</small>
+        <div className="grid">
+          <h2>Genetic inheritance</h2>
+          <p>
+            Each branch adds one rule. Select any version to see what it
+            inherited, what it fixed and what it broke.
+          </p>
+        </div>
+        <Lineage run={run} select={inspect} />
+      </section>
+      <section id="extinction" className="dark block">
+        <small>05 / Extinction chamber</small>
+        <h2>
+          Not every improvement
+          <br />
+          deserves to survive.
+        </h2>
+        <Extinction run={run} inspect={inspect} />
+      </section>
+      <section id="research" className="block grid">
+        <div>
+          <small>06 / Research</small>
+          <h2>What counts as proof?</h2>
+          <a className="solid" href="#/lab">
+            Launch lab ↗
+          </a>
+        </div>
+        <Protocol />
+      </section>
+      <footer>
+        <div className="horizon">
+          <Orbit />
+          <div className="fringe" aria-hidden="true">
+            {Array.from({ length: 126 }, (_, i) => (
+              <span
+                key={i}
+                style={{
+                  height: 12 + Math.sin(i * 0.5) * 12 + ((i * 13) % 23) + "px",
+                }}
+              >
+                {"DARWIN"[i % 6]}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="foot">
+          <div className="footlinks">
+            <small>
+              Future AGI Hacks
+              <br />
+              Track 03 / Beat our agent
+            </small>
+            <a href={repo}>GitHub ↗</a>
+            <a href="#/documentation">Documentation</a>
+            <a href="#/methodology">Methodology</a>
+            <a href="#research">Evaluation protocol</a>
+            <a href="#overview">Back to top ↑</a>
+          </div>
+          <a className="word" href="#overview">
+            DARWIN
+            <Mark />
+          </a>
+        </div>
+      </footer>
+    </>
+  );
+}
+export function Protocol() {
+  return (
+    <div className="protocol">
+      {[
+        [
+          "Paired evidence",
+          "Run each configuration on the same development inputs. A win repairs a baseline error. A loss breaks a previously correct case. One critical loss blocks selection.",
+        ],
+        [
+          "Selection order",
+          "Among eligible candidates, prefer more passes, then more complete families, fewer losses, fewer flags and finally earlier evaluation order. A tie can leave the baseline in place.",
+        ],
+        [
+          "Family isolation",
+          "Keep entire families together. Freeze the choice before running the baseline and selected policy on reserved families. These examples have already been inspected. They cannot prove generalization.",
+        ],
+        [
+          "Reproduction",
+          "Use Exact match for local string comparisons. Future AGI Equals is an optional local scorer. Neither runs the official competition suite.",
+        ],
+        [
+          "Limits",
+          "These deterministic policies change flags. There is no model training, hosted tracing, automatic repair generation or official Track 03 agent in this build.",
+        ],
+      ].map(([h, p], i) => (
+        <details key={h} open={i === 0}>
+          <summary>
+            {pad(i + 1)} / {h}
+          </summary>
+          <p>{p}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+export function Docs({ method }: { method: boolean }) {
+  return (
+    <section className="block docs">
+      <a href="#overview">← DARWIN</a>
+      <h1>{method ? "Methodology" : "Documentation"}</h1>
+      {!method && (
+        <>
+          <p>
+            Open DARWIN.html to explore recorded runs. For fresh experiments,
+            run the bundled server in the project folder with Python 3.12 or
+            later and open http://127.0.0.1:8765.
+          </p>
+          <pre>python3 workbench.py</pre>
+          <p>
+            Open Experiments, choose a task, call limit and scorer, then run.
+            Select a chart point to inspect its mutation. In Champion, download
+            the report and matching flags. Run history lasts until reload.
+          </p>
+          <p>Optional local scorer installation in a virtual environment</p>
+          <pre>python3 -m pip install agent-learning-kit==0.3.9</pre>
+        </>
+      )}
+      <Protocol />
+      <a className="solid" href="#/lab">
+        Launch lab ↗
+      </a>
+    </section>
+  );
+}
+const beats = [0, 20, 45, 70, 90];
+export function Tour({ demo: d }: { demo: Demo }) {
+  const [time, T] = useState(0),
+    [play, P] = useState(
+      !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    );
+  const section = Math.min(3, beats.filter((b) => time >= b).length - 1),
+    best = d.results[d.selected],
+    base = d.results.baseline;
+  const anchor = useRef(0);
+  useEffect(() => {
+    if (!play) return;
+    anchor.current = performance.now() - time * 1000;
+    const timer = setInterval(() => {
+      const t = Math.min(
+        90,
+        Math.floor((performance.now() - anchor.current) / 1000),
+      );
+      T(t);
+      if (t === 90) P(false);
+    }, 250);
+    return () => clearInterval(timer);
+  }, [play]);
+  function seek(t: number) {
+    anchor.current = performance.now() - t * 1000;
+    T(t);
+  }
+  return (
+    <section className="tour">
+      <header className="row">
+        <a href="#overview">← Exit</a>
+        <small>Synthetic replay / {pad(time)}s of 90s</small>
+        <button
+          onClick={() => {
+            if (time === 90) seek(0);
+            P(!play);
+          }}
+        >
+          {play ? "Pause" : time === 90 ? "Replay" : "Play"}
+        </button>
+        <button disabled={!section} onClick={() => seek(beats[section - 1])}>
+          Back
+        </button>
+        {section < 3 ? (
+          <button onClick={() => seek(beats[section + 1])}>Next →</button>
+        ) : (
+          <a className="solid" href="#/lab">
+            Lab ↗
+          </a>
+        )}
+      </header>
+      <progress value={time} max={90} aria-label="Replay progress" />
+      <div className="grid" key={section}>
+        <div>
+          <small>0{section + 1} / darwin.py</small>
+          <h1>
+            {
+              [
+                "Two votes. One person.",
+                "The repair drops a veto.",
+                "Equal scores. Different risks.",
+                "Keep both rules.",
+              ][section]
+            }
+          </h1>
+          <p>
+            {
+              [
+                "Ana approves twice. The baseline counts two rows and releases. The rule requires two people.",
+                "Counting unique names fixes duplicates. Now fail a required check. Drops Veto still releases.",
+                "Drops Veto trades the duplicate failure for a critical loss. Always Hold rejects valid releases. Only an eligible policy can win.",
+                "Distinct and Green passes " +
+                  best.passed +
+                  " of " +
+                  best.total +
+                  " cases, up from " +
+                  base.passed +
+                  ". This demonstrates a synthetic rule on two known families. It cannot establish performance on unseen tasks.",
+              ][section]
+            }
+          </p>
+        </div>
+        {section < 2 ? (
+          <div onChangeCapture={() => P(false)}>
+            <Twins demo={d} initial={section ? "veto" : "duplicate"} />
+          </div>
+        ) : section === 2 ? (
+          <div>
+            {Object.entries(d.results).map(([k, v]) => (
+              <div className="line" key={k}>
+                {title(k)}
+                <b>
+                  {v.passed}/{v.total}
+                </b>
+                <span className={v.eligible ? "good" : "bad"}>
+                  {v.critical_losses.length
+                    ? "Critical veto"
+                    : v.eligible
+                      ? "Eligible"
+                      : "Declined"}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div>
+            <Mark />
+            <h2>{title(d.selected)}</h2>
+            <p>
+              {best.full_families.length} complete families ·{" "}
+              {best.critical_losses.length} critical losses
+            </p>
+            <pre>python3 darwin.py --json</pre>
+            <button
+              className="solid"
+              onClick={() => download(d, "seven-cases")}
+            >
+              Download evidence ↓
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

@@ -10,6 +10,43 @@ DARWIN is an experiment runner for developers improving an existing AI agent. It
 
 **Status** · Local search and reporting work on synthetic fixtures. Future AGI's local Equals metric has been tested. The Track 03 starter, practice suite, official scoring and hosted tracing are still pending. No competition scores are claimed.
 
+## Interactive lab
+
+The included **DARWIN.html** is the compiled application. Open it directly for six recorded searches and the 90-second synthetic Twin Test. For new local runs, use the Python server from the extracted project directory.
+
+```sh
+python3 -m unittest darwin evolve workbench test_lab
+python3 workbench.py
+```
+
+Open [DARWIN](http://127.0.0.1:8765/), [the walkthrough](http://127.0.0.1:8765/#/demo) or [Experiments](http://127.0.0.1:8765/#/lab/experiments). Stop with Control+C. The previous workbench remains at [/classic](http://127.0.0.1:8765/classic). Keep the numeric loopback address for same-origin requests.
+
+Use Python 3.12 or later with standard library sources available. No environment variables, API keys, Node runtime or dependencies are required to run the included build with Exact match. For optional local Equals, use the virtual environment below and restart the server. Do not put keys or private test inputs in the client.
+
+Choose Synthetic approvals or Python signatures. Each supports a prediction limit of 64, 128 or 256. The command palette opens with ⌘ K or Ctrl K. Run history is session-only. The lab exports a full JSON report and a policy configuration under Champion. See [HANDOFF.md](HANDOFF.md) for the verification record, architecture, scope and limitations.
+
+### Rebuild from source
+
+For development use Node 22.13+ and npm. From the project root, run the following. The distribution already includes the output. The build recalculates recordings and timestamps, so the resulting file changes between builds.
+
+```sh
+cd ui
+npm install
+cd ..
+python3 build.py
+cd ui
+npm test
+cd ..
+python3 -m unittest darwin evolve workbench test_lab
+python3 workbench.py
+```
+
+The frontend uses hash routes, native scrolling and SVG. The Python packaging step provides the recorded data. Run the packaged application through workbench.py after editing. The raw Vite template alone has no recordings. The API accepts POST /run with JSON fields task (release or source), limit (64, 128 or 256) and use_fi (boolean). Only the supplied tasks are callable from the browser.
+
+### Screenshots
+
+[Desktop](screenshots/DARWIN-Desktop.jpg) · [Phone](screenshots/DARWIN-Mobile.jpg) · [Orbit](screenshots/DARWIN-Orbit.jpg) · [Lab](screenshots/DARWIN-Laboratory.jpg)
+
 ## Quick start · Experiment runner
 
 Use Python 3.12 for the tested setup. Run from the repository root after cloning. The standard path needs no dependencies or keys.
@@ -118,7 +155,7 @@ The runner implements paired checks, family isolation, a regression ledger, boun
 - **Runtime adapter** · Preserve the supplied entry point, model restrictions, tool contracts and output schema. Allow only changes explicitly permitted by the challenge.
 - **Evaluation adapter** · Run the official practice suite through Future AGI evals. Store case-level outcomes and evaluator versions. The official metric takes priority. Twin scores are local diagnostics.
 - **Experiment store** · SQLite for runs, parent IDs, patch hashes, evaluator versions, seeds where supported, timing, costs and redacted evidence. Keep labels outside the agent process.
-- **Review UI** · FastAPI and a small web client. Start with a side-by-side diff, a family score table and a decision log. Defer animations until the agent improves.
+- **Review UI** · The loopback Python workbench serves the React lab. A production service and persistent experiment store remain planned.
 
 ### Selection policy
 
@@ -152,3 +189,4 @@ Official submission deadline is 7 January 2027 at 11:59 PM IST. The earlier targ
 - Keep credentials, raw private traces and restricted datasets out of Git. Document required environment variable names only.
 - Disclose any work predating 15 December. Do not hard-code answers, infer hidden labels or bypass the evaluator.
 - Publish setup instructions, a reproducible baseline comparison, limitations and the final agent entry point. Verify all dashboard requirements before submission.
+
