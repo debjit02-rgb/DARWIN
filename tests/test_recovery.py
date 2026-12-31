@@ -60,3 +60,37 @@ class Recovery(TestCase):
         )
         self.assertEqual(r.status_code, 429)
         self.assertEqual(Run.objects.count(), 4)
+
+    @override_settings(PUBLIC=True,MIDDLEWARE=GATE)
+    @patch.dict("os.environ",HOST_ENV)
+    def test_private_archive(self):
+        from django.test import Client
+        from cryptography.fernet import InvalidToken
+        from backend.private_backup import cipher
+        client=Client(enforce_csrf_checks=True)
+        path="/api/snapshot"
+        self.assertEqual(client.post(path).status_code,401)
+        client.defaults["HTTP_AUTHORIZATION"]="Bearer "+HOST_ENV["DARWIN_ACCESS_KEY"]
+        self.assertEqual(client.get(path).status_code,405)
+        self.assertEqual(client.post(path).status_code,403)
+        client.defaults["HTTP_X_CSRFTOKEN"]=client.get("/api/health").json()["csrf"]
+        run=Run.objects.create(config={})
+        self.assertEqual(client.post(path).status_code,409)
+        run.status="completed"
+        run.result={"note":"private test value"}
+        run.save()
+        response=client.post(path)
+        self.assertEqual(response.status_code,200)
+        self.assertNotIn(b"private test value",response.content)
+        self.assertEqual(response["Cache-Control"],"no-store")
+        with self.assertRaises(InvalidToken):
+            cipher("X"*32).decrypt(response.content)
+        with TemporaryDirectory() as d, override_settings(PUBLIC=False), patch(
+            "backend.management.commands.restore_private.getpass",return_value=HOST_ENV["DARWIN_ACCESS_KEY"]):
+            file=Path(d)/"private.fernet"
+            file.write_bytes(response.content)
+            Run.objects.all().delete()
+            call_command("restore_private",str(file))
+            self.assertEqual(Run.objects.get().result,run.result)
+            with self.assertRaises(CommandError):
+                call_command("restore_private",str(file))

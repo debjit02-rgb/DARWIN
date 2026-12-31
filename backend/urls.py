@@ -118,7 +118,9 @@ def memory(request, pk):
     return JsonResponse({"cases": list(items.values("key", "passes", "failures", "last_passed", "last_run_id"))})
 
 
+from .private_backup import download
 urlpatterns = [
+    path("api/snapshot", download),
     path("api/runs/<uuid:pk>/agent.zip", detail, {"export": "agent"}),
     path("api/runs/<uuid:pk>/memory", memory),
     path("api/health", health),

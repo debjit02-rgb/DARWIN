@@ -47,7 +47,7 @@ def propose(parents, failed, settings, iteration, lessons=()):
 
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
-             equal=lambda a, b: a == b):
+             equal=lambda a, b: a == b, prior=()):
     dev, hold, digest = check_suite(cases)
     minimum = 2 * len(dev) + 1 + 2 * len(hold)
     if not 1 <= rounds <= 12 or budget < minimum:
@@ -56,6 +56,11 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     rows, rejected = [], []
     fingerprints = set()
     lessons = []
+    def identity(policy):
+        return (" ".join(policy["guidance"].casefold().split()), policy["verify"])
+    effective = {identity(r["fix"]) for r in prior if r["repairs"] and not r["regressions"]}
+    avoid = {identity(r["fix"]) for r in prior} - effective
+    negative = [r for r in prior if identity(r["fix"]) in avoid]
 
     def call(stage, system, prompt):
         nonlocal calls
@@ -116,10 +121,12 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         parents = leaders[:2] if step >= 2 else leaders[:1]
         misses = [dict(question=c.question, response=e["actual"][:180])
                   for c, e in zip(dev, parents[0]["evidence"]) if not e["passed"]]
-        system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, lessons)
+        system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, negative + lessons)
         try:
             policy = decode(call("proposal", system, prompt), settings)
-            if (' '.join(policy.guidance.casefold().split()), policy.verify) in fingerprints:
+            if identity(asdict(policy)) in avoid:
+                raise InvalidProposal("Previously ineffective mutation")
+            if identity(asdict(policy)) in fingerprints:
                 raise InvalidProposal("Duplicate candidate")
         except InvalidProposal as exc:
             rejected.append(dict(attempt=step+1, reason=str(exc)))
@@ -131,7 +138,9 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     before = evaluate(Policy(), hold, "reserved_baseline")
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
-    return dict(lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
+    return dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
+                saved_calls=len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
+                lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),
                               total=len(hold), losses=sorted(losses), before=before, after=after),
                 calls=calls, budget=budget, suite_hash=digest, stop_reason=reason,

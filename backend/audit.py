@@ -66,7 +66,7 @@ def autopsy(result):
 
 
 def run_audit(cases, chat, *, pairs=0, budget=96, rounds=3, emit=lambda e: None,
-              equal=lambda a, b: a == b):
+              equal=lambda a, b: a == b, prior=()):
     start = monotonic()
     dev, hold, _ = check_suite(cases)
     if type(pairs) is not int or not 0 <= pairs <= len(dev):
@@ -79,7 +79,7 @@ def run_audit(cases, chat, *, pairs=0, budget=96, rounds=3, emit=lambda e: None,
     tests = [(c, *twins(c)) for c in ordered[:pairs]]
     def progress(event):
         emit({**event, "budget": budget})
-    result = optimize(cases, chat, budget=budget-4*pairs, rounds=rounds, equal=equal, emit=progress)
+    result = optimize(cases, chat, budget=budget-4*pairs, rounds=rounds, equal=equal, emit=progress, prior=prior)
     result["budget"] = budget
     rows = result["candidates"]
     winner = rows[result["selected"]]

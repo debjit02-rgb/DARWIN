@@ -6,11 +6,11 @@ from django.db import OperationalError
 from django.core.management.base import BaseCommand
 from django.db import transaction, close_old_connections
 from backend.audit import run_audit
-from backend.memory import complete
+from backend.memory import complete, mutation_history
 from backend.models import Run
 from backend.provider import Ollama
 from backend.cloud import FreeModel
-from backend.suite import signature_suite
+from backend.suite import signature_suite, check_suite
 
 
 def expire_interrupted():
@@ -40,7 +40,7 @@ def process_one():
         cases = signature_suite()
         if cloud:
             cases = [cases[i] for i in (0,1,2,4,6,18,22)]
-        kwargs = {}
+        kwargs = {"prior": mutation_history(run.config, check_suite(cases)[2])}
         if run.config["scorer"] == "futureagi":
             from evolve import fi_equal
             kwargs["equal"] = fi_equal
