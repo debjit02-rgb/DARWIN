@@ -1,0 +1,59 @@
+{
+  "official": false,
+  "blind": false,
+  "model": "Qwen3 0.6B",
+  "seed": 42,
+  "temperature": 0,
+  "previous": 4,
+  "revised": 5,
+  "rows": [
+    {
+      "question": "Callable type: bound method\nSignature: paint(self, wall)",
+      "expected": "wall",
+      "previous": "wall",
+      "revised": "wall"
+    },
+    {
+      "question": "Callable type: function\nSignature: paint(self, wall)",
+      "expected": "self, wall",
+      "previous": "wall",
+      "revised": "wall"
+    },
+    {
+      "question": "Callable type: bound method\nSignature: trace(owner, /, event, *, tag=None)",
+      "expected": "event",
+      "previous": "owner, event, tag",
+      "revised": "event"
+    },
+    {
+      "question": "Callable type: function\nSignature: trace(owner, /, event, *, tag=None)",
+      "expected": "owner, event",
+      "previous": "owner, event",
+      "revised": "owner, event"
+    },
+    {
+      "question": "Callable type: bound method\nSignature: stamp(cls, *, code)",
+      "expected": "code",
+      "previous": "code",
+      "revised": "code"
+    },
+    {
+      "question": "Callable type: bound method\nSignature: stamp(cls, *, code=None)",
+      "expected": "(none)",
+      "previous": "code",
+      "revised": "code"
+    },
+    {
+      "question": "Callable type: bound method\nSignature: close(self)",
+      "expected": "(none)",
+      "previous": "self",
+      "revised": "self"
+    },
+    {
+      "question": "Callable type: function\nSignature: close(self)",
+      "expected": "self",
+      "previous": "self",
+      "revised": "self"
+    }
+  ]
+}
