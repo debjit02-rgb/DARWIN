@@ -124,3 +124,55 @@ class ReleaseTests(DatabaseTest):
                 process_one()
         self.assertFalse(CaseHistory.objects.exists())
         self.assertEqual(Run.objects.get().status,"failed")
+
+
+class ProbeSelectionTests(TestCase):
+    def trial(self, faulty, reserved_failure=False):
+        stages = []
+        def chat(system, question, stage):
+            stages.append(stage)
+            if stage == "proposal":
+                self.assertNotIn("revision", question)
+                return '{"guidance":"Check keyword-only defaults"}'
+            if stage in faulty and "revision" in question:
+                return "incorrect"
+            if stage == "reserved_selected" and reserved_failure:
+                return "incorrect"
+            return oracle(question)
+        cases = signature_suite()
+        result = run_audit([cases[i] for i in (0,1,2,4,6,18,22)], chat, pairs=1, rounds=1, budget=19)
+        self.assertEqual(result["calls"], 19)
+        self.assertEqual(stages[-4:], ["reserved_baseline"]*2 + ["reserved_selected"]*2)
+        return result
+
+    def test_tied_challenger_repairs_twin(self):
+        from backend.bundle import blockers
+        r = self.trial({"stress_baseline"})
+        self.assertEqual(r["selected"], 1)
+        self.assertEqual(blockers(r), [])
+        self.assertEqual(r["stress"]["baseline"], 0)
+
+    def test_tie_requires_strict_gain_and_keeps_evidence(self):
+        for faulty in (set(), {"stress_selected"}, {"stress_baseline", "stress_selected"}):
+            r = self.trial(faulty)
+            self.assertEqual(r["selected"], 0)
+            evidence = r["stress"]["evidence"][0]
+            self.assertEqual(evidence["selected"], evidence["baseline"])
+            self.assertEqual(evidence["challenger"]["passed"], "stress_selected" not in faulty)
+
+    def test_held_out_failure_still_blocks_release(self):
+        from backend.bundle import blockers
+        r = self.trial({"stress_baseline"}, True)
+        self.assertEqual(r["selected"], 1)
+        self.assertIn("Reserved regressions", blockers(r))
+
+    def test_archived_replay_includes_tool_only_control(self):
+        from tools.replay_guard import replay
+        reports = list(replay())
+        self.assertEqual([r["seed"] for r in reports], [11, 23, 41])
+        for report in reports:
+            for split, raw, total in (("development",15,18), ("reserved",3,7), ("stress",11,12)):
+                scores = report[split]["scores"]
+                self.assertEqual(scores["candidate"], raw)
+                self.assertEqual(scores["checked"], total)
+                self.assertEqual(scores["parser_only"], total)

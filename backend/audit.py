@@ -76,36 +76,30 @@ def run_audit(cases, chat, *, pairs=0, budget=96, rounds=3, emit=lambda e: None,
     for c in dev:
         groups.setdefault(c.family, []).append(c)
     ordered = [group[i] for i in range(len(dev)) for group in groups.values() if i < len(group)]
-    tests = [(c, *twins(c)) for c in ordered[:pairs]]
-    def progress(event):
-        emit({**event, "budget": budget})
-    result = optimize(cases, chat, budget=budget-4*pairs, rounds=rounds, equal=equal, emit=progress, prior=prior)
-    result["budget"] = budget
-    rows = result["candidates"]
-    winner = rows[result["selected"]]
+    result = optimize(cases, chat, budget=budget, rounds=rounds, equal=equal, emit=emit,
+                      prior=prior, probes=ordered[:pairs])
     result["autopsy"] = autopsy(result)
+    result.setdefault("stress", dict(pairs=0, evidence=[], baseline=0, selected=0, losses=[]))
+    result["elapsed_seconds"] = round(monotonic()-start, 3)
+    return result
+
+
+def compare_probes(tests, baseline, winner, call, equal):
     report = []
     for original, same, changed in tests:
         record = {"source": original.key, "family": original.family}
-        for label, row in [("baseline", rows[0]), ("selected", winner)]:
+        for label, row in [("baseline", baseline), ("selected", winner)]:
             original_pass = next(e["passed"] for e in row["evidence"] if e["key"] == original.key)
             outcomes = []
             for case in (same, changed):
-                result["calls"] += 1
-                stage = "stress_" + label
-                progress(dict(stage=stage, calls=result["calls"], completed=len(rows)))
-                actual = chat(Policy(**row["policy"]).instructions(), case.question, stage)
-                if type(actual) is not str or not actual.strip():
-                    raise ValueError("Empty stress response")
-                outcomes.append(dict(key=case.key, question=case.question, actual=actual.strip(),
-                                     expected=case.answer, passed=equal(actual.strip(), case.answer)))
+                actual = call("stress_" + label, Policy(**row["policy"]).instructions(), case.question)
+                outcomes.append(dict(key=case.key, question=case.question, actual=actual,
+                                     expected=case.answer, passed=equal(actual, case.answer)))
             record[label] = dict(original=original_pass, twins=outcomes,
                                  passed=original_pass and all(t["passed"] for t in outcomes))
         report.append(record)
-    result["stress"] = dict(pairs=pairs, evidence=report,
+    return dict(pairs=len(tests), evidence=report,
                             **{key: sum(r[key]["passed"] for r in report) for key in ("baseline","selected")},
                             losses=[x["key"] for r in report for x,y in
                                     zip(r["baseline"]["twins"], r["selected"]["twins"])
                                     if x["passed"] and not y["passed"]])
-    result["elapsed_seconds"] = round(monotonic()-start, 3)
-    return result

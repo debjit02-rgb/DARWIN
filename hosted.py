@@ -59,7 +59,11 @@ def app(env, start_response):
         return application(env, start_response)
     if method in ("GET", "HEAD"):
         if path == "/healthz":
-            return reply(200, {"status": "ok"})
+            status = {"status": "ok"}
+            revision = os.environ.get("RENDER_GIT_COMMIT", "")
+            if len(revision) == 40 and all(c in "0123456789abcdef" for c in revision):
+                status["revision"] = revision
+            return reply(200, status)
         if path in ("/", "/DARWIN.html"):
             return reply(200, PAGE)
     if path != "/run" or method != "POST":

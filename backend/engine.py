@@ -47,11 +47,15 @@ def propose(parents, failed, settings, iteration, lessons=()):
 
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
-             equal=lambda a, b: a == b, prior=()):
-    from .audit import classify
+             equal=lambda a, b: a == b, prior=(), probes=()):
+    from .audit import classify, compare_probes, twins
 
     dev, hold, digest = check_suite(cases)
-    minimum = 2 * len(dev) + 1 + 2 * len(hold)
+    if any(source not in dev for source in probes):
+        raise ValueError("Only development probes allowed")
+    probes = [(c, *twins(c)) for c in probes]
+    probe_cost = 4 * len(probes)
+    minimum = probe_cost + 2 * len(dev) + 1 + 2 * len(hold)
     if not 1 <= rounds <= 12 or budget < minimum:
         raise ValueError(f"Need 1–12 proposals and at least {minimum} calls")
     start, calls = monotonic(), 0
@@ -115,7 +119,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     register(Policy(), [])
     reason = "round_limit"
     for step in range(rounds):
-        if calls + 1 + len(dev) + 2 * len(hold) > budget:
+        if calls + probe_cost + 1 + len(dev) + 2 * len(hold) > budget:
             reason = "call_limit"
             break
         leaders = ranking()
@@ -139,13 +143,35 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     # A temporary loss may inform another mutation, but it cannot pass
     # the export gate. The baseline is always a lossless fallback.
     winner = next(row for row in ranking() if not row["losses"])
+    stress = None
+    if probes:
+        # On a tie, compare a real challenger instead of running baseline twice.
+        challenger = winner
+        if winner["id"] == 0:
+            challenger = next((r for r in ranking() if r["id"] and not r["losses"]), winner)
+        stress = compare_probes(probes, rows[0], challenger, call, equal)
+        if challenger is not winner:
+            stress["tie_break"] = {"candidate": challenger["id"], "passed": stress["selected"]}
+            if stress["baseline"] < stress["selected"] == len(probes) and not stress["losses"]:
+                winner = challenger
+            else:
+                # Keep the unsuccessful probe observations under their own ID.
+                for record in stress["evidence"]:
+                    record["challenger"] = record["selected"]
+                    record["selected"] = record["baseline"]
+                stress["selected"] = stress["baseline"]
+                stress["tie_break"]["losses"] = stress["losses"]
+                stress["losses"] = []
     before = evaluate(Policy(), hold, "reserved_baseline")
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
-    return dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
+    result = dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
                 saved_calls=len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
                 lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),
                               total=len(hold), losses=sorted(losses), before=before, after=after),
                 calls=calls, budget=budget, suite_hash=digest, stop_reason=reason,
                 elapsed_seconds=round(monotonic()-start, 3))
+    if stress is not None:
+        result["stress"] = stress
+    return result
