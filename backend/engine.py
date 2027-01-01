@@ -48,6 +48,8 @@ def propose(parents, failed, settings, iteration, lessons=()):
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
              equal=lambda a, b: a == b, prior=()):
+    from .audit import classify
+
     dev, hold, digest = check_suite(cases)
     minimum = 2 * len(dev) + 1 + 2 * len(hold)
     if not 1 <= rounds <= 12 or budget < minimum:
@@ -96,11 +98,10 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
                          eligible=not blockers and len(hits) >= len(initial),
                          blockers=blockers, wins=sorted(hits-initial), losses=sorted(losses)))
         if parents:
-            from .audit import classify
             parent = rows[parents[0]]
             broken = passed(parent["evidence"]) - hits
             errors = Counter(classify(e["expected"], e["actual"]) for e in evidence if not e["passed"])
-            if broken or len(hits) <= parent["passed"]:
+            if losses or broken or len(hits) <= parent["passed"]:
                 lessons.append(dict(attempt=rows[-1]["id"], fix=asdict(policy),
                                     failed_families=sorted({e["family"] for e in evidence if not e["passed"]}),
                                     broken=sorted(broken), critical=blockers, categories=dict(errors),
@@ -119,7 +120,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
             break
         leaders = ranking()
         parents = leaders[:2] if step >= 2 else leaders[:1]
-        misses = [dict(question=c.question, response=e["actual"][:180])
+        misses = [dict(question=c.question, response=e["actual"][:180],
+                       error=classify(c.answer, e["actual"]))
                   for c, e in zip(dev, parents[0]["evidence"]) if not e["passed"]]
         system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, negative + lessons)
         try:
@@ -134,7 +136,9 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         register(policy, [p["id"] for p in parents])
 
     # Lock the winner before scoring either policy on the reserved split.
-    winner = ranking()[0]
+    # A temporary loss may inform another mutation, but it cannot pass
+    # the export gate. The baseline is always a lossless fallback.
+    winner = next(row for row in ranking() if not row["losses"])
     before = evaluate(Policy(), hold, "reserved_baseline")
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
