@@ -4,11 +4,11 @@ import argparse
 import json
 from pathlib import Path
 from types import SimpleNamespace
-
-from study import Recorder
 from unittest.mock import patch
+
 from backend.provider import MODELS, request
 from evaluation.freeze import LOCK, sha
+from study import Recorder
 
 
 def run(folder, transfer=None):
@@ -31,7 +31,7 @@ def run(folder, transfer=None):
     if info.get("remote_host") or info["size"] < 100000000:
         raise ValueError("Local weights required")
     manifest = folder / "model.json"
-    identity = dict(model=model, digest=info["digest"])
+    identity = {"model": model, "digest": info["digest"]}
     if manifest.exists() and json.loads(manifest.read_text()) != identity:
         raise ValueError("Use a fresh directory for a new model")
     manifest.write_text(json.dumps(identity))

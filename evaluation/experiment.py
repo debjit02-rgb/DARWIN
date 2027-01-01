@@ -1,6 +1,7 @@
 """No dataset upload, model judges, hosted metrics or paid fallback."""
 
 import os
+
 from fi_instrumentation import FITracer, register
 from fi_instrumentation.fi_types import ProjectType
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor

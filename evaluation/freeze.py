@@ -1,4 +1,5 @@
 """Replay only the pinned development calls. Fail rather than request new labels."""
+
 import gzip
 import hashlib
 import json
@@ -29,33 +30,68 @@ def freeze():
     allowed = {c.question for c in dev}
     allowed.update(t.question for c in dev for t in study.variations(c))
     with TemporaryDirectory() as tmp:
-        with patch("study.request", return_value={"models": [
-            {"name": data["model"], "digest": data["digest"]}]}):
+        with patch(
+            "study.request",
+            return_value={
+                "models": [{"name": data["model"], "digest": data["digest"]}]
+            },
+        ):
             cache = study.Recorder(Path(tmp) / "empty")
         cache.data = {r["id"]: r for r in data["requests"] if r["question"] in allowed}
         trials = []
-        with patch("study.request", side_effect=RuntimeError("Missing pinned development record")):
+        with patch(
+            "study.request",
+            side_effect=RuntimeError("Missing pinned development record"),
+        ):
             for seed in SEEDS:
                 for arm in study.ARMS:
                     trial = study.search(cache, dev, seed, arm)
                     rows = trial["ledger"]
                     if len(rows) > DEV_CAP:
                         raise ValueError("Development budget exceeded")
-                    original = next(t for t in data["study"] if (t["seed"],t["arm"]) == (seed,arm))
-                    if trial["genes"] != original["genes"] or [r["id"] for r in rows] != original["ledger"][:-14]:
+                    original = next(
+                        t for t in data["study"] if (t["seed"], t["arm"]) == (seed, arm)
+                    )
+                    if (
+                        trial["genes"] != original["genes"]
+                        or [r["id"] for r in rows] != original["ledger"][:-14]
+                    ):
                         raise ValueError("Search replay diverged")
-                    trials.append(dict(seed=seed, arm=arm, genes=trial["genes"],
-                                       development=study.cost(rows)))
-    return dict(base=BASE, model=study.MODEL, digest=data["digest"], suite=digest,
-                archive_sha256=sha(ARCHIVE), dev_cap=DEV_CAP, test_cap=108,
-                trials=trials, rules=study.RULES, schema=SIGNATURE_SCHEMA,
-                sources={f:sha(Path(f)) for f in ("study.py","backend/provider.py",
-                         "backend/engine.py","backend/suite.py","backend/audit.py")})
+                    trials.append(
+                        {
+                            "seed": seed,
+                            "arm": arm,
+                            "genes": trial["genes"],
+                            "development": study.cost(rows),
+                        }
+                    )
+    return {
+        "base": BASE,
+        "model": study.MODEL,
+        "digest": data["digest"],
+        "suite": digest,
+        "archive_sha256": sha(ARCHIVE),
+        "dev_cap": DEV_CAP,
+        "test_cap": 108,
+        "trials": trials,
+        "rules": study.RULES,
+        "schema": SIGNATURE_SCHEMA,
+        "sources": {
+            f: sha(Path(f))
+            for f in (
+                "study.py",
+                "backend/provider.py",
+                "backend/engine.py",
+                "backend/suite.py",
+                "backend/audit.py",
+            )
+        },
+    }
 
 
 if __name__ == "__main__":
-    result=freeze()
+    result = freeze()
     if LOCK.exists() and json.loads(LOCK.read_text()) != result:
         raise SystemExit("Different policy lock. Use a fresh experiment.")
-    LOCK.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
-    print("Frozen",sha(LOCK))
+    LOCK.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    print("Frozen", sha(LOCK))

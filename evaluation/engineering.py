@@ -2,8 +2,10 @@
 
 import inspect
 import shutil
-from requests.utils import unquote_header_value
 from base64 import b64decode
+
+from requests.utils import unquote_header_value
+
 from backend.contracts import compare
 
 

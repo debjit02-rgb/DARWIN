@@ -18,12 +18,16 @@ def compare(left, right):
         b = right["strategies"][arm]
         if a["by_seed"].keys() != b["by_seed"].keys() or a["total"] != b["total"]:
             raise ValueError("Unpaired observations")
-        result[arm] = dict(
-            delta_pp=b["accuracy_pct"] - a["accuracy_pct"],
-            token_delta=b["inference"]["tokens"] - a["inference"]["tokens"],
-            ms_delta=b["inference"]["ms"] - a["inference"]["ms"],
-        )
-    return dict(left=left["digest"], right=right["digest"], right_minus_left=result)
+        result[arm] = {
+            "delta_pp": b["accuracy_pct"] - a["accuracy_pct"],
+            "token_delta": b["inference"]["tokens"] - a["inference"]["tokens"],
+            "ms_delta": b["inference"]["ms"] - a["inference"]["ms"],
+        }
+    return {
+        "left": left["digest"],
+        "right": right["digest"],
+        "right_minus_left": result,
+    }
 
 
 if __name__ == "__main__":

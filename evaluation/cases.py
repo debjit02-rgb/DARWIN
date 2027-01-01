@@ -3,14 +3,15 @@
 import ast
 import inspect
 import json
-import textwrap
 import sys
-from pathlib import Path
+import textwrap
 from importlib import import_module
-from backend.suite import Example, signature_suite, check_suite
+from pathlib import Path
+
 from backend.audit import twins
-from study import oracle
+from backend.suite import Example, check_suite, signature_suite
 from evaluation.freeze import LOCK, sha
+from study import oracle
 
 SOURCES = {
     "requests.utils": "super_len get_netrc_auth unquote_header_value add_dict_to_cookiejar",
@@ -81,14 +82,14 @@ def build():
         for tag, c in zip(("base", "optional", "required"), (base, *twins(base))):
             assert oracle(c.question) == c.answer
             held.append(Example(c.key, domain, c.question, c.answer, reserved=True))
-            questions.append(dict(key=c.key, question=c.question))
-            labels[c.key] = dict(
-                root=base.key,
-                domain=domain,
-                difficulty=difficulty,
-                variant=tag,
-                expected=c.answer,
-            )
+            questions.append({"key": c.key, "question": c.question})
+            labels[c.key] = {
+                "root": base.key,
+                "domain": domain,
+                "difficulty": difficulty,
+                "variant": tag,
+                "expected": c.answer,
+            }
     dev = [Example(c.key, c.family, c.question, c.answer) for c in signature_suite()]
     check_suite(dev + held)
     return questions, labels
