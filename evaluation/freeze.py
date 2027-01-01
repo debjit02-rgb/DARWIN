@@ -84,6 +84,7 @@ def freeze():
                 "study.py",
                 "backend/provider.py",
                 "backend/engine.py",
+                "backend/challenger.py",
                 "backend/suite.py",
                 "backend/audit.py",
                 "backend/memory.py",

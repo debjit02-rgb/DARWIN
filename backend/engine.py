@@ -71,7 +71,7 @@ def propose(parents, failed, settings, iteration, lessons=(), probe_errors=None)
 
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
-             equal=lambda a, b: a == b, prior=(), probes=()):
+             equal=lambda a, b: a == b, prior=(), probes=(), screen=False):
     from .audit import classify, compare_probes, twins
 
     dev, hold, digest = check_suite(cases)
@@ -153,8 +153,33 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     def passed(evidence):
         return {e["key"] for e in evidence if e["passed"]}
 
+    screened = []
+
     def register(policy, parents):
-        evidence = evaluate(policy, dev, "candidate" if rows else "baseline")
+        if screen and parents:
+            # Check mandatory gates first. Never turn a partial run into a score.
+            protected = passed(rows[0]["evidence"])
+            def priority(c):
+                if c.question.startswith("Callable type: bound method\n"):
+                    return 0
+                if c.key in protected:
+                    return 1 if c.critical else 2
+                return 3
+            observed = {}
+            for c in sorted(dev, key=priority):
+                hit = evaluate(policy, [c], "candidate")[0]
+                observed[c.key] = hit
+                if not hit["passed"] and priority(c) < 3:
+                    error = classify(c.answer, hit["actual"])
+                    screened.append(dict(policy=asdict(policy), failed_key=c.key, error=error,
+                                         evaluated=len(observed), skipped=len(dev)-len(observed)))
+                    lessons.append(dict(fix=asdict(policy), failed_families=[c.family],
+                                        categories={error: 1}, partial=True))
+                    fingerprints.add(identity(asdict(policy)))
+                    return
+            evidence = [observed[c.key] for c in dev]
+        else:
+            evidence = evaluate(policy, dev, "candidate" if rows else "baseline")
         hits = passed(evidence)
         initial = passed(rows[0]["evidence"]) if rows else hits
         losses = initial - hits
@@ -189,7 +214,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
             break
         if step == 0 and warm:
             register(Policy(**warm), [0])
-            rows[-1]["source"] = "retested_memory"
+            if len(rows) > 1:
+                rows[-1]["source"] = "retested_memory"
             continue
         leaders = ranking()
         parents = leaders[:2] if step >= 2 else leaders[:1]
@@ -248,6 +274,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
                               before=before, after=after),
                 calls=calls, budget=budget, suite_hash=digest, stop_reason=reason,
                 elapsed_seconds=round(monotonic()-start, 3))
+    if screen:
+        result["screening"] = dict(rejected=screened, skipped=sum(r["skipped"] for r in screened))
     if stress is not None:
         result["stress"] = stress
     return result

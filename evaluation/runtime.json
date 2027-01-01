@@ -28,9 +28,10 @@
     "type": "object"
   },
   "sources": {
-    "backend/audit.py": "26584e33cf251984b9debac78658a6b918cd3ba866736418649bd4cc5e430ac2",
+    "backend/audit.py": "bd6ebc5f57e2532322831d1a2ecbc893464b3a5768bbefa4d9b05f66548717fb",
+    "backend/challenger.py": "365932e79b3f9b51eb03462e5b05bdcdc22674311d48deb7695f463168186131",
     "backend/cloud.py": "3443d3ce0f2047bc58b74c37f3ac192b165136dc9cf780d6442a2a0064445fd5",
-    "backend/engine.py": "65ad91f706b46fc4c067876e3d5424c770fc4f17f63cac0af7efe6d49a7ff418",
+    "backend/engine.py": "91a6b88765dec08365e9aab4eaee711818be630d605b41556152a3c8b1633a67",
     "backend/memory.py": "2aeddeb0e75ded5c334bde0736a100efbcbb9fa121a8a0ed916c973fcea9c1ea",
     "backend/paired.py": "6aeecd954c571e49f54e2d52d651160b7344c56a36fc484b028399231e25ed62",
     "backend/provider.py": "460aaee9a809f545cc71658b1e8b738d3dae7e59a3c3a191af5012cf9be4a447",

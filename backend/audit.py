@@ -66,7 +66,7 @@ def autopsy(result):
 
 
 def run_audit(cases, chat, *, pairs=0, budget=96, rounds=3, emit=lambda e: None,
-              equal=lambda a, b: a == b, prior=()):
+              equal=lambda a, b: a == b, prior=(), screen=False):
     start = monotonic()
     dev, hold, _ = check_suite(cases)
     if type(pairs) is not int or not 0 <= pairs <= len(dev):
@@ -77,7 +77,7 @@ def run_audit(cases, chat, *, pairs=0, budget=96, rounds=3, emit=lambda e: None,
         groups.setdefault(c.family, []).append(c)
     ordered = [group[i] for i in range(len(dev)) for group in groups.values() if i < len(group)]
     result = optimize(cases, chat, budget=budget, rounds=rounds, equal=equal, emit=emit,
-                      prior=prior, probes=ordered[:pairs])
+                      prior=prior, probes=ordered[:pairs], screen=screen)
     result["autopsy"] = autopsy(result)
     result.setdefault("stress", dict(pairs=0, evidence=[], baseline=0, selected=0, losses=[]))
     result["elapsed_seconds"] = round(monotonic()-start, 3)

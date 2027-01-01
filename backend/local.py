@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--rounds", type=int, default=1)
     parser.add_argument("--budget", type=int, default=51)
     parser.add_argument("--pairs", type=int, default=0)
+    parser.add_argument("--screen", action="store_true", help="Stop evaluating a candidate after a mandatory development failure")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.out.exists():
@@ -27,7 +28,7 @@ def main():
         print("Running", name, flush=True)
         def show(e):
             print(e["stage"], e["calls"], "/", e["budget"], flush=True)
-        result = run_audit(signature_suite(), model, pairs=args.pairs, rounds=args.rounds, budget=args.budget, emit=show)
+        result = run_audit(signature_suite(), model, pairs=args.pairs, rounds=args.rounds, budget=args.budget, emit=show, screen=args.screen)
         result.update(tokens=model.tokens, model=name)
         with args.out.open("x", encoding="utf-8") as f:
             json.dump(result, f, indent=2)
