@@ -1,0 +1,21 @@
+{
+  "version": 6,
+  "task": "signature",
+  "official": false,
+  "control": "List the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+  "candidate": "Python bound method. Skip the first parameter. Scan left to right. Skip /, *, *args and **kwargs. For each other parameter, skip it only if it has its own default (=), even None. Keep all remaining names, including keyword-only names after * or *args. Omit type annotations. Output only names joined by comma and space, or (none) if empty.",
+  "settings": {
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "requests_per_case_per_arm": 1
+  },
+  "scoring": "Strip outer whitespace only, then exact match. Count invalid answers as misses.",
+  "parser": false,
+  "fallback": false,
+  "parent_sha256": "82958f8bac34db15f059e9c93cbfb95ace3bccbf5aa7ba066c75bfca43935e69",
+  "routing": {
+    "candidate_if_exact_prefix": "Callable type: bound method\nSignature: ",
+    "otherwise": "control",
+    "preserve_question": true
+  }
+}
