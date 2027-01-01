@@ -12,11 +12,12 @@ from pathlib import Path
 from evaluation_v4.score import summarize, usage
 from evaluation_v5 import run as prior
 from evaluation_v5.score import omissions
+from evaluation_v6.adapter import REV
+from evaluation_v6.adapter import verified_system as frozen_system
 from evaluation_v6.local import call
 
 ARMS = (*prior.ARMS, "v6")
-# Set only after verifying the primary account's frozen revision and adapter.
-FREEZE = None
+FREEZE = REV
 
 
 def schedule(n):
@@ -117,7 +118,7 @@ def private(action, verified_system=None):
     prior.check()
 
     candidate = verified_system(FREEZE)
-    d = Path("evaluation_v6/.private")
+    d = Path(os.environ.get("DARWIN_V6_PRIVATE", "evaluation_v6/.private"))
     path = d / "responses.jsonl"
     if action == "infer":
         version = prior.identity()
@@ -156,4 +157,4 @@ def private(action, verified_system=None):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    private(sys.argv[1])
+    private(sys.argv[1], frozen_system)
