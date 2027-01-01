@@ -1,0 +1,678 @@
+{
+  "development": [
+    {
+      "root": "open_shard",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: open_shard(self, shard_id: int, *, eager=False)",
+      "expected": "self, shard_id"
+    },
+    {
+      "root": "open_shard",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: open_shard(self, shard_id: int, *, eager=False, owner=None)",
+      "expected": "self, shard_id"
+    },
+    {
+      "root": "open_shard",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: open_shard(self, shard_id: int, *, eager=False, owner)",
+      "expected": "self, shard_id, owner"
+    },
+    {
+      "root": "cast_frame",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: cast_frame(cls, frame: bytes, /, codec=None)",
+      "expected": "cls, frame"
+    },
+    {
+      "root": "cast_frame",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: cast_frame(cls, frame: bytes, /, codec=None, *, scheme=None)",
+      "expected": "cls, frame"
+    },
+    {
+      "root": "cast_frame",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: cast_frame(cls, frame: bytes, /, codec=None, *, scheme)",
+      "expected": "cls, frame, scheme"
+    },
+    {
+      "root": "enqueue_many",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: enqueue_many(*jobs, lane, wait=None, **metadata)",
+      "expected": "lane"
+    },
+    {
+      "root": "enqueue_many",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: enqueue_many(*jobs, lane, wait=None, deadline=None, **metadata)",
+      "expected": "lane"
+    },
+    {
+      "root": "enqueue_many",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: enqueue_many(*jobs, lane, wait=None, deadline, **metadata)",
+      "expected": "lane, deadline"
+    },
+    {
+      "root": "is_ready",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: is_ready(ready=None, *, ttl=1)",
+      "expected": "(none)"
+    },
+    {
+      "root": "is_ready",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: is_ready(ready=None, *, ttl=1, probe=None)",
+      "expected": "(none)"
+    },
+    {
+      "root": "is_ready",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: is_ready(ready=None, *, ttl=1, probe)",
+      "expected": "probe"
+    },
+    {
+      "root": "trace_span",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: trace_span(span, *links, tags=None, **attrs)",
+      "expected": "span"
+    },
+    {
+      "root": "trace_span",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: trace_span(span, *links, tags=None, parent=None, **attrs)",
+      "expected": "span"
+    },
+    {
+      "root": "trace_span",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: trace_span(span, *links, tags=None, parent, **attrs)",
+      "expected": "span, parent"
+    },
+    {
+      "root": "pack_blob",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: pack_blob(blob: bytes, /, limit: int=64, *, salt)",
+      "expected": "blob, salt"
+    },
+    {
+      "root": "pack_blob",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: pack_blob(blob: bytes, /, limit: int=64, *, salt, nonce=None)",
+      "expected": "blob, salt"
+    },
+    {
+      "root": "pack_blob",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: pack_blob(blob: bytes, /, limit: int=64, *, salt, nonce)",
+      "expected": "blob, salt, nonce"
+    },
+    {
+      "root": "checkpoint",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: checkpoint(path_hint=None, *, write, mode='a')",
+      "expected": "write"
+    },
+    {
+      "root": "checkpoint",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: checkpoint(path_hint=None, *, write, mode='a', epoch=None)",
+      "expected": "write"
+    },
+    {
+      "root": "checkpoint",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: checkpoint(path_hint=None, *, write, mode='a', epoch)",
+      "expected": "write, epoch"
+    },
+    {
+      "root": "rename_key",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: rename_key(key, new_key, *aliases, overwrite=False)",
+      "expected": "key, new_key"
+    },
+    {
+      "root": "rename_key",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: rename_key(key, new_key, *aliases, overwrite=False, bucket=None)",
+      "expected": "key, new_key"
+    },
+    {
+      "root": "rename_key",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: rename_key(key, new_key, *aliases, overwrite=False, bucket)",
+      "expected": "key, new_key, bucket"
+    },
+    {
+      "root": "make_window",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: make_window(bounds=(1, (3, 5)), *, pad=None)",
+      "expected": "(none)"
+    },
+    {
+      "root": "make_window",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: make_window(bounds=(1, (3, 5)), *, pad=None, stride=None)",
+      "expected": "(none)"
+    },
+    {
+      "root": "make_window",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: make_window(bounds=(1, (3, 5)), *, pad=None, stride)",
+      "expected": "stride"
+    },
+    {
+      "root": "parse_line",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: parse_line(line: str, sep=',', /, **options)",
+      "expected": "line"
+    },
+    {
+      "root": "parse_line",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: parse_line(line: str, sep=',', /, *, escape=None, **options)",
+      "expected": "line"
+    },
+    {
+      "root": "parse_line",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: parse_line(line: str, sep=',', /, *, escape, **options)",
+      "expected": "line, escape"
+    },
+    {
+      "root": "encode_packet",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: encode_packet(encode_packet, version=1, *, dest)",
+      "expected": "encode_packet, dest"
+    },
+    {
+      "root": "encode_packet",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: encode_packet(encode_packet, version=1, *, dest, header=None)",
+      "expected": "encode_packet, dest"
+    },
+    {
+      "root": "encode_packet",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: encode_packet(encode_packet, version=1, *, dest, header)",
+      "expected": "encode_packet, dest, header"
+    },
+    {
+      "root": "flush_queue",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: flush_queue(*buffers, **settings)",
+      "expected": "(none)"
+    },
+    {
+      "root": "flush_queue",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: flush_queue(*buffers, partition=None, **settings)",
+      "expected": "(none)"
+    },
+    {
+      "root": "flush_queue",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: flush_queue(*buffers, partition, **settings)",
+      "expected": "partition"
+    },
+    {
+      "root": "lookup_entry",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lookup_entry(store, entry_id, /, default=None)",
+      "expected": "entry_id"
+    },
+    {
+      "root": "lookup_entry",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lookup_entry(store, entry_id, /, default=None, *, scope=None)",
+      "expected": "entry_id"
+    },
+    {
+      "root": "lookup_entry",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lookup_entry(store, entry_id, /, default=None, *, scope)",
+      "expected": "entry_id, scope"
+    },
+    {
+      "root": "set_axis",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: set_axis(plot, axis: str, *ticks, units=None)",
+      "expected": "axis"
+    },
+    {
+      "root": "set_axis",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: set_axis(plot, axis: str, *ticks, units=None, scale=None)",
+      "expected": "axis"
+    },
+    {
+      "root": "set_axis",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: set_axis(plot, axis: str, *ticks, units=None, scale)",
+      "expected": "axis, scale"
+    },
+    {
+      "root": "fetch_page",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: fetch_page(self, page=None, *, cursor, size=25)",
+      "expected": "cursor"
+    },
+    {
+      "root": "fetch_page",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: fetch_page(self, page=None, *, cursor, size=25, tenant=None)",
+      "expected": "cursor"
+    },
+    {
+      "root": "fetch_page",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: fetch_page(self, page=None, *, cursor, size=25, tenant)",
+      "expected": "cursor, tenant"
+    },
+    {
+      "root": "start_job",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: start_job(worker, /, *steps, env, **flags)",
+      "expected": "env"
+    },
+    {
+      "root": "start_job",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: start_job(worker, /, *steps, env, queue=None, **flags)",
+      "expected": "env"
+    },
+    {
+      "root": "start_job",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: start_job(worker, /, *steps, env, queue, **flags)",
+      "expected": "env, queue"
+    },
+    {
+      "root": "lock_range",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lock_range(handle, start: int, stop: int, *, shared=False)",
+      "expected": "start, stop"
+    },
+    {
+      "root": "lock_range",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lock_range(handle, start: int, stop: int, *, shared=False, lease=None)",
+      "expected": "start, stop"
+    },
+    {
+      "root": "lock_range",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: lock_range(handle, start: int, stop: int, *, shared=False, lease)",
+      "expected": "start, stop, lease"
+    },
+    {
+      "root": "rotate_secret",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: rotate_secret(vault, secret=None, **settings)",
+      "expected": "(none)"
+    },
+    {
+      "root": "rotate_secret",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: rotate_secret(vault, secret=None, *, region=None, **settings)",
+      "expected": "(none)"
+    },
+    {
+      "root": "rotate_secret",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: rotate_secret(vault, secret=None, *, region, **settings)",
+      "expected": "region"
+    },
+    {
+      "root": "verify_digest",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: verify_digest(cls, digest: bytes, /, key=None, *, algorithm)",
+      "expected": "digest, algorithm"
+    },
+    {
+      "root": "verify_digest",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: verify_digest(cls, digest: bytes, /, key=None, *, algorithm, issuer=None)",
+      "expected": "digest, algorithm"
+    },
+    {
+      "root": "verify_digest",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: verify_digest(cls, digest: bytes, /, key=None, *, algorithm, issuer)",
+      "expected": "digest, algorithm, issuer"
+    },
+    {
+      "root": "append_event",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: append_event(bus, event, *attachments, urgent=False)",
+      "expected": "event"
+    },
+    {
+      "root": "append_event",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: append_event(bus, event, *attachments, urgent=False, channel=None)",
+      "expected": "event"
+    },
+    {
+      "root": "append_event",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: append_event(bus, event, *attachments, urgent=False, channel)",
+      "expected": "event, channel"
+    },
+    {
+      "root": "get_policy",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: get_policy(this, *, defaults=(None, (0, 2)))",
+      "expected": "(none)"
+    },
+    {
+      "root": "get_policy",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: get_policy(this, *, defaults=(None, (0, 2)), revision=None)",
+      "expected": "(none)"
+    },
+    {
+      "root": "get_policy",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: get_policy(this, *, defaults=(None, (0, 2)), revision)",
+      "expected": "revision"
+    },
+    {
+      "root": "to_record",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: to_record(model, /, *fields, **opts)",
+      "expected": "(none)"
+    },
+    {
+      "root": "to_record",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: to_record(model, /, *fields, format_id=None, **opts)",
+      "expected": "(none)"
+    },
+    {
+      "root": "to_record",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: to_record(model, /, *fields, format_id, **opts)",
+      "expected": "format_id"
+    },
+    {
+      "root": "map_tile",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: map_tile(canvas, tile, *, origin=(0, 0), layer)",
+      "expected": "tile, layer"
+    },
+    {
+      "root": "map_tile",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: map_tile(canvas, tile, *, origin=(0, 0), layer, zoom=None)",
+      "expected": "tile, layer"
+    },
+    {
+      "root": "map_tile",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: map_tile(canvas, tile, *, origin=(0, 0), layer, zoom)",
+      "expected": "tile, layer, zoom"
+    },
+    {
+      "root": "commit_batch",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: commit_batch(txn, commit_batch, dry_run=None)",
+      "expected": "commit_batch"
+    },
+    {
+      "root": "commit_batch",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: commit_batch(txn, commit_batch, dry_run=None, *, batch_id=None)",
+      "expected": "commit_batch"
+    },
+    {
+      "root": "commit_batch",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: commit_batch(txn, commit_batch, dry_run=None, *, batch_id)",
+      "expected": "commit_batch, batch_id"
+    }
+  ],
+  "validation": [
+    {
+      "root": "render_card",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: render_card(cls, card: str, /, style=None)",
+      "expected": "cls, card"
+    },
+    {
+      "root": "render_card",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: render_card(cls, card: str, /, style=None, *, theme=None)",
+      "expected": "cls, card"
+    },
+    {
+      "root": "render_card",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: render_card(cls, card: str, /, style=None, *, theme)",
+      "expected": "cls, card, theme"
+    },
+    {
+      "root": "reduce_rows",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: reduce_rows(*rows, reducer, seed=None)",
+      "expected": "reducer"
+    },
+    {
+      "root": "reduce_rows",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: reduce_rows(*rows, reducer, seed=None, group_by=None)",
+      "expected": "reducer"
+    },
+    {
+      "root": "reduce_rows",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: reduce_rows(*rows, reducer, seed=None, group_by)",
+      "expected": "reducer, group_by"
+    },
+    {
+      "root": "fit_curve",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: fit_curve(weights=(1, 2), **params)",
+      "expected": "(none)"
+    },
+    {
+      "root": "fit_curve",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: fit_curve(weights=(1, 2), *, degree=None, **params)",
+      "expected": "(none)"
+    },
+    {
+      "root": "fit_curve",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: fit_curve(weights=(1, 2), *, degree, **params)",
+      "expected": "degree"
+    },
+    {
+      "root": "resolve_alias",
+      "variant": "original",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: resolve_alias(alias, *, cache=True, namespace)",
+      "expected": "alias, namespace"
+    },
+    {
+      "root": "resolve_alias",
+      "variant": "optional",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: resolve_alias(alias, *, cache=True, namespace, version_id=None)",
+      "expected": "alias, namespace"
+    },
+    {
+      "root": "resolve_alias",
+      "variant": "required",
+      "kind": "function",
+      "question": "Callable type: function\nSignature: resolve_alias(alias, *, cache=True, namespace, version_id)",
+      "expected": "alias, namespace, version_id"
+    },
+    {
+      "root": "sync_index",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: sync_index(indexer, /, *items, retries=0, **hints)",
+      "expected": "(none)"
+    },
+    {
+      "root": "sync_index",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: sync_index(indexer, /, *items, retries=0, target=None, **hints)",
+      "expected": "(none)"
+    },
+    {
+      "root": "sync_index",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: sync_index(indexer, /, *items, retries=0, target, **hints)",
+      "expected": "target"
+    },
+    {
+      "root": "save_chart",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: save_chart(fig, title: str, *, dpi=None)",
+      "expected": "title"
+    },
+    {
+      "root": "save_chart",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: save_chart(fig, title: str, *, dpi=None, palette=None)",
+      "expected": "title"
+    },
+    {
+      "root": "save_chart",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: save_chart(fig, title: str, *, dpi=None, palette)",
+      "expected": "title, palette"
+    },
+    {
+      "root": "draw_arc",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: draw_arc(brush, radius, *, center=(1, 2), angle)",
+      "expected": "radius, angle"
+    },
+    {
+      "root": "draw_arc",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: draw_arc(brush, radius, *, center=(1, 2), angle, stroke=None)",
+      "expected": "radius, angle"
+    },
+    {
+      "root": "draw_arc",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: draw_arc(brush, radius, *, center=(1, 2), angle, stroke)",
+      "expected": "radius, angle, stroke"
+    },
+    {
+      "root": "bind_port",
+      "variant": "original",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: bind_port(sock, bind_port, /, host=None)",
+      "expected": "bind_port"
+    },
+    {
+      "root": "bind_port",
+      "variant": "optional",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: bind_port(sock, bind_port, /, host=None, *, family=None)",
+      "expected": "bind_port"
+    },
+    {
+      "root": "bind_port",
+      "variant": "required",
+      "kind": "bound",
+      "question": "Callable type: bound method\nSignature: bind_port(sock, bind_port, /, host=None, *, family)",
+      "expected": "bind_port, family"
+    }
+  ]
+}
