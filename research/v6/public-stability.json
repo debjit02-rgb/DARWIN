@@ -1,0 +1,43 @@
+{
+  "model": "qwen2.5:7b-instruct",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "options": {
+    "temperature": 0,
+    "num_predict": 100,
+    "seed": 42,
+    "num_ctx": 4096
+  },
+  "ollama": "0.40.21",
+  "function": {
+    "calls": 64,
+    "failures": 0,
+    "invalid": 0,
+    "input_tokens": 4544,
+    "output_tokens": 352,
+    "missing_usage": 0,
+    "total_ms": 22187.07,
+    "median_ms": 307.65,
+    "p95_ms": 608.85,
+    "questions": 16,
+    "raw_drift": 0,
+    "trimmed_drift": 0,
+    "adjacent_drift": 0,
+    "correctness_drift": 0
+  },
+  "bound": {
+    "calls": 64,
+    "failures": 0,
+    "invalid": 10,
+    "input_tokens": 4608,
+    "output_tokens": 380,
+    "missing_usage": 0,
+    "total_ms": 28387.42,
+    "median_ms": 358.99,
+    "p95_ms": 700.5,
+    "questions": 16,
+    "raw_drift": 1,
+    "trimmed_drift": 1,
+    "adjacent_drift": 2,
+    "correctness_drift": 0
+  }
+}
