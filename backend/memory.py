@@ -46,5 +46,32 @@ def mutation_history(config, digest):
             lessons.append(dict(fix=row["policy"], failed_families=sorted({x["family"] for x in failed}),
                 categories=dict(Counter(classify(x["expected"],x["actual"]) for x in failed)),
                 regressions=len(row["losses"]), critical=len(row["blockers"]), repairs=len(row["wins"]),
-                evaluations=len(row["evidence"])))
+                evaluations=len(row["evidence"]), **probe_feedback(run.result, row)))
     return list(reversed(lessons[:30]))
+
+
+def probe_feedback(result, row):
+    """Summarize measured development probes, including a rejected tied challenger."""
+    from collections import Counter
+    from .audit import classify
+
+    stress = result.get("stress", {})
+    groups = stress.get("evidence", [])
+    tested = stress.get("tie_break", {}).get("candidate", result["selected"])
+    if not groups or tested != row["id"]:
+        return {}
+    errors = Counter()
+    gains = losses = 0
+    for group in groups:
+        trial = group.get("challenger", group["selected"])
+        for original, current in zip(group["baseline"]["twins"], trial["twins"], strict=True):
+            gains += int(current["passed"] and not original["passed"])
+            losses += int(original["passed"] and not current["passed"])
+            for role, item in (("baseline", original), ("candidate", current)):
+                if not item["passed"]:
+                    kind = item["key"].rsplit("/", 1)[-1]
+                    error = classify(item["expected"], item["actual"])
+                    errors[f"{role}:{kind}:{error}"] += 1
+    return dict(probe_errors=dict(errors), probe_sources=[g["source"] for g in groups],
+                probe_repairs=gains, probe_losses=losses,
+                probe_passed=all(g.get("challenger", g["selected"])["passed"] for g in groups))
