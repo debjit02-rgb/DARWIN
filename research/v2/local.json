@@ -1,0 +1,321 @@
+{
+  "project": "DARWIN-evaluation-v2",
+  "dashboard_verified": false,
+  "official": false,
+  "source": "public v1 replay and fresh local diagnostic only",
+  "experiment": {
+    "version": "frozen-fde856b47e066e4e",
+    "mode": "local only",
+    "spans": [
+      {
+        "name": "evaluate.control",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "228f7e6b71ce49a4",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 57,
+          "eval.total": 216,
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.regression_pct": 0.0,
+          "eval.delta_pp": 0.0,
+          "eval.triplet_passes": 2,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 18172,
+          "inference.ms": 94007,
+          "inference.median_ms": 353.0,
+          "inference.input": 16768,
+          "inference.output": 1404
+        }
+      },
+      {
+        "name": "evaluate.basic",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "a67ff87215804c62",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 57,
+          "eval.total": 216,
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.regression_pct": 0.0,
+          "eval.delta_pp": 0.0,
+          "eval.triplet_passes": 2,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 18172,
+          "inference.ms": 94007,
+          "inference.median_ms": 353.0,
+          "inference.input": 16768,
+          "inference.output": 1404
+        }
+      },
+      {
+        "name": "evaluate.random",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "eb007211d1214075",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 57,
+          "eval.total": 216,
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.regression_pct": 0.0,
+          "eval.delta_pp": 0.0,
+          "eval.triplet_passes": 2,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 18172,
+          "inference.ms": 94007,
+          "inference.median_ms": 353.0,
+          "inference.input": 16768,
+          "inference.output": 1404
+        }
+      },
+      {
+        "name": "evaluate.darwin",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "10cb7fe05e3b4300",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 139,
+          "eval.total": 216,
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.triplet_passes": 27,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 23240,
+          "inference.ms": 166378,
+          "inference.median_ms": 713.5,
+          "inference.input": 20440,
+          "inference.output": 2800
+        }
+      },
+      {
+        "name": "evaluate.no_memory",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "b62ba52d500b4fae",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 139,
+          "eval.total": 216,
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.triplet_passes": 27,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 23240,
+          "inference.ms": 166378,
+          "inference.median_ms": 713.5,
+          "inference.input": 20440,
+          "inference.output": 2800
+        }
+      },
+      {
+        "name": "evaluate.no_twins",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "028b7f9e3ef8466b",
+        "parent": "634346149aa24516",
+        "attributes": {
+          "eval.correct": 139,
+          "eval.total": 216,
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.triplet_passes": 27,
+          "eval.assisted_correct": 216,
+          "inference.calls": 216,
+          "inference.tokens": 23240,
+          "inference.ms": 166378,
+          "inference.median_ms": 713.5,
+          "inference.input": 20440,
+          "inference.output": 2800
+        }
+      },
+      {
+        "name": "darwin.independent.evaluation",
+        "trace_id": "4505c7acec2b492193860efcb8763d6a",
+        "span_id": "634346149aa24516",
+        "parent": null,
+        "attributes": {
+          "model": "qwen2.5:7b-instruct",
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "lock_sha256": "2dfec8a8772e530be8319f23c5f5522540af9dd59582adfeaa30359165ab4575",
+          "suite_sha256": "70f5ad78be3a68a3039b16c7537130a5d75cc81d7ca8ee5b60efbd7516ad3159",
+          "responses_sha256": "fde856b47e066e4e26660c3c52969e436818d4a97c5680977df95eb13f9b5578"
+        }
+      }
+    ]
+  },
+  "diagnostic": {
+    "official": false,
+    "mode": "local only",
+    "spans": [
+      {
+        "name": "load_frozen_policy",
+        "trace": "007fe2f44f164994980716960a3ea0c5",
+        "span": "d6f5e3013b3643c0",
+        "parent": "cbdf7eac9a6f46d8",
+        "attributes": {
+          "policy": "defaults+schema",
+          "signature": "Callable type: function\nSignature: super_len(o: Any)"
+        }
+      },
+      {
+        "name": "ollama.chat",
+        "trace": "007fe2f44f164994980716960a3ea0c5",
+        "span": "31a5916ffb5e4ed2",
+        "parent": "cbdf7eac9a6f46d8",
+        "attributes": {
+          "model": "qwen2.5:7b-instruct",
+          "model.input": 82,
+          "model.output": 8,
+          "model.actual": "(none)",
+          "model.ms": 4763,
+          "model.id": "0084545ffdafc6adb4b2c3dc2fb87a4999bbb9e9d71b2571c5039df88f9ee112"
+        }
+      },
+      {
+        "name": "deterministic_binding_check",
+        "trace": "007fe2f44f164994980716960a3ea0c5",
+        "span": "53c0d07fc2824a55",
+        "parent": "cbdf7eac9a6f46d8",
+        "attributes": {
+          "changed": true,
+          "tool_result": "o"
+        }
+      },
+      {
+        "name": "future_agi.equals",
+        "trace": "007fe2f44f164994980716960a3ea0c5",
+        "span": "abbfa77ce5c4404e",
+        "parent": "cbdf7eac9a6f46d8",
+        "attributes": {
+          "model.correct": 0,
+          "assisted.correct": 1
+        }
+      },
+      {
+        "name": "diagnose.R00",
+        "trace": "007fe2f44f164994980716960a3ea0c5",
+        "span": "cbdf7eac9a6f46d8",
+        "parent": null,
+        "attributes": {
+          "model.correct": 0,
+          "assisted.correct": 1
+        }
+      },
+      {
+        "name": "load_frozen_policy",
+        "trace": "dc6701c8e4f74e0eb07bd584969ae208",
+        "span": "7a0a5be55262417e",
+        "parent": "294487c4f9564561",
+        "attributes": {
+          "policy": "defaults+schema",
+          "signature": "Callable type: function\nSignature: super_len(o: Any, *, revision=None)"
+        }
+      },
+      {
+        "name": "ollama.chat",
+        "trace": "dc6701c8e4f74e0eb07bd584969ae208",
+        "span": "a5a88cc00d534599",
+        "parent": "294487c4f9564561",
+        "attributes": {
+          "model": "qwen2.5:7b-instruct",
+          "model.input": 86,
+          "model.output": 10,
+          "model.actual": "o",
+          "model.ms": 605,
+          "model.id": "e6a3693029fb781fade63c2439774574905a749e0c00be06ca58fdb0065e9470"
+        }
+      },
+      {
+        "name": "deterministic_binding_check",
+        "trace": "dc6701c8e4f74e0eb07bd584969ae208",
+        "span": "5a0c7a02f6524b46",
+        "parent": "294487c4f9564561",
+        "attributes": {
+          "changed": false,
+          "tool_result": "o"
+        }
+      },
+      {
+        "name": "future_agi.equals",
+        "trace": "dc6701c8e4f74e0eb07bd584969ae208",
+        "span": "b89ea35645ea488f",
+        "parent": "294487c4f9564561",
+        "attributes": {
+          "model.correct": 1,
+          "assisted.correct": 1
+        }
+      },
+      {
+        "name": "diagnose.R00/optional",
+        "trace": "dc6701c8e4f74e0eb07bd584969ae208",
+        "span": "294487c4f9564561",
+        "parent": null,
+        "attributes": {
+          "model.correct": 1,
+          "assisted.correct": 1
+        }
+      },
+      {
+        "name": "load_frozen_policy",
+        "trace": "beed932f2e3a4e09899368c502d27369",
+        "span": "0c2f4f61cf8e4503",
+        "parent": "357d293bd8924946",
+        "attributes": {
+          "policy": "defaults+schema",
+          "signature": "Callable type: function\nSignature: super_len(o: Any, *, revision)"
+        }
+      },
+      {
+        "name": "ollama.chat",
+        "trace": "beed932f2e3a4e09899368c502d27369",
+        "span": "8ba96cbd2b464f0b",
+        "parent": "357d293bd8924946",
+        "attributes": {
+          "model": "qwen2.5:7b-instruct",
+          "model.input": 85,
+          "model.output": 10,
+          "model.actual": "revision",
+          "model.ms": 568,
+          "model.id": "b59d4a507134255ee7b3ca9cf85334c508a46c05ac54b0e555cd6bc63bcbf410"
+        }
+      },
+      {
+        "name": "deterministic_binding_check",
+        "trace": "beed932f2e3a4e09899368c502d27369",
+        "span": "3b733f73ad064ba2",
+        "parent": "357d293bd8924946",
+        "attributes": {
+          "changed": true,
+          "tool_result": "o, revision"
+        }
+      },
+      {
+        "name": "future_agi.equals",
+        "trace": "beed932f2e3a4e09899368c502d27369",
+        "span": "0293f4cfdbab4195",
+        "parent": "357d293bd8924946",
+        "attributes": {
+          "model.correct": 0,
+          "assisted.correct": 1
+        }
+      },
+      {
+        "name": "diagnose.R00/required",
+        "trace": "beed932f2e3a4e09899368c502d27369",
+        "span": "357d293bd8924946",
+        "parent": null,
+        "attributes": {
+          "model.correct": 0,
+          "assisted.correct": 1
+        }
+      }
+    ]
+  },
+  "before": 1,
+  "after_tool": 3
+}
