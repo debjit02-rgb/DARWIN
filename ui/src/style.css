@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Geist;
-  src: url("./fonts/geist.ttf");
+  font-family: Hanken;
+  src: url("./fonts/hanken.ttf");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -27,7 +27,7 @@
   --slow: 0.55s;
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
   font:
-    clamp(16px, 1.18vw, 20px)/1.33 Geist,
+    clamp(16px, 1.18vw, 20px)/1.33 Hanken,
     Arial,
     sans-serif;
   color: var(--ink);
@@ -323,7 +323,7 @@ details,
 .heroText {
   width: 100%;
   margin-top: 10px;
-  animation: enter 0.68s var(--ease);
+
 }
 .eyebrow {
   display: flex;
@@ -345,7 +345,7 @@ details,
   letter-spacing: -0.063em;
   margin-top: clamp(20px, 3.5svh, 42px);
 }
-.heroText h1 span,
+.heroText h1 .typeDot,
 .resultScore span,
 .resultStrip strong span {
   color: var(--orange);
@@ -909,7 +909,7 @@ tr:hover {
 }
 .gene em {
   font:
-    16px Geist,
+    16px Hanken,
     sans-serif;
   text-transform: none;
   display: block;
@@ -1275,7 +1275,7 @@ dialog nav a:hover {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .block > h2,
+    .block > h2:not(:has(.typeReveal)),
     .block > .grid:not(.archive),
     .receipt,
     .protocol {
@@ -1877,4 +1877,29 @@ select:focus-visible {
   .study .tools button {padding-inline:10px}
   .brain .line {flex-wrap:wrap;overflow-wrap:anywhere}
   .brain .tools label {min-width:0;max-width:100%}
+}
+
+.spokenTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.heroText h1 { font-weight: 580; letter-spacing: -.057em; line-height: 1; }
+.typeWord { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .typeReveal.inView .typeWord, .chapterTitle {
+    animation: focusIn .59s cubic-bezier(.2,.75,.22,1) backwards;
+  }
+  .heroText .eyebrow, .heroText p, .heroText .cta {
+    animation: enter .56s var(--ease) backwards;
+  }
+  .heroText p { animation-delay: .26s; }
+  .heroText .cta { animation-delay: .34s; }
+}
+@keyframes focusIn {
+  from { opacity: 0; filter: blur(6px); transform: translateY(.32em); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
 }
