@@ -35,7 +35,7 @@ def decode(raw, settings=True):
     return Policy(text.strip(), verify)
 
 
-def propose(parents, failed, settings, iteration, lessons=()):
+def propose(parents, failed, settings, iteration, lessons=(), probe_errors=None):
     schema = '{"guidance":"short general instruction"' + (',"verify":false' if settings else '') + '}'
     system = ("Improve the strategy of a Python argument extraction agent. "
               "Return only JSON of shape " + schema + ". No code, examples, memorised names or answers. "
@@ -43,6 +43,17 @@ def propose(parents, failed, settings, iteration, lessons=()):
               "Use a different general strategy each attempt. Combine strengths if given two parents.")
     payload = {"task": TASK, "iteration": iteration, "parents": parents,
                "development_mistakes": failed[:4], "avoid_repeating": list(lessons)[-3:]}
+    if failed:
+        system += (" Preserve working cases. For missing names, check every parameter before "
+                   "returning an empty list. For extra names, distinguish default expressions "
+                   "from annotations. Skip the receiver only for bound methods. "
+                   "Keep required names in declaration order.")
+    if probe_errors:
+        payload["recent_probe_errors"] = probe_errors
+        system += (" Address the recorded twin errors even when ordinary cases all passed. "
+                   "After a bare star, inspect each keyword-only parameter independently. "
+                   "A default, including None, makes only that parameter optional. "
+                   "A name without a default remains mandatory. Check exact output formatting.")
     return system, json.dumps(payload)
 
 
@@ -64,9 +75,39 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     lessons = []
     def identity(policy):
         return (" ".join(policy["guidance"].casefold().split()), policy["verify"])
-    effective = {identity(r["fix"]) for r in prior if r["repairs"] and not r["regressions"]}
-    avoid = {identity(r["fix"]) for r in prior} - effective
-    negative = [r for r in prior if identity(r["fix"]) in avoid]
+    # A development tie is inconclusive until the challenger actually runs
+    # against the probes. Never blacklist an untested tie as a failed fix.
+    sources = [c.key for c, _, _ in probes]
+
+    def comparable(row):
+        return bool(sources) and row.get("probe_sources") == sources
+
+    def successful(row):
+        if row["regressions"]:
+            return False
+        if comparable(row):
+            return row["probe_passed"] and not row["probe_losses"] and (
+                row["repairs"] or row["probe_repairs"])
+        return row["repairs"] > 0
+
+    # The latest comparable result supersedes earlier evidence for a policy.
+    latest = {}
+    for record in prior:
+        if not probes or comparable(record) or record["regressions"]:
+            key = identity(record["fix"])
+            latest.pop(key, None)
+            latest[key] = record
+    # Mixed outcomes warrant a fresh proposal, never a permanent ban.
+    proven = {identity(r["fix"]) for r in prior if successful(r)}
+    avoid = latest.keys() - proven
+    negative = [{k: v for k, v in r.items() if k != "probe_sources"}
+                for key, r in latest.items() if key in avoid]
+    errors = Counter()
+    for entry in [r for r in prior if comparable(r)][-3:]:
+        errors.update(entry["probe_errors"])
+    # Re-evaluate a known repair from scratch. Never reuse scores or answers.
+    warm = next((r["fix"] for r in reversed(latest.values())
+                 if comparable(r) and successful(r) and (settings or not r["fix"]["verify"])), None)
 
     def call(stage, system, prompt):
         nonlocal calls
@@ -114,7 +155,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
 
     def ranking():
         return sorted((r for r in rows if r["eligible"]),
-                      key=lambda r: (-r["passed"], -len(r["families"]), len(r["losses"]), r["id"]))
+                      key=lambda r: (bool(r["losses"]), -r["passed"], -len(r["families"]), len(r["losses"]), r["id"]))
 
     register(Policy(), [])
     reason = "round_limit"
@@ -122,12 +163,16 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         if calls + probe_cost + 1 + len(dev) + 2 * len(hold) > budget:
             reason = "call_limit"
             break
+        if step == 0 and warm:
+            register(Policy(**warm), [0])
+            rows[-1]["source"] = "retested_memory"
+            continue
         leaders = ranking()
         parents = leaders[:2] if step >= 2 else leaders[:1]
         misses = [dict(question=c.question, response=e["actual"][:180],
                        error=classify(c.answer, e["actual"]))
                   for c, e in zip(dev, parents[0]["evidence"]) if not e["passed"]]
-        system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, negative + lessons)
+        system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, negative + lessons, errors)
         try:
             policy = decode(call("proposal", system, prompt), settings)
             if identity(asdict(policy)) in avoid:
@@ -166,7 +211,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
     result = dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
-                saved_calls=len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
+                probe_errors=dict(errors), retested=bool(warm),
+                saved_calls=int(bool(warm)) + len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
                 lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),
                               total=len(hold), losses=sorted(losses), before=before, after=after),

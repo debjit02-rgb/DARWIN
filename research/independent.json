@@ -1,0 +1,1013 @@
+{
+  "cases": 108,
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "engineering": [
+    {
+      "caller": "copyfile(src=a, dst=b)",
+      "expected": "breaking",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfile(src, dst, /, *, follow_symlinks=True): pass",
+      "reason": "missing a required positional-only argument: 'src'",
+      "status": "breaking",
+      "symbol": "copyfile"
+    },
+    {
+      "caller": "copyfile(a,b)",
+      "expected": "compatible",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfile(src, dst, /, *, follow_symlinks=True): pass",
+      "reason": "same explicit bindings",
+      "status": "compatible",
+      "symbol": "copyfile"
+    },
+    {
+      "caller": "copyfile(a)",
+      "expected": "already invalid",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfile(src, dst, /, *, follow_symlinks=True): pass",
+      "reason": "missing a required argument: 'dst'",
+      "status": "already invalid",
+      "symbol": "copyfile"
+    },
+    {
+      "caller": "copyfile(**paths)",
+      "expected": "unknown",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfile(src, dst, /, *, follow_symlinks=True): pass",
+      "reason": "dynamic argument expansion",
+      "status": "unknown",
+      "symbol": "copyfile"
+    },
+    {
+      "caller": "copyfileobj(stream,backup)",
+      "expected": "review",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfileobj(fdst, fsrc, length=0): pass",
+      "reason": "argument binding changed",
+      "status": "review",
+      "symbol": "copyfileobj"
+    },
+    {
+      "caller": "copyfileobj(fsrc=a,fdst=b)",
+      "expected": "compatible",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfileobj(fdst, fsrc, length=0): pass",
+      "reason": "same explicit bindings",
+      "status": "compatible",
+      "symbol": "copyfileobj"
+    },
+    {
+      "caller": "copyfileobj(*pair)",
+      "expected": "unknown",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def copyfileobj(fdst, fsrc, length=0): pass",
+      "reason": "dynamic argument expansion",
+      "status": "unknown",
+      "symbol": "copyfileobj"
+    },
+    {
+      "caller": "b64decode(payload,None,True)",
+      "expected": "breaking",
+      "line": 1,
+      "module": "base64",
+      "path": "simulated_client.py",
+      "proposal": "def b64decode(s, altchars=None, *, validate=False): pass",
+      "reason": "too many positional arguments",
+      "status": "breaking",
+      "symbol": "b64decode"
+    },
+    {
+      "caller": "b64decode(payload,validate=True)",
+      "expected": "compatible",
+      "line": 1,
+      "module": "base64",
+      "path": "simulated_client.py",
+      "proposal": "def b64decode(s, altchars=None, *, validate=False): pass",
+      "reason": "same explicit bindings",
+      "status": "compatible",
+      "symbol": "b64decode"
+    },
+    {
+      "caller": "unquote_header_value(header)",
+      "expected": "breaking",
+      "line": 1,
+      "module": "requests.utils",
+      "path": "simulated_client.py",
+      "proposal": "def unquote_header_value(value, is_filename=False, *, strict): pass",
+      "reason": "missing a required argument: 'strict'",
+      "status": "breaking",
+      "symbol": "unquote_header_value"
+    },
+    {
+      "caller": "unquote_header_value(header,strict=True)",
+      "expected": "already invalid",
+      "line": 1,
+      "module": "requests.utils",
+      "path": "simulated_client.py",
+      "proposal": "def unquote_header_value(value, is_filename=False, *, strict): pass",
+      "reason": "got an unexpected keyword argument 'strict'",
+      "status": "already invalid",
+      "symbol": "unquote_header_value"
+    },
+    {
+      "caller": "move(src,dst)",
+      "expected": "compatible",
+      "line": 1,
+      "module": "shutil",
+      "path": "simulated_client.py",
+      "proposal": "def move(src,dst,copy_function=copy2,*,audit=None): pass",
+      "reason": "same explicit bindings",
+      "status": "compatible",
+      "symbol": "move"
+    }
+  ],
+  "lock_sha256": "2dfec8a8772e530be8319f23c5f5522540af9dd59582adfeaa30359165ab4575",
+  "model": "qwen2.5:7b-instruct",
+  "official": false,
+  "parser_only_correct": 108,
+  "physical_inference": {
+    "calls": 432,
+    "ms": 260385,
+    "tokens": 41412
+  },
+  "responses_sha256": "fde856b47e066e4e26660c3c52969e436818d4a97c5680977df95eb13f9b5578",
+  "strategies": {
+    "basic": {
+      "accuracy_ci95": [
+        16.667,
+        36.574
+      ],
+      "accuracy_pct": 26.38888888888889,
+      "arm": "basic",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 29,
+          "ms": 49476,
+          "tokens": 9087
+        },
+        "23": {
+          "calls": 108,
+          "correct": 28,
+          "ms": 44531,
+          "tokens": 9085
+        }
+      },
+      "correct": 57,
+      "delta_pp": 0.0,
+      "development": {
+        "calls": 120,
+        "ms": 37453,
+        "tokens": 9274
+      },
+      "fixes": 0,
+      "inference": {
+        "calls": 216,
+        "input": 16768,
+        "median_ms": 353.0,
+        "ms": 94007,
+        "output": 1404,
+        "tokens": 18172
+      },
+      "net_correct_per_100_dev_calls": 0.0,
+      "paired_delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "regression_pct": 0.0,
+      "regressions": [],
+      "relative_gain_pct": 0.0,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            30,
+            78
+          ],
+          "hard": [
+            13,
+            72
+          ],
+          "medium": [
+            14,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            6,
+            24
+          ],
+          "django.utils.text": [
+            8,
+            24
+          ],
+          "ipaddress": [
+            12,
+            24
+          ],
+          "jinja2.filters": [
+            4,
+            24
+          ],
+          "requests.utils": [
+            8,
+            24
+          ],
+          "shutil": [
+            6,
+            24
+          ],
+          "stress": [
+            13,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            26,
+            72
+          ],
+          "optional": [
+            14,
+            72
+          ],
+          "required": [
+            17,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 2,
+      "triplets": 72
+    },
+    "control": {
+      "accuracy_ci95": [
+        16.667,
+        36.574
+      ],
+      "accuracy_pct": 26.38888888888889,
+      "arm": "control",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 29,
+          "ms": 49476,
+          "tokens": 9087
+        },
+        "23": {
+          "calls": 108,
+          "correct": 28,
+          "ms": 44531,
+          "tokens": 9085
+        }
+      },
+      "correct": 57,
+      "delta_pp": 0.0,
+      "development": {
+        "calls": 36,
+        "ms": 16527,
+        "tokens": 2660
+      },
+      "fixes": 0,
+      "inference": {
+        "calls": 216,
+        "input": 16768,
+        "median_ms": 353.0,
+        "ms": 94007,
+        "output": 1404,
+        "tokens": 18172
+      },
+      "net_correct_per_100_dev_calls": 0.0,
+      "paired_delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "regression_pct": 0.0,
+      "regressions": [],
+      "relative_gain_pct": 0.0,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            30,
+            78
+          ],
+          "hard": [
+            13,
+            72
+          ],
+          "medium": [
+            14,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            6,
+            24
+          ],
+          "django.utils.text": [
+            8,
+            24
+          ],
+          "ipaddress": [
+            12,
+            24
+          ],
+          "jinja2.filters": [
+            4,
+            24
+          ],
+          "requests.utils": [
+            8,
+            24
+          ],
+          "shutil": [
+            6,
+            24
+          ],
+          "stress": [
+            13,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            26,
+            72
+          ],
+          "optional": [
+            14,
+            72
+          ],
+          "required": [
+            17,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 2,
+      "triplets": 72
+    },
+    "darwin": {
+      "accuracy_ci95": [
+        52.315,
+        75.463
+      ],
+      "accuracy_pct": 64.35185185185185,
+      "arm": "darwin",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 69,
+          "ms": 82910,
+          "tokens": 11622
+        },
+        "23": {
+          "calls": 108,
+          "correct": 70,
+          "ms": 83468,
+          "tokens": 11618
+        }
+      },
+      "correct": 139,
+      "delta_pp": 37.96296296296296,
+      "development": {
+        "calls": 210,
+        "ms": 237788,
+        "tokens": 19024
+      },
+      "fixes": 100,
+      "inference": {
+        "calls": 216,
+        "input": 20440,
+        "median_ms": 713.5,
+        "ms": 166378,
+        "output": 2800,
+        "tokens": 23240
+      },
+      "net_correct_per_100_dev_calls": 39.04761904761905,
+      "paired_delta_ci95_pp": [
+        22.222,
+        53.704
+      ],
+      "regression_pct": 31.57894736842105,
+      "regressions": [
+        "11:R00",
+        "11:R05/optional",
+        "11:R14",
+        "11:R15/required",
+        "11:R18",
+        "11:R18/optional",
+        "11:R19",
+        "11:R24",
+        "11:R24/required",
+        "23:R00",
+        "23:R05/optional",
+        "23:R14",
+        "23:R15/required",
+        "23:R18",
+        "23:R18/optional",
+        "23:R19",
+        "23:R24",
+        "23:R24/required"
+      ],
+      "relative_gain_pct": 143.859649122807,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            52,
+            78
+          ],
+          "hard": [
+            43,
+            72
+          ],
+          "medium": [
+            44,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            10,
+            24
+          ],
+          "django.utils.text": [
+            20,
+            24
+          ],
+          "ipaddress": [
+            16,
+            24
+          ],
+          "jinja2.filters": [
+            14,
+            24
+          ],
+          "requests.utils": [
+            14,
+            24
+          ],
+          "shutil": [
+            22,
+            24
+          ],
+          "stress": [
+            43,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            52,
+            72
+          ],
+          "optional": [
+            41,
+            72
+          ],
+          "required": [
+            46,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 27,
+      "triplets": 72
+    },
+    "no_memory": {
+      "accuracy_ci95": [
+        52.315,
+        75.463
+      ],
+      "accuracy_pct": 64.35185185185185,
+      "arm": "no_memory",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 69,
+          "ms": 82910,
+          "tokens": 11622
+        },
+        "23": {
+          "calls": 108,
+          "correct": 70,
+          "ms": 83468,
+          "tokens": 11618
+        }
+      },
+      "correct": 139,
+      "delta_pp": 37.96296296296296,
+      "development": {
+        "calls": 210,
+        "ms": 237788,
+        "tokens": 19024
+      },
+      "fixes": 100,
+      "inference": {
+        "calls": 216,
+        "input": 20440,
+        "median_ms": 713.5,
+        "ms": 166378,
+        "output": 2800,
+        "tokens": 23240
+      },
+      "net_correct_per_100_dev_calls": 39.04761904761905,
+      "paired_delta_ci95_pp": [
+        22.222,
+        53.704
+      ],
+      "regression_pct": 31.57894736842105,
+      "regressions": [
+        "11:R00",
+        "11:R05/optional",
+        "11:R14",
+        "11:R15/required",
+        "11:R18",
+        "11:R18/optional",
+        "11:R19",
+        "11:R24",
+        "11:R24/required",
+        "23:R00",
+        "23:R05/optional",
+        "23:R14",
+        "23:R15/required",
+        "23:R18",
+        "23:R18/optional",
+        "23:R19",
+        "23:R24",
+        "23:R24/required"
+      ],
+      "relative_gain_pct": 143.859649122807,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            52,
+            78
+          ],
+          "hard": [
+            43,
+            72
+          ],
+          "medium": [
+            44,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            10,
+            24
+          ],
+          "django.utils.text": [
+            20,
+            24
+          ],
+          "ipaddress": [
+            16,
+            24
+          ],
+          "jinja2.filters": [
+            14,
+            24
+          ],
+          "requests.utils": [
+            14,
+            24
+          ],
+          "shutil": [
+            22,
+            24
+          ],
+          "stress": [
+            43,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            52,
+            72
+          ],
+          "optional": [
+            41,
+            72
+          ],
+          "required": [
+            46,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 27,
+      "triplets": 72
+    },
+    "no_twins": {
+      "accuracy_ci95": [
+        52.315,
+        75.463
+      ],
+      "accuracy_pct": 64.35185185185185,
+      "arm": "no_twins",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 69,
+          "ms": 82910,
+          "tokens": 11622
+        },
+        "23": {
+          "calls": 108,
+          "correct": 70,
+          "ms": 83468,
+          "tokens": 11618
+        }
+      },
+      "correct": 139,
+      "delta_pp": 37.96296296296296,
+      "development": {
+        "calls": 162,
+        "ms": 205414,
+        "tokens": 15206
+      },
+      "fixes": 100,
+      "inference": {
+        "calls": 216,
+        "input": 20440,
+        "median_ms": 713.5,
+        "ms": 166378,
+        "output": 2800,
+        "tokens": 23240
+      },
+      "net_correct_per_100_dev_calls": 50.617283950617285,
+      "paired_delta_ci95_pp": [
+        22.222,
+        53.704
+      ],
+      "regression_pct": 31.57894736842105,
+      "regressions": [
+        "11:R00",
+        "11:R05/optional",
+        "11:R14",
+        "11:R15/required",
+        "11:R18",
+        "11:R18/optional",
+        "11:R19",
+        "11:R24",
+        "11:R24/required",
+        "23:R00",
+        "23:R05/optional",
+        "23:R14",
+        "23:R15/required",
+        "23:R18",
+        "23:R18/optional",
+        "23:R19",
+        "23:R24",
+        "23:R24/required"
+      ],
+      "relative_gain_pct": 143.859649122807,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            52,
+            78
+          ],
+          "hard": [
+            43,
+            72
+          ],
+          "medium": [
+            44,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            10,
+            24
+          ],
+          "django.utils.text": [
+            20,
+            24
+          ],
+          "ipaddress": [
+            16,
+            24
+          ],
+          "jinja2.filters": [
+            14,
+            24
+          ],
+          "requests.utils": [
+            14,
+            24
+          ],
+          "shutil": [
+            22,
+            24
+          ],
+          "stress": [
+            43,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            52,
+            72
+          ],
+          "optional": [
+            41,
+            72
+          ],
+          "required": [
+            46,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 27,
+      "triplets": 72
+    },
+    "random": {
+      "accuracy_ci95": [
+        16.667,
+        36.574
+      ],
+      "accuracy_pct": 26.38888888888889,
+      "arm": "random",
+      "assisted_correct": 216,
+      "by_seed": {
+        "11": {
+          "calls": 108,
+          "correct": 29,
+          "ms": 49476,
+          "tokens": 9087
+        },
+        "23": {
+          "calls": 108,
+          "correct": 28,
+          "ms": 44531,
+          "tokens": 9085
+        }
+      },
+      "correct": 57,
+      "delta_pp": 0.0,
+      "development": {
+        "calls": 243,
+        "ms": 173276,
+        "tokens": 23783
+      },
+      "fixes": 0,
+      "inference": {
+        "calls": 216,
+        "input": 16768,
+        "median_ms": 353.0,
+        "ms": 94007,
+        "output": 1404,
+        "tokens": 18172
+      },
+      "net_correct_per_100_dev_calls": 0.0,
+      "paired_delta_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "regression_pct": 0.0,
+      "regressions": [],
+      "relative_gain_pct": 0.0,
+      "slices": {
+        "difficulty": {
+          "easy": [
+            30,
+            78
+          ],
+          "hard": [
+            13,
+            72
+          ],
+          "medium": [
+            14,
+            66
+          ]
+        },
+        "domain": {
+          "base64": [
+            6,
+            24
+          ],
+          "django.utils.text": [
+            8,
+            24
+          ],
+          "ipaddress": [
+            12,
+            24
+          ],
+          "jinja2.filters": [
+            4,
+            24
+          ],
+          "requests.utils": [
+            8,
+            24
+          ],
+          "shutil": [
+            6,
+            24
+          ],
+          "stress": [
+            13,
+            72
+          ]
+        },
+        "variant": {
+          "base": [
+            26,
+            72
+          ],
+          "optional": [
+            14,
+            72
+          ],
+          "required": [
+            17,
+            72
+          ]
+        }
+      },
+      "total": 216,
+      "triplet_passes": 2,
+      "triplets": 72
+    }
+  },
+  "suite_sha256": "70f5ad78be3a68a3039b16c7537130a5d75cc81d7ca8ee5b60efbd7516ad3159",
+  "trace": {
+    "mode": "local only",
+    "spans": [
+      {
+        "attributes": {
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.assisted_correct": 216,
+          "eval.correct": 57,
+          "eval.delta_pp": 0.0,
+          "eval.regression_pct": 0.0,
+          "eval.total": 216,
+          "eval.triplet_passes": 2,
+          "inference.calls": 216,
+          "inference.input": 16768,
+          "inference.median_ms": 353.0,
+          "inference.ms": 94007,
+          "inference.output": 1404,
+          "inference.tokens": 18172
+        },
+        "name": "evaluate.control",
+        "parent": "356010712d2f4bfd",
+        "span_id": "421e9ff03917429e",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.assisted_correct": 216,
+          "eval.correct": 57,
+          "eval.delta_pp": 0.0,
+          "eval.regression_pct": 0.0,
+          "eval.total": 216,
+          "eval.triplet_passes": 2,
+          "inference.calls": 216,
+          "inference.input": 16768,
+          "inference.median_ms": 353.0,
+          "inference.ms": 94007,
+          "inference.output": 1404,
+          "inference.tokens": 18172
+        },
+        "name": "evaluate.basic",
+        "parent": "356010712d2f4bfd",
+        "span_id": "62136317c1874d36",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "eval.accuracy_pct": 26.38888888888889,
+          "eval.assisted_correct": 216,
+          "eval.correct": 57,
+          "eval.delta_pp": 0.0,
+          "eval.regression_pct": 0.0,
+          "eval.total": 216,
+          "eval.triplet_passes": 2,
+          "inference.calls": 216,
+          "inference.input": 16768,
+          "inference.median_ms": 353.0,
+          "inference.ms": 94007,
+          "inference.output": 1404,
+          "inference.tokens": 18172
+        },
+        "name": "evaluate.random",
+        "parent": "356010712d2f4bfd",
+        "span_id": "8cfc1861e16e44d1",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.assisted_correct": 216,
+          "eval.correct": 139,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.total": 216,
+          "eval.triplet_passes": 27,
+          "inference.calls": 216,
+          "inference.input": 20440,
+          "inference.median_ms": 713.5,
+          "inference.ms": 166378,
+          "inference.output": 2800,
+          "inference.tokens": 23240
+        },
+        "name": "evaluate.darwin",
+        "parent": "356010712d2f4bfd",
+        "span_id": "7de747b246624849",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.assisted_correct": 216,
+          "eval.correct": 139,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.total": 216,
+          "eval.triplet_passes": 27,
+          "inference.calls": 216,
+          "inference.input": 20440,
+          "inference.median_ms": 713.5,
+          "inference.ms": 166378,
+          "inference.output": 2800,
+          "inference.tokens": 23240
+        },
+        "name": "evaluate.no_memory",
+        "parent": "356010712d2f4bfd",
+        "span_id": "520f434a7a554b2e",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "eval.accuracy_pct": 64.35185185185185,
+          "eval.assisted_correct": 216,
+          "eval.correct": 139,
+          "eval.delta_pp": 37.96296296296296,
+          "eval.regression_pct": 31.57894736842105,
+          "eval.total": 216,
+          "eval.triplet_passes": 27,
+          "inference.calls": 216,
+          "inference.input": 20440,
+          "inference.median_ms": 713.5,
+          "inference.ms": 166378,
+          "inference.output": 2800,
+          "inference.tokens": 23240
+        },
+        "name": "evaluate.no_twins",
+        "parent": "356010712d2f4bfd",
+        "span_id": "1e88e61a5d324803",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      },
+      {
+        "attributes": {
+          "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+          "lock_sha256": "2dfec8a8772e530be8319f23c5f5522540af9dd59582adfeaa30359165ab4575",
+          "model": "qwen2.5:7b-instruct",
+          "responses_sha256": "fde856b47e066e4e26660c3c52969e436818d4a97c5680977df95eb13f9b5578",
+          "suite_sha256": "70f5ad78be3a68a3039b16c7537130a5d75cc81d7ca8ee5b60efbd7516ad3159"
+        },
+        "name": "darwin.independent.evaluation",
+        "parent": null,
+        "span_id": "356010712d2f4bfd",
+        "trace_id": "eda7dbda5b5a4e2e90f375f5d34036a4"
+      }
+    ],
+    "version": "frozen-fde856b47e066e4e"
+  }
+}

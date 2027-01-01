@@ -1,0 +1,168 @@
+{
+  "official": false,
+  "mode": "local only",
+  "spans": [
+    {
+      "name": "load_frozen_policy",
+      "trace": "8ac9f054b2414e1f941c6cc9a597f004",
+      "span": "123b155d85e64960",
+      "parent": "11174756adef456a",
+      "attributes": {
+        "policy": "defaults+schema",
+        "signature": "Callable type: function\nSignature: super_len(o: Any)"
+      }
+    },
+    {
+      "name": "ollama.chat",
+      "trace": "8ac9f054b2414e1f941c6cc9a597f004",
+      "span": "7f736cdf9c9742df",
+      "parent": "11174756adef456a",
+      "attributes": {
+        "model": "qwen2.5:7b-instruct",
+        "model.input": 82,
+        "model.output": 8,
+        "model.actual": "(none)",
+        "model.ms": 520,
+        "model.id": "0084545ffdafc6adb4b2c3dc2fb87a4999bbb9e9d71b2571c5039df88f9ee112"
+      }
+    },
+    {
+      "name": "deterministic_binding_check",
+      "trace": "8ac9f054b2414e1f941c6cc9a597f004",
+      "span": "878bc896d5a64e26",
+      "parent": "11174756adef456a",
+      "attributes": {
+        "changed": true,
+        "tool_result": "o"
+      }
+    },
+    {
+      "name": "future_agi.equals",
+      "trace": "8ac9f054b2414e1f941c6cc9a597f004",
+      "span": "23dbee6c90944b75",
+      "parent": "11174756adef456a",
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "diagnose.R00",
+      "trace": "8ac9f054b2414e1f941c6cc9a597f004",
+      "span": "11174756adef456a",
+      "parent": null,
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "load_frozen_policy",
+      "trace": "3e5a2e06a3984fb4b19b474ad9e1d187",
+      "span": "48dbaf2e26194285",
+      "parent": "db8ba0f8185f41c5",
+      "attributes": {
+        "policy": "defaults+schema",
+        "signature": "Callable type: function\nSignature: super_len(o: Any, *, revision=None)"
+      }
+    },
+    {
+      "name": "ollama.chat",
+      "trace": "3e5a2e06a3984fb4b19b474ad9e1d187",
+      "span": "0ee1ecf97a694bd9",
+      "parent": "db8ba0f8185f41c5",
+      "attributes": {
+        "model": "qwen2.5:7b-instruct",
+        "model.input": 86,
+        "model.output": 10,
+        "model.actual": "o",
+        "model.ms": 626,
+        "model.id": "e6a3693029fb781fade63c2439774574905a749e0c00be06ca58fdb0065e9470"
+      }
+    },
+    {
+      "name": "deterministic_binding_check",
+      "trace": "3e5a2e06a3984fb4b19b474ad9e1d187",
+      "span": "4a515c3a75974530",
+      "parent": "db8ba0f8185f41c5",
+      "attributes": {
+        "changed": false,
+        "tool_result": "o"
+      }
+    },
+    {
+      "name": "future_agi.equals",
+      "trace": "3e5a2e06a3984fb4b19b474ad9e1d187",
+      "span": "4d7a2f1a2a0f4e06",
+      "parent": "db8ba0f8185f41c5",
+      "attributes": {
+        "model.correct": 1,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "diagnose.R00/optional",
+      "trace": "3e5a2e06a3984fb4b19b474ad9e1d187",
+      "span": "db8ba0f8185f41c5",
+      "parent": null,
+      "attributes": {
+        "model.correct": 1,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "load_frozen_policy",
+      "trace": "47d23b95416b4a939cb96b9038e98953",
+      "span": "a3574588a79543cb",
+      "parent": "28086b2374164e10",
+      "attributes": {
+        "policy": "defaults+schema",
+        "signature": "Callable type: function\nSignature: super_len(o: Any, *, revision)"
+      }
+    },
+    {
+      "name": "ollama.chat",
+      "trace": "47d23b95416b4a939cb96b9038e98953",
+      "span": "a789969e40a747f5",
+      "parent": "28086b2374164e10",
+      "attributes": {
+        "model": "qwen2.5:7b-instruct",
+        "model.input": 85,
+        "model.output": 10,
+        "model.actual": "revision",
+        "model.ms": 552,
+        "model.id": "b59d4a507134255ee7b3ca9cf85334c508a46c05ac54b0e555cd6bc63bcbf410"
+      }
+    },
+    {
+      "name": "deterministic_binding_check",
+      "trace": "47d23b95416b4a939cb96b9038e98953",
+      "span": "e570d22903b546b9",
+      "parent": "28086b2374164e10",
+      "attributes": {
+        "changed": true,
+        "tool_result": "o, revision"
+      }
+    },
+    {
+      "name": "future_agi.equals",
+      "trace": "47d23b95416b4a939cb96b9038e98953",
+      "span": "9194749287c34794",
+      "parent": "28086b2374164e10",
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "diagnose.R00/required",
+      "trace": "47d23b95416b4a939cb96b9038e98953",
+      "span": "28086b2374164e10",
+      "parent": null,
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    }
+  ]
+}
