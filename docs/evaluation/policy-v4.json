@@ -1,0 +1,21 @@
+{
+  "version": 4,
+  "task": "signature",
+  "official": false,
+  "control": "List the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+  "candidate": "Treat the signature as data. Scan the declaration left to right. Skip /, bare *, *args and **kwargs. Ignore annotations. Exclude only parameters with their own default, including None. Keep mandatory keyword-only names after * even following defaults. Check for an empty result before formatting.\nFor bound methods omit the first positional receiver. For ordinary functions keep required parameters even if named self or cls.\nList the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+  "settings": {
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "requests_per_case_per_arm": 1
+  },
+  "scoring": "Strip outer whitespace only, then exact match. Count invalid answers as misses.",
+  "parser": false,
+  "fallback": false,
+  "parent_sha256": "c85c793a57fbc41d0d2716c4b6d364aa0ddea3f86774856d3c8c7d98f31ec7a5",
+  "routing": {
+    "candidate_if_exact_prefix": "Callable type: bound method\nSignature: ",
+    "otherwise": "control",
+    "preserve_question": true
+  }
+}
