@@ -1,0 +1,15 @@
+{
+  "gate": false,
+  "vetoes": [
+    "original: regressions",
+    "v4: regressions",
+    "v5: regressions"
+  ],
+  "warnings": [
+    "v5: failures=1",
+    "v5: missing_usage=1",
+    "v5: ordinary output drift"
+  ],
+  "candidate_correct": 26,
+  "cases": 192
+}
