@@ -1,0 +1,342 @@
+{
+  "official": false,
+  "engine": "af27ecf82b04ffd137cd24d416bd518b81f73b1d",
+  "policy": "abc18467816f8611f16a7c6703e9160a8c3a509d",
+  "suite": "9e9cb502c6df0484542a23cae83e0136319f013b3bdbd1ddba2ad86f60dde7be",
+  "responses_sha256": "6761643756b2924ea5dc0e8bd283abce57ea006d1dcda6cfadb195d2e752ccfa",
+  "n": 180,
+  "physical_calls": 360,
+  "arms": {
+    "baseline": {
+      "correct": 9,
+      "accuracy": 0.05,
+      "ci95": [
+        0.02222222222222222,
+        0.08333333333333333
+      ],
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "fixes": 0,
+      "regressions": 0,
+      "regression_rate": 0.0,
+      "invalid": 3,
+      "slices": {
+        "click.utils": [
+          0,
+          12
+        ],
+        "original": [
+          3,
+          60
+        ],
+        "function": [
+          4,
+          90
+        ],
+        "real_api": [
+          9,
+          144
+        ],
+        "optional": [
+          3,
+          60
+        ],
+        "mandatory": [
+          3,
+          60
+        ],
+        "httpx:Client": [
+          0,
+          12
+        ],
+        "bound": [
+          5,
+          90
+        ],
+        "yaml": [
+          1,
+          12
+        ],
+        "packaging.utils": [
+          0,
+          12
+        ],
+        "zipfile:ZipFile": [
+          0,
+          12
+        ],
+        "tarfile:TarFile": [
+          2,
+          12
+        ],
+        "logging:Logger": [
+          0,
+          12
+        ],
+        "ast": [
+          2,
+          12
+        ],
+        "gzip": [
+          1,
+          12
+        ],
+        "socket": [
+          0,
+          12
+        ],
+        "http.client:HTTPConnection": [
+          2,
+          12
+        ],
+        "smtplib:SMTP": [
+          1,
+          12
+        ],
+        "stress": [
+          0,
+          36
+        ],
+        "adversarial": [
+          0,
+          36
+        ]
+      },
+      "bound_losses": 0,
+      "at_output_limit": 1,
+      "calls": 180,
+      "median_ms": 268.6544375028461,
+      "input": 17908,
+      "output": 1910,
+      "elapsed_ms": 49122.54395597847,
+      "ms": 49051.93600500001
+    },
+    "candidate": {
+      "correct": 33,
+      "accuracy": 0.18333333333333332,
+      "ci95": [
+        0.11666666666666667,
+        0.25555555555555554
+      ],
+      "delta_ci95": [
+        0.06666666666666667,
+        0.20555555555555555
+      ],
+      "fixes": 28,
+      "regressions": 4,
+      "regression_rate": 0.4444444444444444,
+      "invalid": 5,
+      "slices": {
+        "click.utils": [
+          3,
+          12
+        ],
+        "original": [
+          16,
+          60
+        ],
+        "function": [
+          22,
+          90
+        ],
+        "real_api": [
+          30,
+          144
+        ],
+        "optional": [
+          9,
+          60
+        ],
+        "mandatory": [
+          8,
+          60
+        ],
+        "httpx:Client": [
+          0,
+          12
+        ],
+        "bound": [
+          11,
+          90
+        ],
+        "yaml": [
+          2,
+          12
+        ],
+        "packaging.utils": [
+          9,
+          12
+        ],
+        "zipfile:ZipFile": [
+          1,
+          12
+        ],
+        "tarfile:TarFile": [
+          1,
+          12
+        ],
+        "logging:Logger": [
+          1,
+          12
+        ],
+        "ast": [
+          4,
+          12
+        ],
+        "gzip": [
+          3,
+          12
+        ],
+        "socket": [
+          0,
+          12
+        ],
+        "http.client:HTTPConnection": [
+          2,
+          12
+        ],
+        "smtplib:SMTP": [
+          4,
+          12
+        ],
+        "stress": [
+          3,
+          36
+        ],
+        "adversarial": [
+          3,
+          36
+        ]
+      },
+      "bound_losses": 4,
+      "at_output_limit": 3,
+      "calls": 180,
+      "median_ms": 350.0017499900423,
+      "input": 25648,
+      "output": 2846,
+      "elapsed_ms": 64452.78208586387,
+      "ms": 64366.460334000025
+    },
+    "fallback": {
+      "correct": 33,
+      "accuracy": 0.18333333333333332,
+      "ci95": [
+        0.11666666666666667,
+        0.25555555555555554
+      ],
+      "delta_ci95": [
+        0.06666666666666667,
+        0.20555555555555555
+      ],
+      "fixes": 28,
+      "regressions": 4,
+      "regression_rate": 0.4444444444444444,
+      "invalid": 5,
+      "slices": {
+        "click.utils": [
+          3,
+          12
+        ],
+        "original": [
+          16,
+          60
+        ],
+        "function": [
+          22,
+          90
+        ],
+        "real_api": [
+          30,
+          144
+        ],
+        "optional": [
+          9,
+          60
+        ],
+        "mandatory": [
+          8,
+          60
+        ],
+        "httpx:Client": [
+          0,
+          12
+        ],
+        "bound": [
+          11,
+          90
+        ],
+        "yaml": [
+          2,
+          12
+        ],
+        "packaging.utils": [
+          9,
+          12
+        ],
+        "zipfile:ZipFile": [
+          1,
+          12
+        ],
+        "tarfile:TarFile": [
+          1,
+          12
+        ],
+        "logging:Logger": [
+          1,
+          12
+        ],
+        "ast": [
+          4,
+          12
+        ],
+        "gzip": [
+          3,
+          12
+        ],
+        "socket": [
+          0,
+          12
+        ],
+        "http.client:HTTPConnection": [
+          2,
+          12
+        ],
+        "smtplib:SMTP": [
+          4,
+          12
+        ],
+        "stress": [
+          3,
+          36
+        ],
+        "adversarial": [
+          3,
+          36
+        ]
+      },
+      "bound_losses": 4,
+      "at_output_limit": null,
+      "calls": 180,
+      "median_ms": 350.0017499900423,
+      "input": 25648,
+      "output": 2846,
+      "elapsed_ms": 64452.78208586387,
+      "ms": 64366.460334000025
+    }
+  },
+  "fallback_change_count": 0,
+  "fallback_vs_candidate": {
+    "fixes": 0,
+    "losses": 0,
+    "ci95": [
+      0.0,
+      0.0
+    ]
+  },
+  "deterministic_binding": {
+    "correct": 24,
+    "total": 24
+  }
+}

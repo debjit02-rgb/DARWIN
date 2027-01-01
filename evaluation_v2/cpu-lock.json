@@ -1,0 +1,13 @@
+{
+  "engine": "af27ecf82b04ffd137cd24d416bd518b81f73b1d",
+  "policy": "abc18467816f8611f16a7c6703e9160a8c3a509d",
+  "sha256": {
+    "backend/engine.py": "8cb0ed4ae2075246373febdca5bb3743873b0520025ef1316c6c12fb6bc3223f",
+    "backend/paired.py": "6aeecd954c571e49f54e2d52d651160b7344c56a36fc484b028399231e25ed62",
+    "backend/provider.py": "460aaee9a809f545cc71658b1e8b738d3dae7e59a3c3a191af5012cf9be4a447",
+    "backend/suite.py": "f72722b067f9e7746291b435f92a68cb9f6aad062c5209306ad07ecddd3109cc",
+    "cpu.mjs": "9df9575014a691bd692f571f42592b73648bb4b3bffb63ccfe31ab1f4f614b0f",
+    "qwen-candidate.json": "c3affbe7915b2a297ee20cd72fc21e63f465001b4b972283b0e46d75f35a86ea",
+    "backend/contracts.py": "57949696de0d9e8639c1ddb1b88f2104191c934765bf627dd7b48222d895c7f3"
+  }
+}
