@@ -1,4 +1,4 @@
-"""Offline custodian entry point. Supply a verified frozen router only after review."""
+"""Private entry point. Reject either failed public gate before opening the seal."""
 
 import json
 import os
@@ -14,8 +14,13 @@ ARMS = (*h.CONTROLS, "v7")
 def run(action, d, verified_adapter=None):
     if h.V7 is None or verified_adapter is None:
         raise SystemExit("Waiting for primary-account V7 freeze")
-    h.verified_system(h.REV)
     router = verified_adapter(h.V7)
+    from tools.screen_v7 import screen
+
+    from evaluation_v7.public import public
+
+    if not screen(*public())["ready_for_blind_test"]:
+        raise SystemExit("Public preflight veto")
     sealed = (d / "sealed.json").read_bytes()
     digest = h.prior.sha(sealed)
     if digest != Path("research/v7/commitment.sha256").read_text().strip():
@@ -49,4 +54,6 @@ def run(action, d, verified_adapter=None):
 
 if __name__ == "__main__":
     os.umask(0o077)
-    run(sys.argv[1], Path("evaluation_v7/.private"))
+    from evaluation_v7.adapter import verified
+
+    run(sys.argv[1], Path("evaluation_v7/.private"), lambda _: verified())

@@ -1,0 +1,71 @@
+{
+  "official": false,
+  "public_only": true,
+  "splits": {
+    "dev": {
+      "review": {
+        "groups": {
+          "function": {
+            "n": 36,
+            "fixes": 1,
+            "losses": 0
+          },
+          "bound": {
+            "n": 36,
+            "fixes": 2,
+            "losses": 2
+          }
+        },
+        "passes_regression_check": false
+      },
+      "routes": {
+        "unchanged": 40,
+        "trimmed_drift": 1,
+        "correctness_drift": 1,
+        "targeted": 32,
+        "target_fixes": 2,
+        "target_losses": 2
+      },
+      "tokens": {
+        "v5": 6810,
+        "v7": 7781
+      },
+      "extra_tokens": 971,
+      "extra_tokens_per_fix": null,
+      "passed": false
+    },
+    "validation": {
+      "review": {
+        "groups": {
+          "function": {
+            "n": 12,
+            "fixes": 0,
+            "losses": 0
+          },
+          "bound": {
+            "n": 12,
+            "fixes": 0,
+            "losses": 1
+          }
+        },
+        "passes_regression_check": false
+      },
+      "routes": {
+        "unchanged": 12,
+        "trimmed_drift": 0,
+        "correctness_drift": 0,
+        "targeted": 12,
+        "target_fixes": 0,
+        "target_losses": 1
+      },
+      "tokens": {
+        "v5": 2270,
+        "v7": 2636
+      },
+      "extra_tokens": 366,
+      "extra_tokens_per_fix": null,
+      "passed": false
+    }
+  },
+  "ready_for_blind_test": false
+}

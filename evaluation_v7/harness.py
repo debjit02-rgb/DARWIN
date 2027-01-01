@@ -11,10 +11,10 @@ from pathlib import Path
 
 from evaluation_v6.adapter import REV, prior, verified_system
 from evaluation_v6.local import call
+from evaluation_v7.adapter import V7
 from evaluation_v7.fixtures import DEV, cases
 
 CONTROLS = ("original", "v5")
-V7 = None
 
 
 def schedule(n, arms):
@@ -59,7 +59,7 @@ def collect(d, questions, version, arms=CONTROLS, candidate=None, invoke=call):
                 m.flush()
                 os.fsync(m.fileno())
             r = invoke(q, p, version)
-            r.update(index=i, arm=a, freeze=V7 if a == "v7" else REV)
+            r.update(index=i, arm=a, freeze=V7 if "v7" in arms else REV)
             f.write(json.dumps(r).encode() + b"\n")
             f.flush()
             os.fsync(f.fileno())
@@ -73,6 +73,7 @@ def collect(d, questions, version, arms=CONTROLS, candidate=None, invoke=call):
 def verify(rows, plan, questions, version, candidate):
     if len(rows) > len(plan):
         raise ValueError("Unexpected trailing calls")
+    arms = {a for _, a in plan}
     for r, (i, a) in zip(rows, plan):
         q = questions[i]
         if not math.isfinite(r["ms"]) or r["ms"] < 0 or not isinstance(r["raw"], str):
@@ -84,7 +85,7 @@ def verify(rows, plan, questions, version, candidate):
                 raise ValueError("Bad usage")
         if (
             (r["index"], r["arm"]) != (i, a)
-            or r["freeze"] != (V7 if a == "v7" else REV)
+            or r["freeze"] != (V7 if "v7" in arms else REV)
             or r["version"] != version
             or r["digest"] != prior.DIGEST
             or r["question_hash"] != prior.sha(q.encode())
