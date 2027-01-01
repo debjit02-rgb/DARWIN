@@ -43,7 +43,7 @@ export function Lineage({
     [branch, B] = useState(false),
     [generation, G] = useState(""),
     [query, Q] = useState(""),
-    [list, L] = useState(false),
+    [list, L] = useState(() => matchMedia("(max-width: 900px)").matches),
     [playing, P] = useState(false);
   const drag = useRef<{
     id: number;
@@ -72,6 +72,12 @@ export function Lineage({
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = listRef.current;
+    const active = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (box && active) box.scrollTop = active.offsetTop - (box.clientHeight - active.clientHeight) / 2;
+  }, [choice, list, playing]);
   const x = (n: number) => r.candidates[n].flags.length * 178 + 89;
   const fit = () => {
     Z(1);
@@ -99,8 +105,8 @@ export function Lineage({
     C(n);
   };
   return (
-    <div>
-      <div className="row tools">
+    <div className="lineagePanel">
+      <div className="row tools lineageTools">
         <input
           type="search"
           aria-label="Search candidates"
@@ -142,31 +148,14 @@ export function Lineage({
       {!visible.length ? (
         <p>No matching candidates. Reset to view the full population.</p>
       ) : list ? (
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Candidate</th>
-                <th>Parent</th>
-                <th>Mutation</th>
-                <th>Generation</th>
-                <th>Decision</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((a) => (
-                <tr key={a.id}>
-                  <td>
-                    <button onClick={() => choose(a.id)}>{id(a.id)}</button>
-                  </td>
-                  <td>{a.parent === null ? "—" : id(a.parent)}</td>
-                  <td>{title(mutant(r, a))}</td>
-                  <td>{a.flags.length}</td>
-                  <td>{status(r, a)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="versionList" ref={listRef} aria-label="Candidate list" role="group">
+          {visible.map(a => (
+            <button key={a.id} aria-pressed={c === a} onClick={() => choose(a.id)}>
+              <span>{id(a.id)} · G{a.flags.length}</span>
+              <span>{title(mutant(r,a))}{a.parent !== null && <small>From {id(a.parent)}</small>}</span>
+              <span>{a.passed}/{r.size}<small>{status(r,a)}</small></span>
+            </button>
+          ))}
         </div>
       ) : (
         <>
@@ -366,7 +355,7 @@ export function Extinction({
           <input
             type="search"
             value={query}
-            placeholder="Search rejected policies"
+            placeholder="Search rejected versions"
             aria-label="Search rejected policies"
             onChange={(e) => Q(e.target.value)}
           />

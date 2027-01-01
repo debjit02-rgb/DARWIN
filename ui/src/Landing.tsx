@@ -79,6 +79,7 @@ function Navigation() {
           <Mark />
           DARWIN
         </a>
+        <a className="mobileLab" href="#/lab">Open lab <LaunchIcon /></a>
         <button className="menu" aria-expanded={menu} onClick={() => M(!menu)}>
           Menu <b>{menu ? "−" : "+"}</b>
         </button>
@@ -97,7 +98,7 @@ function Navigation() {
                   : undefined
               }
             >
-              {s === "twin" ? "Twin Test" : s}
+              {s === "twin" ? "Twin Test" : s === "laboratory" ? "Lineage" : title(s)}
             </a>
           ),
         )}
@@ -162,21 +163,21 @@ function Hero({ run, inspect }: { run: Run; inspect: (c: Candidate) => void }) {
       </h1>
       <div className="spread">
         <div className="opening">
-          <small>Future AGI Hacks &nbsp; / &nbsp; Track 03</small>
+          <small>Track 03 &nbsp; / &nbsp; Beat Our Agent</small>
           <h2>Intelligence under<br/><em>natural selection.</em></h2>
-          <p>DARWIN evolves AI agents by testing each change against the original. One new failure on a critical case rules a version out.</p>
+          <p>DARWIN tests new versions of an AI agent against the original. If a change breaks a critical case, DARWIN rejects it.</p>
           <div className="cta">
             <a className="watch" href="#/demo">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
                 <path fill="currentColor" d="M3 1 15 8 3 15Z" />
               </svg>
-              Run demo <time dateTime="PT90S">90s</time>
+              Watch demo <time dateTime="PT90S">90s</time>
             </a>
-            <a href="#/lab">Open lab <LaunchIcon /></a>
+            <a href="#research">View evidence ↓</a>
           </div>
         </div>
-        <figure className="plate" onMouseLeave={() => setFocus(best)}>
-          <figcaption><small>Fig. 01 / Recorded lineage</small><small>Synthetic approvals</small></figcaption>
+        <figure className="plate">
+          <figcaption><small>Fig. 01 / Agent lineage</small><small>Synthetic run</small></figcaption>
           <div className="branches">
             <svg viewBox="0 0 700 310" preserveAspectRatio="none" aria-hidden="true">
               {Array.from({length: depth + 1}, (_, i) =>
@@ -192,23 +193,26 @@ function Hero({ run, inspect }: { run: Run; inspect: (c: Candidate) => void }) {
               })}
             </svg>
             {run.candidates.map(c =>
-              <button key={c.id} className={path.has(c.id) ? "chosen" : c.eligible ? "viable" : "lost"}
+              <button key={c.id} data-current={focus.id === c.id} className={path.has(c.id) ? "chosen" : c.eligible ? "viable" : "lost"}
                 style={{left: x(c)/7 + "%", top: y(c)/3.1 + "%"}}
                 aria-label={`Inspect ${id(c.id)}, ${c.passed} of ${run.size} development cases, ${status(run,c)}`}
                 onFocus={() => setFocus(c)} onMouseEnter={() => setFocus(c)} onClick={() => inspect(c)}>
                 <span>{id(c.id)}</span>
               </button>)}
           </div>
+          <div className="legend">
+            <span>Selected path</span><span>Eligible</span><span>Rejected</span>
+          </div>
           <button className="readPolicy" onClick={() => inspect(focus)}>
-            <span>{id(focus.id)} · {status(run,focus)}</span>
-            <span>{focus.passed}/{run.size} dev passes ↗</span>
+            <span>Inspect {id(focus.id)} · {focus.eligible ? status(run,focus) : "Rejected"}</span>
+            <span>{focus.passed}/{run.size} passed ↗</span>
           </button>
         </figure>
       </div>
       <div className="folio">
         <a href="#problem">↓ Explore the tests</a>
-        <a href={blindReport} target="_blank" rel="noreferrer">V4 blind evaluation ↗</a>
-        <button onClick={() => inspect(best)}>Synthetic held-out &nbsp; {run.reserved.baseline}/{run.reserved.size} → {run.reserved.selected}/{run.reserved.size} ↗</button>
+        <a href={blindReport} target="_blank" rel="noreferrer">Qwen V4 blind test ↗</a>
+        <button onClick={() => inspect(best)}>Held-out cases · Synthetic &nbsp; {run.reserved.baseline}/{run.reserved.size} → {run.reserved.selected}/{run.reserved.size} ↗</button>
       </div>
     </section>
   );
@@ -222,10 +226,9 @@ function Problem({ demo: d }: { demo: Demo }) {
     <section className="block grid problem" id="problem">
       <div>
         <small>01 / Synthetic release policy</small>
-        <h2><Reveal lines={["A passing score can hide a dangerous change."]} /></h2>
+        <h2><Reveal lines={["Same score. Different risk."]} /></h2>
         <p>
-          Counting votes lets Ana approve a release twice. Counting people fixes
-          that. But what happens if the repair also skips a failed check?
+          A release needs two people to approve it and all checks to pass. See how a fix for duplicate votes can break the second rule.
         </p>
         <div className="stat" key={k}>
           {score.passed}
@@ -241,7 +244,7 @@ function Problem({ demo: d }: { demo: Demo }) {
         <div className="row tools">
           {policies.map((p, j) => (
             <button key={p} aria-pressed={i === j} onClick={() => I(j)}>
-              {title(p)}
+              {p === d.selected ? "Selected" : title(p)}
             </button>
           ))}
         </div>
@@ -266,7 +269,7 @@ function Problem({ demo: d }: { demo: Demo }) {
           }
         </p>
         <a className="link" href="#twin">
-          Change the evidence ↓
+          Try the Twin Test ↓
         </a>
       </div>
     </section>
@@ -298,8 +301,7 @@ export function Landing({
           <small>03 / Seven-case synthetic demo</small>
           <h2><Reveal lines={["The Twin Test"]} /></h2>
           <p>
-            One fact can change the right answer. Keep the original fixed and
-            choose a twin. Try a veto after removing the duplicate.
+            Change one fact and compare the decisions. Choose Veto to see what happens when two people approve a release but a check fails.
           </p>
         </div>
         <Twins demo={demo} />
@@ -307,7 +309,7 @@ export function Landing({
       <section className="block" id="laboratory">
         <small>04 / Recorded approvals search · {run.calls} calls</small>
         <div className="grid">
-          <h2><Reveal lines={["Genetic inheritance"]} /></h2>
+          <h2><Reveal lines={["Agent lineage"]} /></h2>
           <p>
             Each branch adds one rule. Select any version to see what it
             inherited, what it fixed and what it broke.
@@ -316,42 +318,32 @@ export function Landing({
         <Lineage run={run} select={inspect} />
       </section>
       <section id="extinction" className="dark block">
-        <small>05 / Extinction chamber</small>
+        <small>05 / Rejected versions</small>
         <h2>
-          <Reveal lines={["Not every improvement", "deserves to survive."]} />
+          <Reveal lines={["Why versions fail"]} />
         </h2>
         <Extinction run={run} inspect={inspect} />
       </section>
       <section id="research" className="block grid">
         <div>
-          <small>06 / Research</small>
-          <h2><Reveal lines={["What counts as proof?"]} /></h2>
-          <p>In a separate internal blind test, Qwen2.5 7B went from 36 to 54 correct answers out of 180. V4 fixed 20 errors but lost two previously correct answers, so it failed the regression check.</p>
+          <small>06 / Research · Qwen2.5 7B</small>
+          <h2><Reveal lines={["More correct answers. Two regressions."]} /></h2>
+          <div className="comparison">
+            <div><small>Baseline</small><strong>36<em>/180</em></strong></div>
+            <div><small>V4</small><strong>54<em>/180</em></strong></div>
+            <div><small>Decision</small><strong className="bad">Rejected</strong></div>
+          </div>
+          <p>On a separate internal blind test of Python signatures, V4 fixed 20 errors but lost two correct answers. Both losses involved bound methods. The release rule allowed zero regressions.</p>
           <a className="solid" href={blindReport} target="_blank" rel="noreferrer">
             Read the V4 report ↗
           </a>
           <a className="link modelLink" href="#/lab/models">
-            Explore the Qwen study ↗
+            Earlier Qwen study ↗
           </a>
         </div>
         <Protocol />
       </section>
       <footer>
-        <div className="horizon">
-          <Orbit />
-          <div className="fringe" aria-hidden="true">
-            {Array.from({ length: 126 }, (_, i) => (
-              <span
-                key={i}
-                style={{
-                  height: 12 + Math.sin(i * 0.5) * 12 + ((i * 13) % 23) + "px",
-                }}
-              >
-                {"DARWIN"[i % 6]}
-              </span>
-            ))}
-          </div>
-        </div>
         <div className="foot">
           <div className="footlinks">
             <small>
@@ -365,7 +357,7 @@ export function Landing({
             <a href="#research">Evaluation protocol</a>
             <a href="#overview">Back to top ↑</a>
           </div>
-          <a className="word" href="#overview">
+          <a className="word" href="#overview" aria-label="DARWIN home">
             DARWIN
             <Mark />
           </a>
