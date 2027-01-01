@@ -91,3 +91,17 @@ Run with Python 3.12 and the V2.md model digest. Use a clean environment and new
     python3 replay_analysis.py
 
 The last command regenerates the public summary from the committed files. Run trace_replay.py only in a disposable checkout because it writes a new replay ID. For optional hosted tracing use the probe with --hosted only after confirming the free allowance and permission to transmit metadata. Supply FI_API_KEY, FI_SECRET_KEY and DARWIN_FI_FREE_CONFIRMED=yes in the process environment. Never include credentials in command history. Check dashboard ingestion before reporting any remote success. This path uses the pinned SDK register function for the standalone study. It does not instrument the Render worker or create a hosted dataset.
+
+## January 1 engineering follow-up
+
+The internal engine now reserves four requests per development probe pair before search. It selects the best candidate preserving every baseline development pass. When the original leads on a tie, a lossless challenger can win by passing every probe group and improving strictly over the original. These probes then count as selection data. The independent reserved cases still run only after selection. The original release checks apply. Previously a tie could replay the original against itself. The 19-call test of this change uses a simulated model. A new hosted Gemini result is still needed.
+
+Run `python -m tools.replay_guard` for a separate offline check of the archived Qwen 7B responses. The command joins by case and validates the question, label and seed before comparing predictions. All three seeds agree.
+
+| Internal split | Original | Candidate | Candidate plus parser | Parser alone |
+|---|---:|---:|---:|---:|
+| Development | 6/18 | 15/18 | 18/18 | 18/18 |
+| Reserved | 0/7 | 3/7 | 7/7 | 7/7 |
+| Stress cases | 5/12 | 11/12 | 12/12 | 12/12 |
+
+The parser alone explains every correction, including the missing keyword and quantiles regression. The replay adds no inference calls and makes no change to deployed model answers. These previously seen examples offer no evidence of an official score or a model improvement.

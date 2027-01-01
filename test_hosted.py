@@ -22,6 +22,12 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(len(response), 1)
         return int(response[0][0].split()[0]), b"".join(result)
 
+    def test_health_revision(self):
+        for revision in ("a" * 40, "private", "x" * 40, ""):
+            with patch.dict("os.environ", {"RENDER_GIT_COMMIT": revision}):
+                status = json.loads(self.request("GET", "/healthz")[1])
+                self.assertEqual(status.get("revision"), revision if revision == "a"*40 else None)
+
     def test_page(self):
         self.assertIn(b'data-runtime="render"', self.request("GET", "/")[1])
         self.assertNotIn(b'data-runtime="render"', hosted.Path("DARWIN.html").read_bytes())

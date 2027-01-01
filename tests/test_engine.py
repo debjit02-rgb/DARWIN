@@ -75,3 +75,40 @@ class StructuredTests(unittest.TestCase):
         self.assertEqual(req.call_args.args[1]["format"],SIGNATURE_SCHEMA)
         client("system","input","proposal")
         self.assertEqual(req.call_args.args[1]["format"],"json")
+
+
+class SafeSelectionTests(unittest.TestCase):
+    def test_safe_runner_up_beats_regressing_leader(self):
+        cases = [Example(k, "dev", k, "yes") for k in "abce"] + [CASES[-1]]
+        proposals = iter(['{"guidance":"safe"}', '{"guidance":"risky"}'])
+        def chat(system, prompt, stage):
+            if stage == "proposal":
+                return next(proposals)
+            if stage == "reserved_selected":
+                self.assertTrue(system.startswith("safe"))
+            hits = "bce" if system.startswith("risky") else "ab" if system.startswith("safe") else "a"
+            return "yes" if prompt in hits else "no"
+        result = optimize(cases, chat, rounds=2, budget=16)
+        self.assertEqual(result["selected"], 1)
+        self.assertEqual(result["candidates"][2]["losses"], ["a"])
+
+    def test_only_regressing_gain_keeps_original(self):
+        def chat(system, prompt, stage):
+            if stage == "proposal":
+                return '{"guidance":"trade"}'
+            return "yes" if (prompt == "hard") != system.startswith("trade") else "no"
+        self.assertEqual(optimize(CASES, chat, rounds=1)["selected"], 0)
+
+    def test_feedback_identifies_error_without_sending_answers(self):
+        import json
+        prompts = []
+        def chat(system, prompt, stage):
+            if stage == "proposal":
+                prompts.append(json.loads(prompt))
+                return '{"guidance":"check missing parameters"}'
+            return "(none)"
+        optimize(CASES, chat, rounds=1)
+        errors = prompts[0]["development_mistakes"]
+        self.assertEqual([e["error"] for e in errors], ["missing"] * 3)
+        self.assertNotIn("yes", str(errors))
+        self.assertNotIn("SECRET", str(prompts))

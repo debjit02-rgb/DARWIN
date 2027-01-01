@@ -47,9 +47,15 @@ def propose(parents, failed, settings, iteration, lessons=()):
 
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
-             equal=lambda a, b: a == b, prior=()):
+             equal=lambda a, b: a == b, prior=(), probes=()):
+    from .audit import classify, compare_probes, twins
+
     dev, hold, digest = check_suite(cases)
-    minimum = 2 * len(dev) + 1 + 2 * len(hold)
+    if any(source not in dev for source in probes):
+        raise ValueError("Only development probes allowed")
+    probes = [(c, *twins(c)) for c in probes]
+    probe_cost = 4 * len(probes)
+    minimum = probe_cost + 2 * len(dev) + 1 + 2 * len(hold)
     if not 1 <= rounds <= 12 or budget < minimum:
         raise ValueError(f"Need 1–12 proposals and at least {minimum} calls")
     start, calls = monotonic(), 0
@@ -96,11 +102,10 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
                          eligible=not blockers and len(hits) >= len(initial),
                          blockers=blockers, wins=sorted(hits-initial), losses=sorted(losses)))
         if parents:
-            from .audit import classify
             parent = rows[parents[0]]
             broken = passed(parent["evidence"]) - hits
             errors = Counter(classify(e["expected"], e["actual"]) for e in evidence if not e["passed"])
-            if broken or len(hits) <= parent["passed"]:
+            if losses or broken or len(hits) <= parent["passed"]:
                 lessons.append(dict(attempt=rows[-1]["id"], fix=asdict(policy),
                                     failed_families=sorted({e["family"] for e in evidence if not e["passed"]}),
                                     broken=sorted(broken), critical=blockers, categories=dict(errors),
@@ -114,12 +119,13 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     register(Policy(), [])
     reason = "round_limit"
     for step in range(rounds):
-        if calls + 1 + len(dev) + 2 * len(hold) > budget:
+        if calls + probe_cost + 1 + len(dev) + 2 * len(hold) > budget:
             reason = "call_limit"
             break
         leaders = ranking()
         parents = leaders[:2] if step >= 2 else leaders[:1]
-        misses = [dict(question=c.question, response=e["actual"][:180])
+        misses = [dict(question=c.question, response=e["actual"][:180],
+                       error=classify(c.answer, e["actual"]))
                   for c, e in zip(dev, parents[0]["evidence"]) if not e["passed"]]
         system, prompt = propose([p["policy"] for p in parents], misses, settings, step+1, negative + lessons)
         try:
@@ -134,14 +140,38 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         register(policy, [p["id"] for p in parents])
 
     # Lock the winner before scoring either policy on the reserved split.
-    winner = ranking()[0]
+    # A temporary loss may inform another mutation, but it cannot pass
+    # the export gate. The baseline is always a lossless fallback.
+    winner = next(row for row in ranking() if not row["losses"])
+    stress = None
+    if probes:
+        # On a tie, compare a real challenger instead of running baseline twice.
+        challenger = winner
+        if winner["id"] == 0:
+            challenger = next((r for r in ranking() if r["id"] and not r["losses"]), winner)
+        stress = compare_probes(probes, rows[0], challenger, call, equal)
+        if challenger is not winner:
+            stress["tie_break"] = {"candidate": challenger["id"], "passed": stress["selected"]}
+            if stress["baseline"] < stress["selected"] == len(probes) and not stress["losses"]:
+                winner = challenger
+            else:
+                # Keep the unsuccessful probe observations under their own ID.
+                for record in stress["evidence"]:
+                    record["challenger"] = record["selected"]
+                    record["selected"] = record["baseline"]
+                stress["selected"] = stress["baseline"]
+                stress["tie_break"]["losses"] = stress["losses"]
+                stress["losses"] = []
     before = evaluate(Policy(), hold, "reserved_baseline")
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
-    return dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
+    result = dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
                 saved_calls=len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
                 lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),
                               total=len(hold), losses=sorted(losses), before=before, after=after),
                 calls=calls, budget=budget, suite_hash=digest, stop_reason=reason,
                 elapsed_seconds=round(monotonic()-start, 3))
+    if stress is not None:
+        result["stress"] = stress
+    return result
