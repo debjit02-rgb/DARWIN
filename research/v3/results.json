@@ -1,0 +1,158 @@
+{
+  "official": false,
+  "parser": false,
+  "fallback": false,
+  "model": "qwen2.5:7b-instruct",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "version": "0.40.21",
+  "policy_commit": "29ba88c84216b58481f5aa936c341ce65fc2c3ee",
+  "policy_sha256": "c85c793a57fbc41d0d2716c4b6d364aa0ddea3f86774856d3c8c7d98f31ec7a5",
+  "suite_sha256": "59fbfd2633e69b0530a3b2fd2c47cdc5bbd9d438e33252fa0122b75ab987871b",
+  "options": {
+    "temperature": 0,
+    "num_predict": 100,
+    "seed": 42,
+    "num_ctx": 4096
+  },
+  "cases": 246,
+  "roots": 82,
+  "arms": {
+    "control": {
+      "correct": 42,
+      "accuracy": 0.17073170731707318,
+      "ci95": [
+        0.11788617886178861,
+        0.23170731707317074
+      ],
+      "fixes": 0,
+      "regressions": 0,
+      "regression_rate": 0.0,
+      "delta": 0,
+      "delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "calls": 246,
+      "slices": {
+        "original": {
+          "n": 82,
+          "correct": 23,
+          "losses": 0,
+          "fixes": 0
+        },
+        "real_api": {
+          "n": 198,
+          "correct": 39,
+          "losses": 0,
+          "fixes": 0
+        },
+        "function": {
+          "n": 150,
+          "correct": 32,
+          "losses": 0,
+          "fixes": 0
+        },
+        "optional": {
+          "n": 82,
+          "correct": 14,
+          "losses": 0,
+          "fixes": 0
+        },
+        "required": {
+          "n": 82,
+          "correct": 5,
+          "losses": 0,
+          "fixes": 0
+        },
+        "bound": {
+          "n": 96,
+          "correct": 10,
+          "losses": 0,
+          "fixes": 0
+        },
+        "stress": {
+          "n": 48,
+          "correct": 3,
+          "losses": 0,
+          "fixes": 0
+        }
+      },
+      "invalid_or_failed": 28,
+      "incomplete_or_empty": 0,
+      "median_ms": 752.1886459871894,
+      "p95_ms": 1952.2575207520276,
+      "input": 21103,
+      "output": 1966,
+      "ms": 210421.79904901423
+    },
+    "candidate": {
+      "correct": 68,
+      "accuracy": 0.2764227642276423,
+      "ci95": [
+        0.2073170731707317,
+        0.34552845528455284
+      ],
+      "fixes": 49,
+      "regressions": 23,
+      "regression_rate": 0.5476190476190477,
+      "delta": 0.10569105691056911,
+      "delta_ci95": [
+        0.024390243902439025,
+        0.18699186991869918
+      ],
+      "calls": 246,
+      "slices": {
+        "original": {
+          "n": 82,
+          "correct": 25,
+          "losses": 10,
+          "fixes": 12
+        },
+        "real_api": {
+          "n": 198,
+          "correct": 57,
+          "losses": 20,
+          "fixes": 38
+        },
+        "function": {
+          "n": 150,
+          "correct": 27,
+          "losses": 20,
+          "fixes": 15
+        },
+        "optional": {
+          "n": 82,
+          "correct": 18,
+          "losses": 10,
+          "fixes": 14
+        },
+        "required": {
+          "n": 82,
+          "correct": 25,
+          "losses": 3,
+          "fixes": 23
+        },
+        "bound": {
+          "n": 96,
+          "correct": 41,
+          "losses": 3,
+          "fixes": 34
+        },
+        "stress": {
+          "n": 48,
+          "correct": 11,
+          "losses": 3,
+          "fixes": 11
+        }
+      },
+      "invalid_or_failed": 29,
+      "incomplete_or_empty": 0,
+      "median_ms": 806.8156249937601,
+      "p95_ms": 1872.8802397527033,
+      "input": 40783,
+      "output": 1980,
+      "ms": 218917.41083501256
+    }
+  },
+  "log_sha256": "95ee81de235ed223ab887d8b5223e1dace360e0b7657596fb7f04c345fce1511"
+}
