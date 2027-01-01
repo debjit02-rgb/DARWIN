@@ -1,0 +1,21 @@
+{
+  "version": 5,
+  "task": "signature",
+  "official": false,
+  "control": "List the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+  "candidate": "Ignore the first parameter (bound receiver), parameters with defaults, *args and **kwargs. Include required keyword-only parameters after * or *args. List the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+  "settings": {
+    "temperature": 0,
+    "max_output_tokens": 100,
+    "requests_per_case_per_arm": 1
+  },
+  "scoring": "Strip outer whitespace only, then exact match. Count invalid answers as misses.",
+  "parser": false,
+  "fallback": false,
+  "parent_sha256": "f4c0527f64f8e47ee81a3fe784663d3b4afe8ba7f2817c0e527bd32f21ec727b",
+  "routing": {
+    "candidate_if_exact_prefix": "Callable type: bound method\nSignature: ",
+    "otherwise": "control",
+    "preserve_question": true
+  }
+}
