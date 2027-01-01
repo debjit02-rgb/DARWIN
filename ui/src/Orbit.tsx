@@ -41,11 +41,11 @@ const stages = [
 ];
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
-      {Array.from({ length: 20 }, (_, i) => (
-        <path key={i} stroke="currentColor" strokeWidth="1.8"
-          d="M16 0v12" transform={`rotate(${i * 18} 16 16)`} />
-      ))}
+    <svg className="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      <g transform="rotate(35 16 16)">
+        <path d="M7 2C7 15 25 17 25 30M25 2C25 15 7 17 7 30"/>
+        <path d="M8 5h16M8 27h16M11 10h10M11 22h10" strokeWidth="2"/>
+      </g>
     </svg>
   );
 }

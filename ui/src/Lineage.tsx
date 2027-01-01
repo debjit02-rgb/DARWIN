@@ -234,7 +234,7 @@ export function Lineage({
                       stroke={
                         path.includes(r.candidates[b])
                           ? "var(--green)"
-                          : "#a6a397"
+                          : "var(--muted)"
                       }
                       strokeWidth={path.includes(r.candidates[b]) ? 3 : 1}
                     />
@@ -260,7 +260,8 @@ export function Lineage({
                     height="50"
                     x="-72"
                     y="-25"
-                    fill={c === a ? "#232323" : "#f1eee7"}
+                    rx="7"
+                    fill={c === a ? "var(--ink)" : "var(--paper)"}
                     stroke={
                       !a.eligible
                         ? "var(--red)"
@@ -272,7 +273,7 @@ export function Lineage({
                   />
                   <text
                     textAnchor="middle"
-                    fill={c === a ? "white" : "#232323"}
+                    fill={c === a ? "var(--paper)" : "var(--ink)"}
                     fontSize="13"
                   >
                     <tspan x="0" y="-4">

@@ -6,13 +6,11 @@ import {
   title,
   download,
   pad,
-  id,
-  lineage,
-  status,
 } from "./model.ts";
+import { Helix } from "./Helix";
 import { Mark, Orbit } from "./Orbit";
 import { Engine, Twins } from "./Experiments";
-import { Lineage, Extinction, tree } from "./Lineage";
+import { Lineage, Extinction } from "./Lineage";
 export const repo = "https://github.com/debjit02-rgb/DARWIN";
 const blindReport = repo + "/blob/a33cc745cbbba4b4680afe8b93e303c1e8301d8c/docs/evaluation-v4/README.md";
 const sections = [
@@ -103,7 +101,7 @@ function Navigation() {
           ),
         )}
         <a href={repo} target="_blank" rel="noreferrer">
-          GitHub
+          GitHub <LaunchIcon/>
         </a>
         <a className="spot" href="#/lab">
           Open lab <LaunchIcon />
@@ -141,81 +139,67 @@ function Reveal({ lines }: { lines: string[] }) {
     </span>
   </span>;
 }
-// The cover uses the same parent links and selected policy as the full inspector.
-function Hero({ run, inspect }: { run: Run; inspect: (c: Candidate) => void }) {
-  const best = run.candidates[run.selected];
-  const path = new Set(lineage(run, best).map(c => c.id));
-  const layout = tree(run);
-  const depth = Math.max(...run.candidates.map(c => c.flags.length));
-  const [focus, setFocus] = useState(best);
-  const x = (c: Candidate) => 40 + c.flags.length * 610 / depth;
-  const y = (c: Candidate) => 18 + layout.y[c.id] * 274 / layout.height;
-  return (
-    <section id="overview" className="cover">
-      <h1 aria-label="DARWIN">
-        <svg viewBox="0 0 1200 190" aria-hidden="true">
-          <text x="-16" y="181" textLength="1006" lengthAdjust="spacingAndGlyphs">DARWIN</text>
-          <g className="sun">
-            {Array.from({length: 32}, (_, i) =>
-              <path key={i} d="M1104 2v70" transform={`rotate(${i * 11.25} 1104 95)`} />)}
-          </g>
-        </svg>
-      </h1>
-      <div className="spread">
-        <div className="opening">
-          <small>Track 03 &nbsp; / &nbsp; Beat Our Agent</small>
-          <h2>Intelligence under<br/><em>natural selection.</em></h2>
-          <p>DARWIN tests new versions of an AI agent against the original. If a change breaks a critical case, DARWIN rejects it.</p>
-          <div className="cta">
-            <a className="watch" href="#/demo">
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                <path fill="currentColor" d="M3 1 15 8 3 15Z" />
-              </svg>
-              Watch demo <time dateTime="PT90S">90s</time>
-            </a>
-            <a href="#research">View evidence ↓</a>
-          </div>
+const study = {
+  n: 180, original: 21, v5: 47, fixes: 27, losses: 1,
+  url: repo + "/blob/f36c67488f128bbdafed0cae1456e7968f342a88/docs/evaluation-v5/README.md"
+};
+const {n, original, v5, fixes, losses} = study;
+const accuracy = (count:number) => (100*count/n).toFixed(2)+"%";
+const outcomes = [
+  ["Fixed", fixes, "V5 corrected answers the original agent missed."],
+  ["Retained", original-losses, "Both versions answered these cases correctly."],
+  ["Regression", losses, "V5 lost one correct answer on a bound method. That blocked the update."],
+  ["Missed", n-v5-losses, "Both versions missed these cases."],
+] as const;
+
+function Evaluation() {
+  const [focus, choose] = useState<number|null>(null);
+  return <section className="evaluation" aria-label="V5 evaluation">
+    <div className="evalHead">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 18V9m6 9V4m6 14v-6m6 6V6"/></svg>Evaluation snapshot</h2>
+      <span>Qwen2.5 7B · Internal test</span>
+      <a href={study.url} target="_blank" rel="noreferrer">View report <LaunchIcon/></a>
+    </div>
+    <div className="evalBody">
+      <div className="acc">
+        <div><small>Original</small><strong>{accuracy(original)}</strong></div>
+        <span aria-hidden="true">→</span>
+        <div><small>Candidate V5</small><strong>{accuracy(v5)}</strong></div>
+      </div>
+      <div className="matrix">
+        <div className="pixels" aria-hidden="true">{outcomes.map(([label,count],i)=>
+          Array.from({length:count},(_,j)=><i className={"out"+i} key={label+j} data-dim={focus!==null && focus!==i}/>))}</div>
+        <div className="keys" role="group" aria-label="Highlight grouped outcomes">{outcomes.map(([label,count],i)=>
+          <button key={label} aria-pressed={focus===i} onClick={()=>choose(focus===i?null:i)}>
+            <i className={"out"+i}/>{count} {label.toLowerCase()}
+          </button>)}</div>
+      </div>
+      <div className="decision"><small>Decision</small><b><span aria-hidden="true">×</span> Update blocked</b></div>
+    </div>
+    <div className="explain" aria-live="polite">{focus===null ?
+      "V5 fixed 27 errors across 180 cases but lost one correct answer. DARWIN blocks any regression in this test." : outcomes[focus][2]}</div>
+  </section>;
+}
+
+function Hero() {
+  return <section id="overview" className="cover">
+    <div className="intro">
+      <Helix/>
+      <div className="pitch">
+        <small>Agent evolution lab</small>
+        <h1>Improve agents.<br/><span>Catch regressions.</span></h1>
+        <p>DARWIN tests changes to AI agents against the original and blocks updates that break working behavior.</p>
+        <div className="actions">
+          <a href="#/demo" className="watch">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+            Watch demo <time dateTime="PT90S">90s</time>
+          </a>
+          <a href="#problem">How it works <span aria-hidden="true">↓</span></a>
         </div>
-        <figure className="plate">
-          <figcaption><small>Fig. 01 / Agent lineage</small><small>Synthetic run</small></figcaption>
-          <div className="branches">
-            <svg viewBox="0 0 700 310" preserveAspectRatio="none" aria-hidden="true">
-              {Array.from({length: depth + 1}, (_, i) =>
-                <path key={i} d={`M${40 + i * 610 / depth} 0v310`} stroke="#24231f33" strokeDasharray="2 5" />)}
-              {layout.edges.map(([from,to]) => {
-                const a = run.candidates[from], b = run.candidates[to];
-                const mid = (x(a) + x(b)) / 2;
-                return <g key={to} className={path.has(to) ? "chosen" : b.eligible ? "viable" : "lost"}>
-                  {Array.from({length: 17}, (_, i) =>
-                    <path key={i} pathLength="1" d={`M${x(a)} ${y(a)} C${mid + 5*(i-8)} ${y(a)+i-8} ${mid - 3*(i-8)} ${y(b)+i-8} ${x(b)} ${y(b)}`}
-                      style={{animationDelay: (b.flags.length - 1) * 210 + "ms"}} />)}
-                </g>
-              })}
-            </svg>
-            {run.candidates.map(c =>
-              <button key={c.id} data-current={focus.id === c.id} className={path.has(c.id) ? "chosen" : c.eligible ? "viable" : "lost"}
-                style={{left: x(c)/7 + "%", top: y(c)/3.1 + "%"}}
-                aria-label={`Inspect ${id(c.id)}, ${c.passed} of ${run.size} development cases, ${status(run,c)}`}
-                onFocus={() => setFocus(c)} onMouseEnter={() => setFocus(c)} onClick={() => inspect(c)}>
-                <span>{id(c.id)}</span>
-              </button>)}
-          </div>
-          <div className="legend">
-            <span>Selected path</span><span>Eligible</span><span>Rejected</span>
-          </div>
-          <button className="readPolicy" onClick={() => inspect(focus)}>
-            <span>Inspect {id(focus.id)} · {focus.eligible ? status(run,focus) : "Rejected"}</span>
-            <span>{focus.passed}/{run.size} passed ↗</span>
-          </button>
-        </figure>
       </div>
-      <div className="folio">
-        <a href="#problem">↓ Explore the tests</a>
-        <a href={blindReport} target="_blank" rel="noreferrer">Qwen V4 blind test ↗</a>
-        <button onClick={() => inspect(best)}>Held-out cases · Synthetic &nbsp; {run.reserved.baseline}/{run.reserved.size} → {run.reserved.selected}/{run.reserved.size} ↗</button>
-      </div>
-    </section>
-  );
+    </div>
+    <Evaluation/>
+  </section>;
 }
 function Problem({ demo: d }: { demo: Demo }) {
   const [i, I] = useState(1),
@@ -286,8 +270,9 @@ export function Landing({
 }) {
   return (
     <>
+      <div className="front">
       <Navigation />
-      <Hero run={run} inspect={inspect} />
+      <Hero />
       <Problem demo={demo} />
       <section className="block dark" id="evolution">
         <Engine run={run} inspect={inspect} />
@@ -327,7 +312,7 @@ export function Landing({
       <section id="research" className="block grid">
         <div>
           <small>06 / Research · Qwen2.5 7B</small>
-          <h2><Reveal lines={["More correct answers. Two regressions."]} /></h2>
+          <h2><Reveal lines={["Earlier experiment", "V4 vs. original"]} /></h2>
           <div className="comparison">
             <div><small>Baseline</small><strong>36<em>/180</em></strong></div>
             <div><small>V4</small><strong>54<em>/180</em></strong></div>
@@ -357,12 +342,12 @@ export function Landing({
             <a href="#research">Evaluation protocol</a>
             <a href="#overview">Back to top ↑</a>
           </div>
-          <a className="word" href="#overview" aria-label="DARWIN home">
-            DARWIN
-            <Mark />
+          <a className="endBrand" href="#overview" aria-label="DARWIN home">
+            <Mark /> DARWIN
           </a>
         </div>
       </footer>
+      </div>
     </>
   );
 }
@@ -463,7 +448,7 @@ export function Tour({ demo: d }: { demo: Demo }) {
     T(t);
   }
   return (
-    <section className="tour">
+    <section className="tour front">
       <header className="row">
         <a className="brand" href="#overview" aria-label="Exit demo">
           <Mark /> DARWIN
