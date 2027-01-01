@@ -102,6 +102,35 @@ function Navigation() {
     </nav>
   );
 }
+function Reveal({ lines, hero = false }: { lines: string[]; hero?: boolean }) {
+  const el = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const node = el.current;
+    if (!node || hero || !("IntersectionObserver" in window) ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      node.classList.add("inView");
+      observer.disconnect();
+    }, { rootMargin: "0px 0px -4% 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hero]);
+  let index = 0;
+  return <span ref={el} className={hero ? "typeReveal inView" : "typeReveal"}>
+    <span className="spokenTitle">{lines.join(" ")}</span>
+    <span aria-hidden="true">
+      {lines.map((line, i) => <span key={line}>
+        {i > 0 && <br />}
+        {line.split(" ").map((word, j) =>
+          <span key={j}>{j > 0 && " "}<span className="typeWord"
+            style={{animationDelay: (index++ * (hero ? 78 : 39)) + "ms"}}>
+            {hero && word === "selection." ? <>selection<span className="typeDot">.</span></> : word}
+          </span></span>)}
+      </span>)}
+    </span>
+  </span>;
+}
 function Hero({ demo }: { demo: Demo }) {
   return (
     <div className="intro" id="overview">
@@ -109,13 +138,7 @@ function Hero({ demo }: { demo: Demo }) {
         <div className="paper">
           <div className="heroText">
             <small className="eyebrow">DARWIN / Agent evolution</small>
-            <h1>
-              Intelligence.
-              <br />
-              Under natural
-              <br />
-              selection<span>.</span>
-            </h1>
+            <h1><Reveal hero lines={["Intelligence.", "Under natural", "selection."]} /></h1>
             <p>
               DARWIN tests changes to an AI agent on the same tasks. One new
               failure on a critical case rules a candidate out.
@@ -161,7 +184,7 @@ function Problem({ demo: d }: { demo: Demo }) {
     <section className="block grid problem" id="problem">
       <div>
         <small>01 / Synthetic release policy</small>
-        <h2>A passing score can hide a dangerous change.</h2>
+        <h2><Reveal lines={["A passing score can hide a dangerous change."]} /></h2>
         <p>
           Counting votes lets Ana approve a release twice. Counting people fixes
           that. But what happens if the repair also skips a failed check?
@@ -231,7 +254,7 @@ export function Landing({
       <section className="block grid" id="twin">
         <div>
           <small>03 / Seven-case synthetic demo</small>
-          <h2>The Twin Test</h2>
+          <h2><Reveal lines={["The Twin Test"]} /></h2>
           <p>
             One fact can change the right answer. Keep the original fixed and
             choose a twin. Try a veto after removing the duplicate.
@@ -242,7 +265,7 @@ export function Landing({
       <section className="block" id="laboratory">
         <small>04 / Recorded approvals search · {run.calls} calls</small>
         <div className="grid">
-          <h2>Genetic inheritance</h2>
+          <h2><Reveal lines={["Genetic inheritance"]} /></h2>
           <p>
             Each branch adds one rule. Select any version to see what it
             inherited, what it fixed and what it broke.
@@ -253,16 +276,14 @@ export function Landing({
       <section id="extinction" className="dark block">
         <small>05 / Extinction chamber</small>
         <h2>
-          Not every improvement
-          <br />
-          deserves to survive.
+          <Reveal lines={["Not every improvement", "deserves to survive."]} />
         </h2>
         <Extinction run={run} inspect={inspect} />
       </section>
       <section id="research" className="block grid">
         <div>
           <small>06 / Research</small>
-          <h2>What counts as proof?</h2>
+          <h2><Reveal lines={["What counts as proof?"]} /></h2>
           <a className="solid" href="#/lab">
             Launch lab ↗
           </a>
@@ -472,7 +493,7 @@ export function Tour({ demo: d }: { demo: Demo }) {
               ][section]
             }
           </small>
-          <h1>
+          <h1 key={section} className="chapterTitle">
             {
               [
                 "Two votes. One person.",
