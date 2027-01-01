@@ -1,0 +1,178 @@
+{
+  "archive_sha256": "518d3fec3bca0effa174f35f52a59bb9bbc4697ff6ce1ec1eeb573aa7bfe2ed8",
+  "base": "6c276e34db5dab16500773bab41fc5200918219b",
+  "dev_cap": 136,
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "model": "qwen2.5:7b-instruct",
+  "rules": {
+    "basic": "Read the Python signature carefully. Return only mandatory argument names.",
+    "binding": "For bound methods drop the first receiver, whether instance or class. Never drop the first argument of an ordinary function.",
+    "defaults": "Ignore every parameter that has a default, even None, a constant or an expression. Keep required keyword-only arguments.",
+    "empty": "If filtering leaves zero names, return exactly (none), without quotes.",
+    "syntax": "Exclude both variadic collectors and separator marks. Keep bare names on either side of separators."
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "names": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "names"
+    ],
+    "type": "object"
+  },
+  "sources": {
+    "backend/audit.py": "26584e33cf251984b9debac78658a6b918cd3ba866736418649bd4cc5e430ac2",
+    "backend/engine.py": "d15876b89f2658e5df49426d1486d7ea945f83b63b7762085fcb65c49d085cc0",
+    "backend/provider.py": "460aaee9a809f545cc71658b1e8b738d3dae7e59a3c3a191af5012cf9be4a447",
+    "backend/suite.py": "f72722b067f9e7746291b435f92a68cb9f6aad062c5209306ad07ecddd3109cc",
+    "study.py": "fc96122ddd3178b51bbc519b5c82541a3f2b576921e57a77a06ed688b90f2235"
+  },
+  "suite": "a5eb21e424bb950539ac06fdb132933f4c520e3cfdf49bc1d8c1619a7ad91b80",
+  "test_cap": 108,
+  "trials": [
+    {
+      "arm": "control",
+      "development": {
+        "calls": 18,
+        "ms": 10645,
+        "tokens": 1330
+      },
+      "genes": [],
+      "seed": 11
+    },
+    {
+      "arm": "basic",
+      "development": {
+        "calls": 60,
+        "ms": 21050,
+        "tokens": 4637
+      },
+      "genes": [],
+      "seed": 11
+    },
+    {
+      "arm": "random",
+      "development": {
+        "calls": 126,
+        "ms": 91419,
+        "tokens": 11884
+      },
+      "genes": [],
+      "seed": 11
+    },
+    {
+      "arm": "darwin",
+      "development": {
+        "calls": 105,
+        "ms": 124955,
+        "tokens": 9512
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 11
+    },
+    {
+      "arm": "no_memory",
+      "development": {
+        "calls": 105,
+        "ms": 124955,
+        "tokens": 9512
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 11
+    },
+    {
+      "arm": "no_twins",
+      "development": {
+        "calls": 81,
+        "ms": 107908,
+        "tokens": 7603
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 11
+    },
+    {
+      "arm": "control",
+      "development": {
+        "calls": 18,
+        "ms": 5882,
+        "tokens": 1330
+      },
+      "genes": [],
+      "seed": 23
+    },
+    {
+      "arm": "basic",
+      "development": {
+        "calls": 60,
+        "ms": 16403,
+        "tokens": 4637
+      },
+      "genes": [],
+      "seed": 23
+    },
+    {
+      "arm": "random",
+      "development": {
+        "calls": 117,
+        "ms": 81857,
+        "tokens": 11899
+      },
+      "genes": [],
+      "seed": 23
+    },
+    {
+      "arm": "darwin",
+      "development": {
+        "calls": 105,
+        "ms": 112833,
+        "tokens": 9512
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 23
+    },
+    {
+      "arm": "no_memory",
+      "development": {
+        "calls": 105,
+        "ms": 112833,
+        "tokens": 9512
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 23
+    },
+    {
+      "arm": "no_twins",
+      "development": {
+        "calls": 81,
+        "ms": 97506,
+        "tokens": 7603
+      },
+      "genes": [
+        "defaults",
+        "schema"
+      ],
+      "seed": 23
+    }
+  ]
+}
