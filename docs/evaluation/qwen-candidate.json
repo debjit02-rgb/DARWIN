@@ -1,0 +1,48 @@
+{
+  "engine": "af27ecf82b04ffd137cd24d416bd518b81f73b1d",
+  "status": "diagnostic only, not promoted",
+  "official": false,
+  "model": "qwen3:0.6b",
+  "gguf_sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+  "runtime": "node-llama-cpp CPU",
+  "inference": {
+    "seed": 42,
+    "temperature": 0,
+    "max_tokens": 42,
+    "context": 2048,
+    "thinking": false,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "names"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "baseline": {
+    "policy": {
+      "guidance": "",
+      "verify": false
+    },
+    "system": "List the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+    "typed_system": "List the required argument names a caller must supply, in declaration order. Exclude parameters with defaults, *args, **kwargs and bound receivers. Respond as JSON {\"names\": [\"parameter\"]}. Use an empty list for zero arguments."
+  },
+  "candidate": {
+    "policy": {
+      "guidance": "List required argument names in the order they are declared in the function signatures. For bound methods, ensure you include the receiver parameter. Check for any extra parameters. If there are no required arguments, output (none).",
+      "verify": false
+    },
+    "system": "List required argument names in the order they are declared in the function signatures. For bound methods, ensure you include the receiver parameter. Check for any extra parameters. If there are no required arguments, output (none).\nList the required argument names a caller must supply, in declaration order. Output comma-separated names with a space after each comma. If there are no required arguments, output (none). No explanation.",
+    "typed_system": "List required argument names in the order they are declared in the function signatures. For bound methods, ensure you include the receiver parameter. Check for any extra parameters. If there are no required arguments, output (none).\nList the required argument names a caller must supply, in declaration order. Exclude parameters with defaults, *args, **kwargs and bound receivers. Respond as JSON {\"names\": [\"parameter\"]}. Use an empty list for zero arguments."
+  },
+  "fallback": false,
+  "limitations": "The generated guidance conflicts with the bound receiver rule. Keep frozen for independent evaluation only. No new blind scores claimed."
+}
