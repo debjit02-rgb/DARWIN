@@ -20,6 +20,8 @@ def blockers(result):
     reasons = []
     if selected["id"] == 0:
         reasons.append("Original policy retained")
+    if selected.get("bound_failures") or result["reserved"].get("bound_failures"):
+        reasons.append("Unresolved bound-method cases")
     if selected["losses"]:
         reasons.append("Development regressions")
     if result["reserved"]["losses"]:

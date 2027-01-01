@@ -43,7 +43,8 @@ def mutation_history(config, digest):
             continue
         for row in run.result["candidates"][1:]:
             failed = [x for x in row["evidence"] if not x["passed"]]
-            lessons.append(dict(fix=row["policy"], failed_families=sorted({x["family"] for x in failed}),
+            lessons.append(dict(fix=row["policy"], bound_failures=len(row.get("bound_failures", [])),
+                failed_families=sorted({x["family"] for x in failed}),
                 categories=dict(Counter(classify(x["expected"],x["actual"]) for x in failed)),
                 regressions=len(row["losses"]), critical=len(row["blockers"]), repairs=len(row["wins"]),
                 evaluations=len(row["evidence"]), **probe_feedback(run.result, row)))
