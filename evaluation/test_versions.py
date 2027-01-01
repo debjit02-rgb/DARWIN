@@ -1,0 +1,26 @@
+import json
+import unittest
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from unittest.mock import patch
+from evaluation.freeze import ARCHIVED_LOCK, LOCK, sha
+from evaluation.predict import run
+
+
+class Versions(unittest.TestCase):
+    def test_unchanged_study(self):
+        old = json.loads(ARCHIVED_LOCK.read_text())
+        current = json.loads(LOCK.read_text())
+        self.assertEqual(sha(ARCHIVED_LOCK), "2dfec8a8772e530be8319f23c5f5522540af9dd59582adfeaa30359165ab4575")
+        self.assertEqual(current["archived_lock_sha256"], sha(ARCHIVED_LOCK))
+        for key, value in old.items():
+            if key != "sources":
+                self.assertEqual(value, current[key])
+        self.assertTrue(old["sources"].keys() <= current["sources"].keys())
+
+    def test_engine_drift_denied_before_inference(self):
+        def changed(path):
+            return "modified" if path == Path("backend/engine.py") else sha(path)
+        with TemporaryDirectory() as folder, patch("evaluation.predict.sha", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Frozen implementation changed"):
+                run(Path(folder))

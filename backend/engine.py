@@ -43,6 +43,11 @@ def propose(parents, failed, settings, iteration, lessons=(), probe_errors=None)
               "Use a different general strategy each attempt. Combine strengths if given two parents.")
     payload = {"task": TASK, "iteration": iteration, "parents": parents,
                "development_mistakes": failed[:4], "avoid_repeating": list(lessons)[-3:]}
+    if failed:
+        system += (" Preserve working cases. For missing names, check every parameter before "
+                   "returning an empty list. For extra names, distinguish default expressions "
+                   "from annotations. Skip the receiver only for bound methods. "
+                   "Keep required names in declaration order.")
     if probe_errors:
         payload["recent_probe_errors"] = probe_errors
         system += (" Address the recorded twin errors even when ordinary cases all passed. "
@@ -150,7 +155,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
 
     def ranking():
         return sorted((r for r in rows if r["eligible"]),
-                      key=lambda r: (-r["passed"], -len(r["families"]), len(r["losses"]), r["id"]))
+                      key=lambda r: (bool(r["losses"]), -r["passed"], -len(r["families"]), len(r["losses"]), r["id"]))
 
     register(Policy(), [])
     reason = "round_limit"
