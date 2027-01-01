@@ -1,33 +1,15 @@
 """Public WSGI entry point. The developer workbench stays loopback-only."""
 import json
 import os
-from collections import deque
 from http import HTTPStatus
 from pathlib import Path
-from threading import Lock
-from time import monotonic
 
-from workbench import experiment
+from backend.public_runs import evaluate
 
 PAGE = Path(__file__).with_name("DARWIN.html").read_bytes().replace(
     b'<html lang="en">', b'<html lang="en" data-runtime="render">', 1)
 if b'data-runtime="render"' not in PAGE:
     raise RuntimeError("Missing DARWIN runtime marker")
-
-# One bounded queue for the single public worker. Never trust a forwarded IP.
-_recent = deque()
-_lock = Lock()
-
-
-def admit():
-    with _lock:
-        now = monotonic()
-        while _recent and _recent[0] <= now - 60:
-            _recent.popleft()
-        if len(_recent) >= 90:
-            return False
-        _recent.append(now)
-        return True
 
 
 def app(env, start_response):
@@ -72,23 +54,4 @@ def app(env, start_response):
     hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
     if not hostname or env.get("HTTP_ORIGIN") != "https://" + hostname:
         return reply(403, {"error": "Open the lab on its Render domain."})
-    if env.get("CONTENT_TYPE", "").split(";")[0].strip().lower() != "application/json":
-        return reply(415, {"error": "JSON required."})
-    try:
-        length = int(env.get("CONTENT_LENGTH") or "0")
-        if not 0 < length <= 512:
-            raise ValueError
-        data = json.loads(env["wsgi.input"].read(length))
-        if (not isinstance(data, dict) or set(data) - {"task", "limit", "use_fi"}
-                or data.get("use_fi", False) is not False
-                or data.get("task") not in ("release", "source")
-                or type(data.get("limit")) is not int or data["limit"] not in (64, 128, 256)):
-            raise ValueError
-    except (TypeError, ValueError, RecursionError):
-        return reply(400, {"error": "Invalid experiment settings."})
-    if not admit():
-        return reply(429, {"error": "Run limit reached. Try again in one minute."})
-    try:
-        return reply(200, experiment(data["task"], limit=data["limit"]))
-    except Exception:
-        return reply(500, {"error": "Experiment failed. Recorded runs remain available."})
+    return reply(*evaluate(env, env["wsgi.input"].read))

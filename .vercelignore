@@ -1,0 +1,12 @@
+ui/
+evidence/
+evaluation/
+research/
+screenshots/
+docs/
+integration/
+DARWIN.html
+.lab/
+*.snapshot
+*.dump
+.env*

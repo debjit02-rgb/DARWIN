@@ -22,13 +22,14 @@ import "./style.css";
 const { runs, demo } = JSON.parse(
   document.getElementById("recordings")!.textContent!,
 ) as { runs: Run[]; demo: Demo };
+const amplify = document.documentElement.dataset.runtime === "amplify";
 const hosted =
   location.protocol === "https:" &&
-  document.documentElement.dataset.runtime === "render";
+  (amplify || document.documentElement.dataset.runtime === "render");
 const loopback =
   location.protocol === "http:" && location.hostname === "127.0.0.1";
 const online = hosted || loopback;
-const liveLabel = hosted ? "Render" : "Local";
+const liveLabel = amplify ? "Vercel" : hosted ? "Render" : "Local";
 const pages: Record<string, string> = {
   overview: "Overview",
   experiments: "Experiments",
@@ -124,7 +125,7 @@ function Setup({
     <>
       <p>
         {hosted
-          ? "Run the built-in experiments on Render. Exact match uses no external model or API key."
+          ? `Run the built-in experiments on ${liveLabel}. Exact match uses no external model or API key.`
           : online
             ? "Runs use the bundled deterministic adapters. No hosted calls."
             : "Offline edition. Choose a recorded run or start python3 workbench.py for fresh evaluations."}
@@ -322,7 +323,7 @@ function Lab({
           <small>
             {page === "models" ? "Python signatures" : busy
               ? hosted
-                ? "Running on Render"
+                ? `Running on ${liveLabel}`
                 : "Running locally"
               : twin
                 ? "Recorded / darwin.py"
@@ -351,7 +352,7 @@ function Lab({
               <Activity r={r} log={logs[index] ?? []} />
             </>
           )}
-          {page === "models" && <ModelRuns hosted={hosted}/>}
+          {page === "models" && <ModelRuns hosted={hosted} amplify={amplify}/>}
           {page === "experiments" && (
             <Setup
               {...{
@@ -423,7 +424,7 @@ function Lab({
             <>
               <p>
                 {hosted
-                  ? "Render workbench"
+                  ? `${liveLabel} workbench`
                   : online
                     ? "Loopback workbench"
                     : "Offline recordings"}{" "}

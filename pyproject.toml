@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "backend.public_wsgi:application"
