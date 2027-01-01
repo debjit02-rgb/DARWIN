@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { pad } from "./model.ts";
 import { rings, heroFrame, stageAt, approach } from "./orbitMotion.ts";
-import { getAtlas, paint } from "./ringAtlas.ts";
+import { getAtlas, paint, genome } from "./ringAtlas.ts";
 const stages = [
   [
     "Baseline agent",
@@ -68,6 +68,7 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
   const canvas = el.querySelector("canvas")!;
   const ctx = canvas.getContext("2d", { alpha: false })!;
   const section = el.closest<HTMLElement>(".intro");
+  const layers = section ? genome() : null;
   const paper = section?.querySelector<HTMLElement>(".paper");
   const reveal = section?.querySelector<HTMLElement>(".revealScore");
   const portal = el.querySelector<HTMLElement>(".portal");
@@ -105,6 +106,10 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
   function locate(x: number, y: number) {
     const { x: cx, y: cy, scale, hole } = geometry;
     if (!scale || Math.hypot(x - width / 2, y - height / 2) < hole) return -1;
+    if (layers && geometry.split < 1) {
+      const r = Math.hypot(x - cx - dx, y - cy - dy) / scale;
+      return r > 530 ? -1 : Math.max(0, Math.min(6, Math.floor((r - 160) / 38)));
+    }
     return stageAt(Math.hypot(x - cx - dx, y - cy - dy) / scale);
   }
   function schedule() {
@@ -199,7 +204,26 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
       canvas.width = Math.round(width * ratio);
     if (canvas.height !== Math.round(height * ratio))
       canvas.height = Math.round(height * ratio);
-    paint(
+    if (layers && geometry.split < 1) {
+      ctx.resetTransform();
+      ctx.fillStyle = "#101011";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.translate((x + dx) * ratio, (y + dy) * ratio);
+      const size = 1080 * scale * ratio;
+      ctx.globalCompositeOperation = "lighter";
+      layers.forEach((layer, i) => {
+        const j = i * 3;
+        ctx.save();
+        ctx.rotate(turn + (angles[j] - rings[j].start) * .38);
+        ctx.globalAlpha = options.active < 0 ? .88 : options.active === i ? 1 : .38;
+        ctx.drawImage(layer, -size/2, -size/2, size, size);
+        ctx.restore();
+      });
+      ctx.restore();
+      ctx.globalAlpha = geometry.split;
+    }
+    if (!layers || geometry.split > 0) paint(
       ctx,
       atlas!,
       angles,
@@ -208,10 +232,11 @@ function mountOrbit(el: HTMLDivElement, onHover: (stage: number) => void) {
       (y + dy) * ratio,
       scale * ratio,
       turn,
-      left * ratio,
-      top * ratio,
+      0,
+      0,
       Math.max(0, hole - Math.hypot(dx, dy)) * ratio,
     );
+    ctx.globalAlpha = 1;
     if (moving) schedule();
     else last = 0;
   }
@@ -335,7 +360,9 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
               onClick={() => P(!paused)}
               aria-label={paused ? "Resume orbit" : "Pause orbit"}
             >
-              {paused ? "▷" : "Ⅱ"}
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d={paused ? "M3 1 15 8 3 15Z" : "M4 2h3v12H4zM9 2h3v12H9z"} />
+              </svg>
             </button>
             <button
               onClick={() => O(open < 0 ? 0 : -1)}
@@ -346,7 +373,7 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
             </button>
           </div>
           <div className="orbitInfo">
-            <div className="orbitMeta mono">Explore / 07 stages</div>
+            <div className="orbitMeta mono">Explore the orbit · 07 stages</div>
             {active >= 0 && (
               <div className={"readout " + (open < 0 ? "tip" : "")}>
                 <span className="mono">

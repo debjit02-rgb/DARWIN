@@ -20,6 +20,11 @@ const sections = [
   "extinction",
   "research",
 ];
+function LaunchIcon() {
+  return <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>;
+}
 function Navigation() {
   const [menu, M] = useState(false),
     [active, A] = useState("overview");
@@ -96,7 +101,7 @@ function Navigation() {
           GitHub
         </a>
         <a className="spot" href="#/lab">
-          Launch lab ↗
+          Launch lab <LaunchIcon />
         </a>
       </div>
     </nav>
@@ -125,7 +130,7 @@ function Reveal({ lines, hero = false }: { lines: string[]; hero?: boolean }) {
         {line.split(" ").map((word, j) =>
           <span key={j}>{j > 0 && " "}<span className="typeWord"
             style={{animationDelay: (index++ * (hero ? 78 : 39)) + "ms"}}>
-            {hero && word === "selection." ? <>selection<span className="typeDot">.</span></> : word}
+            {word}
           </span></span>)}
       </span>)}
     </span>
@@ -137,11 +142,10 @@ function Hero({ demo }: { demo: Demo }) {
       <div className="pin">
         <div className="paper">
           <div className="heroText">
-            <small className="eyebrow">DARWIN / Agent evolution</small>
-            <h1><Reveal hero lines={["Intelligence.", "Under natural", "selection."]} /></h1>
+            <small className="eyebrow">AI agent evolution lab</small>
+            <h1><Reveal hero lines={["Better agents.", "Fewer regressions."]} /></h1>
             <p>
-              DARWIN tests changes to an AI agent on the same tasks. One new
-              failure on a critical case rules a candidate out.
+              DARWIN tests each change against your original agent and rejects any version that breaks a critical case.
             </p>
             <div className="cta">
               <a className="watch" href="#/demo">
@@ -155,7 +159,7 @@ function Hero({ demo }: { demo: Demo }) {
                 </svg>
                 Run demo <time dateTime="PT90S">90s</time>
               </a>
-              <a href="#/lab">Launch lab ↗</a>
+              <a href="#/lab">Launch lab <LaunchIcon /></a>
             </div>
           </div>
           <a className="scrollLink" href="#problem">

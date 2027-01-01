@@ -22,19 +22,15 @@ export function heroFrame(width: number, height: number, progress: number) {
   const mobile = width <= 760;
   const left = mobile ? 0 : width * 0.5055 * (1 - split);
   const top = mobile ? height * 0.62 * (1 - split) : 0;
-  const diameter = mobile
-    ? Math.max(width * 2.11, height * 0.95)
-    : width <= 920
-      ? width * 1.14
-      : Math.max(width * 0.73, height * 1.28);
+  const diameter = mobile ? Math.min(width, height * .45) : Math.min(width * .51, height * .8);
   return {
     left,
     top,
     split,
     mobile,
     x: (width + left) / 2,
-    y: top + (height - top) * (mobile ? 0.5 + 0.46 * (1 - split) : 0.5),
-    scale: (diameter * (1 + 2.4 * p * p)) / 1080,
+    y: height * .5 + top * .35,
+    scale: (diameter * (1 + 4 * p * p)) / 1080,
     turn: (p * Math.PI) / 4,
     hole:
       Math.pow(Math.max(0, (p - 0.48) / 0.52), 2) *
