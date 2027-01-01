@@ -136,33 +136,3 @@ export function paint(
   ctx.arc(x, y, 6 * scale, 0, tau);
   ctx.fill();
 }
-
-// Pre-render each stage once. Rotation and inspection only composite seven layers.
-export function genome() {
-  return Array.from({length: 7}, (_, stage) => {
-    const layer = document.createElement("canvas");
-    layer.width = layer.height = window.innerWidth <= 760 ? 768 : 1280;
-    const ctx = layer.getContext("2d")!;
-    ctx.scale(layer.width, layer.height);
-    ctx.translate(.5, .5);
-    for (let i = 0; i < 32; i++) {
-      const t = (stage + i / 32) / 7;
-      ctx.beginPath();
-      for (let k = 0; k <= 480; k++) {
-        const a = tau * k / 480;
-        const r = .166 + .211*t + .071*Math.cos(3*a + t*5)
-          + .038*Math.sin(5*a - 7*t) + .019*Math.sin(a + t*11);
-        const x = r * Math.cos(a), y = r * Math.sin(a);
-        ctx.lineTo(x, y);
-        if ((k + i*17) % 37 === 0) {
-          ctx.fillStyle = "#ffbd8288";
-          ctx.fillRect(x, y, .0016, .0016);
-        }
-      }
-      ctx.lineWidth = .001;
-      ctx.strokeStyle = i % 8 === 0 ? "#ffb68199" : "#ff661d60";
-      ctx.stroke();
-    }
-    return layer;
-  });
-}

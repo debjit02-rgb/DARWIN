@@ -10,7 +10,7 @@ import {
 } from "./model.ts";
 import { Autopsy } from "./Experiments";
 
-function tree(r: Run) {
+export function tree(r: Run) {
   const y: number[] = [],
     edges: number[][] = [];
   let leaf = 0;

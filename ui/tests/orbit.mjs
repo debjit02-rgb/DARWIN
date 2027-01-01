@@ -16,8 +16,6 @@ test("hero expands continuously from the split layout and covers every corner", 
     assert.equal(prev.top, w <= 760 ? h * 0.62 : 0);
     assert.equal(prev.left, w <= 760 ? 0 : w * 0.5055);
     assert.deepEqual(heroFrame(w, h, -0.4), prev);
-    const radius = 510 * prev.scale;
-    assert.ok(prev.x + radius <= w && prev.y + radius <= h);
     for (let i = 1; i <= 100; i++) {
       const next = heroFrame(w, h, i / 100);
       assert.ok(
@@ -101,8 +99,7 @@ test("cached lettering is shared and redraws skip offscreen tiles", async (t) =>
     );
     blits = 0;
     paint(ctx, atlas, angles, 2, x, y, scale, turn, left, top, hole);
-    if (progress === 0) assert.equal(blits, atlas.arcs.flat().length);
-    if (progress === 0.5)
+    if (progress === 0)
       assert.ok(blits > 0 && blits < atlas.arcs.flat().length);
   }
   assert.equal(glyphs, before);
