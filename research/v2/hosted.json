@@ -1,0 +1,42 @@
+{
+  "official": false,
+  "project": "DARWIN-evaluation-v2",
+  "dashboard": "https://app.futureagi.com/dashboard/observe/30e4648a-2236-4ef4-a645-b7ec2d5ccce1/llm-tracing?tab=traces",
+  "checked": "2027-01-01 IST",
+  "comparison_trace": "563e7d83669d4b72b749dd7419e44dfe",
+  "public_v1_hits_out_of_216": {
+    "evaluate.control": 57,
+    "evaluate.basic": 57,
+    "evaluate.random": 57,
+    "evaluate.darwin": 139,
+    "evaluate.no_memory": 139,
+    "evaluate.no_twins": 139
+  },
+  "diagnostics": [
+    {
+      "name": "diagnose.R00",
+      "trace": "6ef82875d0754cc3a9905aebca029142",
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "diagnose.R00/optional",
+      "trace": "087d23e43d434876890071254bcec397",
+      "attributes": {
+        "model.correct": 1,
+        "assisted.correct": 1
+      }
+    },
+    {
+      "name": "diagnose.R00/required",
+      "trace": "5b2f67d5d6f6428d82a7084dec1fee5a",
+      "attributes": {
+        "model.correct": 0,
+        "assisted.correct": 1
+      }
+    }
+  ],
+  "verified": "Observe UI trace IDs, six hit counts and three paired diagnostic scores. Equals computed locally. Separate EXPERIMENT ingestion unconfirmed."
+}
