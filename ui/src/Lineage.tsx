@@ -10,7 +10,7 @@ import {
 } from "./model.ts";
 import { Autopsy } from "./Experiments";
 
-function tree(r: Run) {
+export function tree(r: Run) {
   const y: number[] = [],
     edges: number[][] = [];
   let leaf = 0;
@@ -43,7 +43,7 @@ export function Lineage({
     [branch, B] = useState(false),
     [generation, G] = useState(""),
     [query, Q] = useState(""),
-    [list, L] = useState(false),
+    [list, L] = useState(() => matchMedia("(max-width: 900px)").matches),
     [playing, P] = useState(false);
   const drag = useRef<{
     id: number;
@@ -72,6 +72,12 @@ export function Lineage({
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = listRef.current;
+    const active = box?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (box && active) box.scrollTop = active.offsetTop - (box.clientHeight - active.clientHeight) / 2;
+  }, [choice, list, playing]);
   const x = (n: number) => r.candidates[n].flags.length * 178 + 89;
   const fit = () => {
     Z(1);
@@ -99,8 +105,8 @@ export function Lineage({
     C(n);
   };
   return (
-    <div>
-      <div className="row tools">
+    <div className="lineagePanel">
+      <div className="row tools lineageTools">
         <input
           type="search"
           aria-label="Search candidates"
@@ -142,31 +148,14 @@ export function Lineage({
       {!visible.length ? (
         <p>No matching candidates. Reset to view the full population.</p>
       ) : list ? (
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Candidate</th>
-                <th>Parent</th>
-                <th>Mutation</th>
-                <th>Generation</th>
-                <th>Decision</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((a) => (
-                <tr key={a.id}>
-                  <td>
-                    <button onClick={() => choose(a.id)}>{id(a.id)}</button>
-                  </td>
-                  <td>{a.parent === null ? "—" : id(a.parent)}</td>
-                  <td>{title(mutant(r, a))}</td>
-                  <td>{a.flags.length}</td>
-                  <td>{status(r, a)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="versionList" ref={listRef} aria-label="Candidate list" role="group">
+          {visible.map(a => (
+            <button key={a.id} aria-pressed={c === a} onClick={() => choose(a.id)}>
+              <span>{id(a.id)} · G{a.flags.length}</span>
+              <span>{title(mutant(r,a))}{a.parent !== null && <small>From {id(a.parent)}</small>}</span>
+              <span>{a.passed}/{r.size}<small>{status(r,a)}</small></span>
+            </button>
+          ))}
         </div>
       ) : (
         <>
@@ -245,7 +234,7 @@ export function Lineage({
                       stroke={
                         path.includes(r.candidates[b])
                           ? "var(--green)"
-                          : "#a6a397"
+                          : "var(--muted)"
                       }
                       strokeWidth={path.includes(r.candidates[b]) ? 3 : 1}
                     />
@@ -271,7 +260,8 @@ export function Lineage({
                     height="50"
                     x="-72"
                     y="-25"
-                    fill={c === a ? "#232323" : "#f1eee7"}
+                    rx="7"
+                    fill={c === a ? "var(--ink)" : "var(--paper)"}
                     stroke={
                       !a.eligible
                         ? "var(--red)"
@@ -283,7 +273,7 @@ export function Lineage({
                   />
                   <text
                     textAnchor="middle"
-                    fill={c === a ? "white" : "#232323"}
+                    fill={c === a ? "var(--paper)" : "var(--ink)"}
                     fontSize="13"
                   >
                     <tspan x="0" y="-4">
@@ -366,7 +356,7 @@ export function Extinction({
           <input
             type="search"
             value={query}
-            placeholder="Search rejected policies"
+            placeholder="Search rejected versions"
             aria-label="Search rejected policies"
             onChange={(e) => Q(e.target.value)}
           />

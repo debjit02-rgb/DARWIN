@@ -515,7 +515,6 @@ function App() {
       D(null);
     };
     window.addEventListener("hashchange", change);
-    document.getElementById("boot")?.remove();
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const previousHash = useRef<string | null>(null);

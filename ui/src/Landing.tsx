@@ -7,10 +7,12 @@ import {
   download,
   pad,
 } from "./model.ts";
+import { Helix } from "./Helix";
 import { Mark, Orbit } from "./Orbit";
 import { Engine, Twins } from "./Experiments";
 import { Lineage, Extinction } from "./Lineage";
 export const repo = "https://github.com/debjit02-rgb/DARWIN";
+const blindReport = repo + "/blob/a33cc745cbbba4b4680afe8b93e303c1e8301d8c/docs/evaluation-v4/README.md";
 const sections = [
   "overview",
   "problem",
@@ -20,6 +22,11 @@ const sections = [
   "extinction",
   "research",
 ];
+function LaunchIcon() {
+  return <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>;
+}
 function Navigation() {
   const [menu, M] = useState(false),
     [active, A] = useState("overview");
@@ -70,6 +77,7 @@ function Navigation() {
           <Mark />
           DARWIN
         </a>
+        <a className="mobileLab" href="#/lab">Open lab <LaunchIcon /></a>
         <button className="menu" aria-expanded={menu} onClick={() => M(!menu)}>
           Menu <b>{menu ? "−" : "+"}</b>
         </button>
@@ -88,25 +96,25 @@ function Navigation() {
                   : undefined
               }
             >
-              {s === "twin" ? "Twin Test" : s}
+              {s === "twin" ? "Twin Test" : s === "laboratory" ? "Lineage" : title(s)}
             </a>
           ),
         )}
         <a href={repo} target="_blank" rel="noreferrer">
-          GitHub
+          GitHub <LaunchIcon/>
         </a>
         <a className="spot" href="#/lab">
-          Launch lab ↗
+          Open lab <LaunchIcon />
         </a>
       </div>
     </nav>
   );
 }
-function Reveal({ lines, hero = false }: { lines: string[]; hero?: boolean }) {
+function Reveal({ lines }: { lines: string[] }) {
   const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const node = el.current;
-    if (!node || hero || !("IntersectionObserver" in window) ||
+    if (!node || !("IntersectionObserver" in window) ||
         matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -115,65 +123,83 @@ function Reveal({ lines, hero = false }: { lines: string[]; hero?: boolean }) {
     }, { rootMargin: "0px 0px -4% 0px" });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hero]);
+  }, []);
   let index = 0;
-  return <span ref={el} className={hero ? "typeReveal inView" : "typeReveal"}>
+  return <span ref={el} className="typeReveal">
     <span className="spokenTitle">{lines.join(" ")}</span>
     <span aria-hidden="true">
       {lines.map((line, i) => <span key={line}>
         {i > 0 && <br />}
         {line.split(" ").map((word, j) =>
           <span key={j}>{j > 0 && " "}<span className="typeWord"
-            style={{animationDelay: (index++ * (hero ? 78 : 39)) + "ms"}}>
-            {hero && word === "selection." ? <>selection<span className="typeDot">.</span></> : word}
+            style={{animationDelay: (index++ * 39) + "ms"}}>
+            {word}
           </span></span>)}
       </span>)}
     </span>
   </span>;
 }
-function Hero({ demo }: { demo: Demo }) {
-  return (
-    <div className="intro" id="overview">
-      <div className="pin">
-        <div className="paper">
-          <div className="heroText">
-            <small className="eyebrow">DARWIN / Agent evolution</small>
-            <h1><Reveal hero lines={["Intelligence.", "Under natural", "selection."]} /></h1>
-            <p>
-              DARWIN tests changes to an AI agent on the same tasks. One new
-              failure on a critical case rules a candidate out.
-            </p>
-            <div className="cta">
-              <a className="watch" href="#/demo">
-                <svg
-                  viewBox="0 0 16 16"
-                  width="14"
-                  height="14"
-                  aria-hidden="true"
-                >
-                  <path fill="currentColor" d="M3 1 15 8 3 15Z" />
-                </svg>
-                Run demo <time dateTime="PT90S">90s</time>
-              </a>
-              <a href="#/lab">Launch lab ↗</a>
-            </div>
-          </div>
-          <a className="scrollLink" href="#problem">
-            <span aria-hidden="true">↓</span> Explore the evidence
+const study = {
+  n: 180, original: 21, v5: 47, fixes: 27, losses: 1,
+  url: repo + "/blob/f36c67488f128bbdafed0cae1456e7968f342a88/docs/evaluation-v5/README.md"
+};
+const {n, original, v5, fixes, losses} = study;
+const accuracy = (count:number) => (100*count/n).toFixed(2)+"%";
+const outcomes = [
+  ["Fixed", fixes, "V5 corrected answers the original agent missed."],
+  ["Retained", original-losses, "Both versions answered these cases correctly."],
+  ["Regression", losses, "V5 lost one correct answer on a bound method. That blocked the update."],
+  ["Missed", n-v5-losses, "Both versions missed these cases."],
+] as const;
+
+function Evaluation() {
+  const [focus, choose] = useState<number|null>(null);
+  return <section className="evaluation" aria-label="V5 evaluation">
+    <div className="evalHead">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 18V9m6 9V4m6 14v-6m6 6V6"/></svg>Evaluation snapshot</h2>
+      <span>Qwen2.5 7B · Internal test</span>
+      <a href={study.url} target="_blank" rel="noreferrer">View report <LaunchIcon/></a>
+    </div>
+    <div className="evalBody">
+      <div className="acc">
+        <div><small>Original</small><strong>{accuracy(original)}</strong></div>
+        <span aria-hidden="true">→</span>
+        <div><small>Candidate V5</small><strong>{accuracy(v5)}</strong></div>
+      </div>
+      <div className="matrix">
+        <div className="pixels" aria-hidden="true">{outcomes.map(([label,count],i)=>
+          Array.from({length:count},(_,j)=><i className={"out"+i} key={label+j} data-dim={focus!==null && focus!==i}/>))}</div>
+        <div className="keys" role="group" aria-label="Highlight grouped outcomes">{outcomes.map(([label,count],i)=>
+          <button key={label} aria-pressed={focus===i} onClick={()=>choose(focus===i?null:i)}>
+            <i className={"out"+i}/>{count} {label.toLowerCase()}
+          </button>)}</div>
+      </div>
+      <div className="decision"><small>Decision</small><b><span aria-hidden="true">×</span> Update blocked</b></div>
+    </div>
+    <div className="explain" aria-live="polite">{focus===null ?
+      "V5 fixed 27 errors across 180 cases but lost one correct answer. DARWIN blocks any regression in this test." : outcomes[focus][2]}</div>
+  </section>;
+}
+
+function Hero() {
+  return <section id="overview" className="cover">
+    <div className="intro">
+      <Helix/>
+      <div className="pitch">
+        <small>Agent evolution lab</small>
+        <h1>Improve agents.<br/><span>Catch regressions.</span></h1>
+        <p>DARWIN tests changes to AI agents against the original and blocks updates that break working behavior.</p>
+        <div className="actions">
+          <a href="#/demo" className="watch">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg>
+            Watch demo <time dateTime="PT90S">90s</time>
           </a>
-        </div>
-        <Orbit hero />
-        <div className="revealScore" aria-hidden="true">
-          <small>Same score. Different risk.</small>
-          <div>
-            {demo.results.baseline.passed}/{demo.cases.length} <span>vs</span>{" "}
-            {demo.results.drops_veto.passed}/{demo.cases.length}
-          </div>
-          <small>Baseline &nbsp; / &nbsp; Drops Veto</small>
+          <a href="#problem">How it works <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
-  );
+    <Evaluation/>
+  </section>;
 }
 function Problem({ demo: d }: { demo: Demo }) {
   const [i, I] = useState(1),
@@ -184,10 +210,9 @@ function Problem({ demo: d }: { demo: Demo }) {
     <section className="block grid problem" id="problem">
       <div>
         <small>01 / Synthetic release policy</small>
-        <h2><Reveal lines={["A passing score can hide a dangerous change."]} /></h2>
+        <h2><Reveal lines={["Same score. Different risk."]} /></h2>
         <p>
-          Counting votes lets Ana approve a release twice. Counting people fixes
-          that. But what happens if the repair also skips a failed check?
+          A release needs two people to approve it and all checks to pass. See how a fix for duplicate votes can break the second rule.
         </p>
         <div className="stat" key={k}>
           {score.passed}
@@ -203,7 +228,7 @@ function Problem({ demo: d }: { demo: Demo }) {
         <div className="row tools">
           {policies.map((p, j) => (
             <button key={p} aria-pressed={i === j} onClick={() => I(j)}>
-              {title(p)}
+              {p === d.selected ? "Selected" : title(p)}
             </button>
           ))}
         </div>
@@ -228,7 +253,7 @@ function Problem({ demo: d }: { demo: Demo }) {
           }
         </p>
         <a className="link" href="#twin">
-          Change the evidence ↓
+          Try the Twin Test ↓
         </a>
       </div>
     </section>
@@ -245,19 +270,23 @@ export function Landing({
 }) {
   return (
     <>
+      <div className="front">
       <Navigation />
-      <Hero demo={demo} />
+      <Hero />
       <Problem demo={demo} />
       <section className="block dark" id="evolution">
         <Engine run={run} inspect={inspect} />
+        <details className="stageGuide">
+          <summary>Explore the seven stages in orbit</summary>
+          <div className="pin"><Orbit hero /></div>
+        </details>
       </section>
       <section className="block grid" id="twin">
         <div>
           <small>03 / Seven-case synthetic demo</small>
           <h2><Reveal lines={["The Twin Test"]} /></h2>
           <p>
-            One fact can change the right answer. Keep the original fixed and
-            choose a twin. Try a veto after removing the duplicate.
+            Change one fact and compare the decisions. Choose Veto to see what happens when two people approve a release but a check fails.
           </p>
         </div>
         <Twins demo={demo} />
@@ -265,7 +294,7 @@ export function Landing({
       <section className="block" id="laboratory">
         <small>04 / Recorded approvals search · {run.calls} calls</small>
         <div className="grid">
-          <h2><Reveal lines={["Genetic inheritance"]} /></h2>
+          <h2><Reveal lines={["Agent lineage"]} /></h2>
           <p>
             Each branch adds one rule. Select any version to see what it
             inherited, what it fixed and what it broke.
@@ -274,41 +303,32 @@ export function Landing({
         <Lineage run={run} select={inspect} />
       </section>
       <section id="extinction" className="dark block">
-        <small>05 / Extinction chamber</small>
+        <small>05 / Rejected versions</small>
         <h2>
-          <Reveal lines={["Not every improvement", "deserves to survive."]} />
+          <Reveal lines={["Why versions fail"]} />
         </h2>
         <Extinction run={run} inspect={inspect} />
       </section>
       <section id="research" className="block grid">
         <div>
-          <small>06 / Research</small>
-          <h2><Reveal lines={["What counts as proof?"]} /></h2>
-          <a className="solid" href="#/lab">
-            Launch lab ↗
+          <small>06 / Research · Qwen2.5 7B</small>
+          <h2><Reveal lines={["Earlier experiment", "V4 vs. original"]} /></h2>
+          <div className="comparison">
+            <div><small>Baseline</small><strong>36<em>/180</em></strong></div>
+            <div><small>V4</small><strong>54<em>/180</em></strong></div>
+            <div><small>Decision</small><strong className="bad">Rejected</strong></div>
+          </div>
+          <p>On a separate internal blind test of Python signatures, V4 fixed 20 errors but lost two correct answers. Both losses involved bound methods. The release rule allowed zero regressions.</p>
+          <a className="solid" href={blindReport} target="_blank" rel="noreferrer">
+            Read the V4 report ↗
           </a>
           <a className="link modelLink" href="#/lab/models">
-            Explore the Qwen study ↗
+            Earlier Qwen study ↗
           </a>
         </div>
         <Protocol />
       </section>
       <footer>
-        <div className="horizon">
-          <Orbit />
-          <div className="fringe" aria-hidden="true">
-            {Array.from({ length: 126 }, (_, i) => (
-              <span
-                key={i}
-                style={{
-                  height: 12 + Math.sin(i * 0.5) * 12 + ((i * 13) % 23) + "px",
-                }}
-              >
-                {"DARWIN"[i % 6]}
-              </span>
-            ))}
-          </div>
-        </div>
         <div className="foot">
           <div className="footlinks">
             <small>
@@ -322,12 +342,12 @@ export function Landing({
             <a href="#research">Evaluation protocol</a>
             <a href="#overview">Back to top ↑</a>
           </div>
-          <a className="word" href="#overview">
-            DARWIN
-            <Mark />
+          <a className="endBrand" href="#overview" aria-label="DARWIN home">
+            <Mark /> DARWIN
           </a>
         </div>
       </footer>
+      </div>
     </>
   );
 }
@@ -353,7 +373,7 @@ export function Protocol() {
         ],
         [
           "Limits",
-          "The public experiments change policy flags. Model runs shows a recorded six-strategy Qwen comparison. These are development exercises. Official Track 03 scores and hosted traces are unavailable.",
+          "The public experiments change policy flags. Model runs shows a recorded six-strategy Qwen comparison. These are development exercises. No official Track 03 score is available.",
         ],
       ].map(([h, p], i) => (
         <details key={h} open={i === 0}>
@@ -428,7 +448,7 @@ export function Tour({ demo: d }: { demo: Demo }) {
     T(t);
   }
   return (
-    <section className="tour">
+    <section className="tour front">
       <header className="row">
         <a className="brand" href="#overview" aria-label="Exit demo">
           <Mark /> DARWIN

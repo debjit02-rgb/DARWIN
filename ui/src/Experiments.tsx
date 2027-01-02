@@ -13,7 +13,7 @@ import {
   status,
   descriptions,
 } from "./model.ts";
-import { Orbit } from "./Orbit";
+
 export const decide = (b: boolean) => (b ? "Release" : "Hold");
 const explanations: Record<string, string> = {
   original: "Two distinct people approved and all checks passed.",
@@ -194,6 +194,11 @@ export function Engine({
       <div>
         <small>02 / Recorded search / {r.task}</small>
         <h2>Evolution engine</h2>
+        <label className="stepPicker">Replay step
+          <select value={step} onChange={(e) => go(Number(e.target.value))}>
+            {steps.map((s,i) => <option key={s} value={i}>{pad(i + 1)} / {s}</option>)}
+          </select>
+        </label>
         {steps.map((s, i) => (
           <button
             key={s}
@@ -208,14 +213,26 @@ export function Engine({
         ))}
       </div>
       <div className="screen">
-        <div className="scope">
-          <Orbit />
-          <b key={c.id}>{id(c.id)}</b>
+        <div className="caseSummary" key={c.id}>
+          <div className="row between">
+            <small>Development cases</small>
+            <small>Step {pad(step + 1)} / {pad(steps.length)}</small>
+          </div>
+          <div className="row between">
+            <b>{id(c.id)}</b>
+            <strong>{c.passed}<em> / {r.size}</em></strong>
+          </div>
+          <div className="caseStrip" aria-hidden="true">
+            {dev(r).map((e,i) => <span key={e.name} className={e.expected === c.answers[i] ? "pass" : "miss"} />)}
+          </div>
+          <div className="row between">
+            <small className="good">{c.passed} passed</small>
+            <small className="bad">{r.size - c.passed} failed</small>
+          </div>
         </div>
         <div aria-live="polite">
           <small>
-            G{c.flags.length} · {c.passed}/{r.size} passed · {c.blockers.length}{" "}
-            blockers
+            Generation {c.flags.length} · {c.blockers.length} critical losses
           </small>
           <p>{notes[step]}</p>
         </div>
@@ -278,6 +295,20 @@ export function Autopsy({
           {c.passed}/{r.size} ({delta(c.passed - ref.passed)} vs {id(ref.id)})
         </strong>
       </div>
+      {c.id === r.selected && (
+        <details className="heldOut">
+          <summary>Held-out cases · {r.reserved.baseline}/{r.reserved.size} → {r.reserved.selected}/{r.reserved.size}</summary>
+          <p>These cases were scored after selection. Each row compares the baseline with {id(c.id)}.</p>
+          {r.evidence.filter(e => e.reserved).map(e => (
+            <div className="line" key={e.name}>
+              <span>{e.name}</span>
+              <strong className={e.after === e.expected ? "good" : "bad"}>
+                {e.before === e.expected ? "Pass" : "Fail"} → {e.after === e.expected ? "Pass" : "Fail"}
+              </strong>
+            </div>
+          ))}
+        </details>
+      )}
       <div className="line">
         Complete families <strong>{c.families.join(", ") || "None"}</strong>
       </div>

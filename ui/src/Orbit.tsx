@@ -41,19 +41,11 @@ const stages = [
 ];
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 32 32" aria-hidden="true">
-      {[3, 6, 9, 12, 15].map((r, i) => (
-        <circle
-          key={i}
-          cx="16"
-          cy="16"
-          r={r}
-          stroke="currentColor"
-          strokeWidth={i === 0 ? 3 : 1.4}
-          fill="none"
-          strokeDasharray={i ? "1.4 1.8" : ""}
-        />
-      ))}
+    <svg className="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      <g transform="rotate(35 16 16)">
+        <path d="M7 2C7 15 25 17 25 30M25 2C25 15 7 17 7 30"/>
+        <path d="M8 5h16M8 27h16M11 10h10M11 22h10" strokeWidth="2"/>
+      </g>
     </svg>
   );
 }
@@ -335,7 +327,9 @@ export function Orbit({ hero = false }: { hero?: boolean }) {
               onClick={() => P(!paused)}
               aria-label={paused ? "Resume orbit" : "Pause orbit"}
             >
-              {paused ? "▷" : "Ⅱ"}
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d={paused ? "M3 1 15 8 3 15Z" : "M4 2h3v12H4zM9 2h3v12H9z"} />
+              </svg>
             </button>
             <button
               onClick={() => O(open < 0 ? 0 : -1)}
