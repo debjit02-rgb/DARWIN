@@ -589,6 +589,16 @@ details,
   border-radius: 0;
   padding: 16px 10px;
 }
+.runOrigin {
+  flex: none;
+  white-space: nowrap;
+}
+.openRecording {
+  display: block;
+  max-width: 100%;
+  margin-top: 12px;
+  white-space: normal;
+}
 .step span:last-child {
   margin-left: auto;
   flex: none;
