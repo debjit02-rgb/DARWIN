@@ -51,3 +51,9 @@ python -m tools.release_tasks > /tmp/darwin-new-public.json
 ```
 
 The verification workflow runs on main pushes or manual dispatch. Public Amplify and Vercel production use deploy/darwin-public per SPLIT-HOSTING.md. A branch push can trigger a Vercel preview. Render tracks main per the handoff, which previously recorded manual deployment. Current Render auto-deployment settings were not verified. Do not assume a main merge is deployment-safe.
+
+## Follow-up on the review branch
+
+The findings above refer to the original test revision. Commit c9798dc revalidates release evidence when reading or exporting a completed run. The original five failing subtests now pass locally. The revised suite passed 80 Django tests against disposable PostgreSQL and 31 CLI and public API checks. No production deployment was exercised.
+
+The separate runtime update preserves both previous locks, versions the new source list and binds the historical replay to its original lock. All 11 evaluation and 18 Track 03 integration tests passed locally. Replaying 216 archived observations reproduced 57 baseline, 139 candidate and 149 protected correct answers with six protected losses. This does not change the zero-loss verdict. Require independent integration checks and deployment review before merging.

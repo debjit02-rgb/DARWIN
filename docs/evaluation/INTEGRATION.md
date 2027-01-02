@@ -2,6 +2,8 @@
 
 The original study belongs to the source version in `evaluation/frozen.json`. Keep that file, the CSV and the independent report immutable. `evaluation/runtime.json` records the integrated source hashes separately, retaining the original study base, model, seeds, rules and policy ledger. Replaying the archive does not measure the updated optimizer.
 
+The active release runtime is pinned separately in `evaluation/runtime-release-v2.json`. Its source changes cover adaptive budgeting, worker history and release checks. Both earlier locks remain unchanged. `evaluation.paired_replay` checks the original report against its own `frozen.json` digest. Run `python -B -m evaluation.freeze` to verify the current development ledger without new calls. Do not overwrite a mismatched lock.
+
 Use Python 3.12 with the dependencies from evaluation/requirements.txt in the project root.
 
     python -B -m unittest discover -s evaluation
