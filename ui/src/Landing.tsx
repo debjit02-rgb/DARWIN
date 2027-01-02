@@ -33,6 +33,8 @@ const links = [
 const destination = [
   ...links,
   ["Home", "#overview"],
+  ["Judge Mode", "#/judge"],
+  ["Optimization efficiency", "#/lab/efficiency"],
   ["Open laboratory", "#/lab"],
   ["Run experiments", "#/lab/experiments"],
   ["Recorded Qwen", "#/lab/models"],
@@ -203,7 +205,7 @@ function Hero() {
               improvements that break previously working behaviour.
             </p>
             <div className="choices">
-              <Ticket href="#/lab">Open laboratory</Ticket>
+              <Ticket href="#/judge">Start Judge Mode</Ticket>
               <a
                 className="replayLink"
                 href="#/demo"

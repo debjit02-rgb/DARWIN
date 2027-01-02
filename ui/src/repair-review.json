@@ -1,0 +1,205 @@
+[
+  {
+    "seed": 23,
+    "enabled": false,
+    "calls": 44,
+    "input": 4657,
+    "output": 235,
+    "seconds": 25.808,
+    "scores": [
+      3,
+      4,
+      5
+    ],
+    "selected": 2,
+    "fixes": [
+      "quote_dock",
+      "stamp_manifest"
+    ],
+    "losses": [],
+    "reserved": [
+      0,
+      1
+    ],
+    "reserved_losses": [],
+    "effective": 0,
+    "action": "rollback",
+    "reasons": [
+      "Unresolved stress cases",
+      "Gain depends on one family or is absent"
+    ],
+    "attempts": [],
+    "deferred": null,
+    "gains": [
+      [],
+      [
+        "quote_dock"
+      ],
+      [
+        "quote_dock",
+        "stamp_manifest"
+      ]
+    ],
+    "regressions": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "seed": 23,
+    "enabled": true,
+    "calls": 44,
+    "input": 4657,
+    "output": 235,
+    "seconds": 19.3883,
+    "scores": [
+      3,
+      4,
+      5
+    ],
+    "selected": 2,
+    "fixes": [
+      "quote_dock",
+      "stamp_manifest"
+    ],
+    "losses": [],
+    "reserved": [
+      0,
+      1
+    ],
+    "reserved_losses": [],
+    "effective": 0,
+    "action": "rollback",
+    "reasons": [
+      "Unresolved stress cases",
+      "Gain depends on one family or is absent"
+    ],
+    "attempts": [],
+    "deferred": null,
+    "gains": [
+      [],
+      [
+        "quote_dock"
+      ],
+      [
+        "quote_dock",
+        "stamp_manifest"
+      ]
+    ],
+    "regressions": [
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "seed": 41,
+    "enabled": true,
+    "calls": 44,
+    "input": 4528,
+    "output": 275,
+    "seconds": 23.3644,
+    "scores": [
+      3,
+      0,
+      2
+    ],
+    "selected": 0,
+    "fixes": [],
+    "losses": [],
+    "reserved": [
+      0,
+      0
+    ],
+    "reserved_losses": [],
+    "effective": 0,
+    "action": "retain",
+    "reasons": [
+      "Original policy retained",
+      "Unresolved stress cases",
+      "Gain depends on one family or is absent"
+    ],
+    "attempts": [
+      {
+        "attempt": 2,
+        "parent": 0,
+        "lost": [
+          "forecast_fog",
+          "map_gust",
+          "weigh_crate"
+        ],
+        "gains": [],
+        "rejected": {
+          "guidance": "For bound methods, include 'self' if not receiver. For functions, list positional and keyword arguments in order. Omit default values. Include 'self' only for unbound methods.",
+          "verify": false
+        },
+        "candidate": 2,
+        "outcome": "rejected"
+      }
+    ],
+    "deferred": null,
+    "gains": [
+      [],
+      [],
+      []
+    ],
+    "regressions": [
+      [],
+      [
+        "forecast_fog",
+        "map_gust",
+        "weigh_crate"
+      ],
+      [
+        "weigh_crate"
+      ]
+    ]
+  },
+  {
+    "seed": 41,
+    "enabled": false,
+    "calls": 44,
+    "input": 4422,
+    "output": 256,
+    "seconds": 22.2622,
+    "scores": [
+      3,
+      0,
+      2
+    ],
+    "selected": 0,
+    "fixes": [],
+    "losses": [],
+    "reserved": [
+      0,
+      0
+    ],
+    "reserved_losses": [],
+    "effective": 0,
+    "action": "retain",
+    "reasons": [
+      "Original policy retained",
+      "Unresolved stress cases",
+      "Gain depends on one family or is absent"
+    ],
+    "attempts": [],
+    "deferred": null,
+    "gains": [
+      [],
+      [],
+      []
+    ],
+    "regressions": [
+      [],
+      [
+        "forecast_fog",
+        "map_gust",
+        "weigh_crate"
+      ],
+      [
+        "weigh_crate"
+      ]
+    ]
+  }
+]

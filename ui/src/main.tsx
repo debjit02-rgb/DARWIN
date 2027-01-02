@@ -18,6 +18,8 @@ import { Lineage, Extinction } from "./Lineage";
 import { Genome, Summary, Ledger, Memory, Winner } from "./Analysis";
 import { Landing, Tour, Docs } from "./Landing";
 import "./style.css";
+import { Judge, Efficiency } from "./Judge";
+import "./judge.css";
 
 const { runs, demo } = JSON.parse(
   document.getElementById("recordings")!.textContent!,
@@ -43,7 +45,14 @@ const pages: Record<string, string> = {
   regressions: "Regression ledger",
   memory: "Failure memory",
   champion: "Champion",
-  settings: "Settings",
+  settings: "Developer settings",
+  efficiency: "Optimization efficiency",
+};
+const groups = {
+  Overview: ["overview", "champion", "settings"],
+  Experiments: ["experiments", "genome", "evolution", "twin-test"],
+  Analysis: ["lineage", "extinction", "autopsy", "regressions", "memory"],
+  "Research & Evidence": ["models", "efficiency"],
 };
 const entries = Object.entries(pages);
 function Dialog({
@@ -303,6 +312,7 @@ function Lab({
     </a>
   ));
   const twin = page === "twin-test";
+  const research = page === "models" || page === "efficiency";
   return (
     <div
       className={
@@ -314,7 +324,14 @@ function Lab({
           <Mark />
           <b>DARWIN</b>
         </a>
-        <nav aria-label="Laboratory">{nav}</nav>
+        <nav aria-label="Laboratory">
+          <a href="#/judge" aria-label="Judge Mode"><span>▶</span><b>Judge Mode</b></a>
+          {Object.entries(groups).map(([group, ids]) => (
+            <section key={group}><small>{group}</small>
+              {ids.map(id => nav[entries.findIndex(([key]) => key === id)])}
+            </section>
+          ))}
+        </nav>
         <button
           className="collapse"
           onClick={() => C(!collapse)}
@@ -333,10 +350,10 @@ function Lab({
             Menu {menu ? "−" : "+"}
           </button>
           <a href="#/lab/experiments">
-            {page === "models" ? "Experiments" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
+            {research ? "Experiments" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
           </a>
           <small>
-            {page === "models" ? "Python signatures" : busy
+            {research ? "Python signatures" : busy
               ? hosted
                 ? `Running on ${liveLabel}`
                 : "Running locally"
@@ -368,6 +385,7 @@ function Lab({
               <Activity r={r} log={logs[index] ?? []} />
             </>
           )}
+          {page === "efficiency" && <Efficiency />}
           {page === "models" && <ModelRuns hosted={hosted} amplify={amplify}/>}
           {page === "experiments" && (
             <Setup
@@ -449,6 +467,7 @@ function Lab({
               <button onClick={() => C(!collapse)}>
                 Toggle desktop sidebar
               </button>
+              {amplify && <p><a className="link" href="https://darwin-agent-lab.onrender.com/#/lab/models" target="_blank" rel="noopener noreferrer">Private workspace on Render ↗</a></p>}
               <p>Suite identifier</p>
               <pre>{r.suite_hash}</pre>
               <p>
@@ -524,7 +543,7 @@ function App() {
       "DARWIN / " +
       (lab
         ? pages[page] || "Lab"
-        : hash === "#/demo"
+        : hash === "#/judge" ? "Judge Mode" : hash === "#/demo"
           ? "Synthetic replay"
           : "Agent evolution system");
     if (hash.startsWith("#/")) window.scrollTo({ top: 0, behavior: "instant" });
@@ -551,7 +570,7 @@ function App() {
           }}
           inspect={(c) => D({ run: history[index], c })}
         />
-      ) : hash === "#/demo" ? (
+      ) : hash === "#/judge" ? <Judge /> : hash === "#/demo" ? (
         <Tour demo={demo} />
       ) : ["#/documentation", "#/methodology"].includes(hash) ? (
         <Docs method={hash === "#/methodology"} />

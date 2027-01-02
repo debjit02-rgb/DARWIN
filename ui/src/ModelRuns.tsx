@@ -142,10 +142,7 @@ export function ModelRuns({ hosted, amplify = false }: { hosted: boolean; amplif
           Connected · PostgreSQL / {health.cloud ? "Hosted" : "Local"}
         </small>
       )}
-      {amplify ? (
-        <a className="link" href="https://darwin-agent-lab.onrender.com/#/lab/models"
-           target="_blank" rel="noopener noreferrer">Private workspace on Render ↗</a>
-      ) : !health ? (
+      {amplify ? null : !health ? (
         <details className="access">
           <summary>
             {hosted ? "Private workspace access" : "Connect a local workspace"}
