@@ -45,7 +45,7 @@ def process_one():
             from evolve import fi_equal
             kwargs["equal"] = fi_equal
         result = run_audit(cases, chat, pairs=run.config.get("pairs", 0), rounds=run.config["rounds"],
-                          budget=run.config["budget"], emit=emit, **kwargs)
+                          budget=run.config["budget"], adaptive=run.config.get("adaptive", False), emit=emit, **kwargs)
         result["tokens"] = chat.tokens
         with transaction.atomic():
             if Run.objects.select_for_update().get(pk=run.pk).status == "running":
