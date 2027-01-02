@@ -11,7 +11,9 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 from .models import Run
 from .provider import available, MODELS
-from .bundle import archive, blockers, manifest
+from .bundle import archive, manifest
+from .engine import Policy
+from .export_review import review
 from .models import CaseHistory
 from .metrics import run_metrics
 
@@ -23,7 +25,7 @@ def view(run, full=False):
     if full:
         row["result"] = run.result
         row["metrics"] = run_metrics(run.result) if run.status == "completed" else None
-        row["export_blockers"] = blockers(run.result) if run.result else []
+        row["export_blockers"] = run.result["release"]["reasons"] if run.status == "completed" else []
     return row
 
 
@@ -99,20 +101,24 @@ def detail(request, pk, export=False):
     if run.status == "completed":
         if not isinstance(run.result, dict) or not run.result:
             return JsonResponse({"error": "Missing run evidence"}, status=409)
-        from .release import decide
-        run.result["release"] = decide(run.result)
+        if not isinstance(run.config, dict) or not isinstance(run.config.get("model"), str):
+            return JsonResponse({"error": "Missing run configuration"}, status=409)
+        run.result["release"] = review(run.result, run.config)
     if not export:
         return JsonResponse(view(run, True))
     if run.status != "completed":
         return JsonResponse({"error": "Run is not complete"}, status=409)
     if export == "agent":
-        reasons = blockers(run.result)
+        reasons = run.result["release"]["reasons"]
         if reasons:
             return JsonResponse({"error": "Release checks failed", "reasons": reasons}, status=409)
         response = HttpResponse(archive(run), content_type="application/zip")
         response["Content-Disposition"] = f'attachment; filename="agent-{pk}.zip"'
         return response
-    response = JsonResponse(manifest(run))
+    payload = manifest(run)
+    if run.result["release"]["action"] == "rollback":
+        payload.update(policy=vars(Policy()), system=Policy().instructions(), release_action="rollback")
+    response = JsonResponse(payload)
     response["Content-Disposition"] = f'attachment; filename="policy-{pk}.json"'
     return response
 
