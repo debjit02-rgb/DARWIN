@@ -55,7 +55,9 @@ def runs(request):
         data = json.loads(request.body)
         if type(data) is not dict or set(data) - {"model", "rounds", "budget", "scorer", "pairs", "adaptive", "repair"}:
             raise ValueError
-        if any(type(data.get(k, False)) is not bool for k in ("adaptive", "repair")):
+        if type(data.get("adaptive", False)) is not bool:
+            raise ValueError
+        if type(data.get("repair", False)) is not bool and data["repair"] != "targeted":
             raise ValueError
         config = {"model": MODELS[0], "rounds": 3, "budget": 96, "scorer": "exact", "pairs": 0, **data}
         if settings.PUBLIC:
