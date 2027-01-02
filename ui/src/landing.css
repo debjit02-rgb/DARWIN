@@ -551,7 +551,21 @@ a:is(:hover, :focus-visible) .roll > span {
   border: 1px solid #fff3;
   box-shadow: 0 0 0 6px #10101088;
   font: var(--unit)/1.6 var(--mono);
-  animation: arrivePlate 0.32s var(--roll);
+  grid-area: 1 / 1;
+  transition: transform 0.56s cubic-bezier(0.22, 0.65, 0.28, 1);
+}
+.plate > div[aria-hidden="true"] {
+  display: none;
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+}
+.plate > div[aria-hidden="true"][data-side="above"] {
+  transform: translateY(-18px) scale(0.985);
+}
+@starting-style {
+  .plate > div[aria-hidden="false"] {
+    transform: translateY(calc(18px * var(--direction, 1))) scale(0.985);
+  }
 }
 .plate small {
   font-size: 0.87em;

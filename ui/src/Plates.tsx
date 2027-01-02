@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useLayoutEffect } from "react";
 import { type Run, pad, id, lineage } from "./model";
 import data from "./study.json";
 
@@ -107,6 +107,12 @@ export function Art({
   compact?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const target = useRef(index);
+  const refresh = useRef<() => void>(undefined);
+  useLayoutEffect(() => {
+    target.current = index;
+    refresh.current?.();
+  }, [index]);
   useEffect(() => {
     const el = ref.current!,
       ctx = el.getContext("2d")!;
@@ -119,6 +125,12 @@ export function Art({
     const cols = compact ? 86 : 90,
       rows = compact ? 28 : 54,
       depth = new Float32Array(cols * rows);
+    // Keep the same particles and camera across steps. Even a reversal starts
+    // from the last painted coordinates, never from an unseen destination.
+    const points = compact ? null : new Float32Array(6500 * 3);
+    const origin = points?.slice();
+    let shape = -1,
+      changed = -Infinity;
     const chars = ".·:i1+%#@DARWIN";
     // Rasterize each brightness level once instead of shaping thousands of letters per frame.
     const glyphs = document.createElement("canvas");
@@ -135,28 +147,48 @@ export function Art({
       frame = 0;
       if (!active || document.hidden) return;
       if (!mq.matches) frame = requestAnimationFrame(paint);
-      if (now - last < 1000 / (compact ? 16 : 30) && !mq.matches) return;
+      const elapsed = now - last;
+      if (compact && elapsed < 1000 / 16 && !mq.matches) return;
+      if (shape !== target.current) {
+        if (points && shape !== -1) {
+          origin!.set(points);
+          changed = now;
+        }
+        shape = target.current;
+      }
+      const p = mq.matches ? 1 : Math.min(1, (now - changed) / 680);
+      const mix = p * p * (3 - 2 * p);
       last = now;
-      angle += (aim - angle) * 0.14;
+      angle +=
+        (aim - angle) *
+        (compact ? 0.14 : 1 - Math.exp(-Math.min(elapsed, 50) / 180));
       const t = mq.matches ? 0 : now * 0.00055,
         rot = 0.48 * sin(t) + angle;
+      const c = cos(rot),
+        s = sin(rot);
       depth.fill(-3);
       for (let i = 0; i < 6500; i++) {
-        const [x, y, z] = surface(
-          index,
+        let [x, y, z] = surface(
+          shape,
           (i % 100) / 100,
           Math.floor(i / 100) / 64,
           t,
         );
-        const X = Math.round(
-            (0.5 + 0.38 * (x * cos(rot) - z * sin(rot))) * cols,
-          ),
+        if (points && origin) {
+          const j = i * 3;
+          if (mix < 1) {
+            x = origin[j] + (x - origin[j]) * mix;
+            y = origin[j + 1] + (y - origin[j + 1]) * mix;
+            z = origin[j + 2] + (z - origin[j + 2]) * mix;
+          }
+          points[j] = x;
+          points[j + 1] = y;
+          points[j + 2] = z;
+        }
+        const X = Math.round((0.5 + 0.38 * (x * c - z * s)) * cols),
           Y = Math.round(rows * (0.5 + 0.39 * y + 0.065 * z));
         if (X >= 0 && X < cols && Y >= 0 && Y < rows)
-          depth[X + Y * cols] = Math.max(
-            depth[X + Y * cols],
-            z * cos(rot) + x * sin(rot),
-          );
+          depth[X + Y * cols] = Math.max(depth[X + Y * cols], z * c + x * s);
       }
       ctx.clearRect(0, 0, el.width, el.height);
 
@@ -192,18 +224,22 @@ export function Art({
       active = entry.isIntersecting;
       start();
     });
+    refresh.current = () => {
+      if (mq.matches) start();
+    };
     io.observe(el);
     document.addEventListener("visibilitychange", start);
     mq.addEventListener("change", start);
     el.addEventListener("pointermove", move);
     return () => {
+      refresh.current = undefined;
       io.disconnect();
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", start);
       mq.removeEventListener("change", start);
       el.removeEventListener("pointermove", move);
     };
-  }, [index, compact]);
+  }, [compact]);
   return (
     <canvas
       ref={ref}
@@ -402,6 +438,33 @@ function usePosition(count: number, sticky: boolean) {
 }
 export function Features({ run }: { run: Run }) {
   const { root, index } = usePosition(10, false);
+  const plate = useRef<HTMLDivElement>(null);
+  const weights = useRef(labels.map((_, i) => Number(i === 0)));
+  useLayoutEffect(() => {
+    // Resume from the last painted blend even when scrolling reverses mid-fade.
+    const cards = plate.current!.querySelectorAll<HTMLElement>(":scope > div");
+    const from = weights.current.slice();
+    const snap =
+      from[index] === 1 ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = from.some((w) => w > 0 && w < 1) ? 280 : 440;
+    const start = performance.now();
+    let frame = 0;
+    function blend(now: number) {
+      const t = snap ? 1 : Math.min(1, Math.max(0, (now - start) / duration));
+      const progress = t * t * (3 - 2 * t);
+      cards.forEach((card, i) => {
+        if (!from[i] && i !== index && !card.style.display) return;
+        const weight = from[i] * (1 - progress) + (i === index ? progress : 0);
+        weights.current[i] = weight;
+        card.style.opacity = String(weight);
+        card.style.display = weight || i === index ? "block" : "none";
+      });
+      if (t < 1) frame = requestAnimationFrame(blend);
+    }
+    blend(start);
+    return () => cancelAnimationFrame(frame);
+  }, [index]);
   return (
     <section id="engine" className="coal features" ref={root}>
       <div>
@@ -424,14 +487,20 @@ export function Features({ run }: { run: Run }) {
           </article>
         ))}
       </div>
-      <div className="plate">
+      <div className="plate" ref={plate}>
         <Art index={index} />
-        <div key={index}>
-          <small>
-            0{pad(index + 1)} / {labels[index]}
-          </small>
-          <Diagram n={index} run={run} />
-        </div>
+        {labels.map((label, n) => (
+          <div
+            key={label}
+            aria-hidden={n !== index}
+            data-side={n < index ? "above" : "below"}
+          >
+            <small>
+              0{pad(n + 1)} / {label}
+            </small>
+            <Diagram n={n} run={run} />
+          </div>
+        ))}
       </div>
     </section>
   );
