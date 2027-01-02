@@ -52,3 +52,26 @@ class PublicAPITests(SimpleTestCase):
             self.assertEqual(self.post(**bad).status_code, 400)
         with patch.dict(os.environ, DARWIN_UI_ORIGIN=""):
             self.assertEqual(self.post().status_code, 403)
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"], ROOT_URLCONF="backend.public_urls")
+class PublicEvidenceTests(SimpleTestCase):
+    @patch.dict(os.environ, DARWIN_UI_ORIGIN="https://demo.amplify.app")
+    def test_read_only(self):
+        path = "/evidence/v1"
+        for kwargs in ({}, {"HTTP_ORIGIN":"https://other.amplify.app"}):
+            response = Client().get(path, **kwargs)
+            self.assertEqual(response.status_code,403)
+            self.assertNotIn("Access-Control-Allow-Origin",response)
+        client = Client(HTTP_ORIGIN="https://demo.amplify.app")
+        self.assertEqual(client.post(path).status_code,405)
+        self.assertEqual(client.head(path).content,b"")
+        response = client.get(path)
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response["Access-Control-Allow-Origin"],"https://demo.amplify.app")
+        self.assertFalse(response.cookies)
+        self.assertIn("Origin",response["Vary"])
+        self.assertEqual(response.json()["version"],1)
+        self.assertEqual(response.json()["mode"],"recorded")
+        for field in ("question","answer","actual","raw","prompt","system","case","secret","api_key"):
+            self.assertNotIn(('"'+field+'":').encode(),response.content)

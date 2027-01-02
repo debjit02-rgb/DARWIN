@@ -1,0 +1,10 @@
+{
+  "official": false,
+  "service": "Future AGI native equals API",
+  "scope": "Two public synthetic integration controls only. No blind evaluation scores.",
+  "method": "SDK evaluate with trace_eval disabled and case_sensitive true. Read each ID back using GET new-eval and verified fixture, name and decision.",
+  "results": [
+    {"eval_id":"47c9703c-5ae1-4d30-bbd2-0b176210ecc3","value":"Passed","status":"completed","reason":"Text exactly matches expected"},
+    {"eval_id":"91063634-815a-4fde-8632-a6f7d4765f65","value":"Failed","status":"failed","reason":"Output does not exactly match expected"}
+  ]
+}

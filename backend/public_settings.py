@@ -1,4 +1,4 @@
-"""Only the two public, stateless endpoints run on Vercel."""
+"""Only the public, stateless endpoints run on Vercel."""
 import os
 import secrets
 

@@ -13,6 +13,7 @@ from .models import Run
 from .provider import available, MODELS
 from .bundle import archive, blockers, manifest
 from .models import CaseHistory
+from .metrics import run_metrics
 
 
 def view(run, full=False):
@@ -21,6 +22,7 @@ def view(run, full=False):
                error=run.error or None)
     if full:
         row["result"] = run.result
+        row["metrics"] = run_metrics(run.result) if run.status == "completed" else None
         row["export_blockers"] = blockers(run.result) if run.result else []
     return row
 
