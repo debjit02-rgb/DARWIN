@@ -104,10 +104,16 @@ function Setup({
   const [task, T] = useState<Task>(r.task),
     [budget, B] = useState(r.budget),
     [fi, F] = useState(false);
+  const replay = runs.findIndex((a) => a.task === task && a.budget === budget);
+  function openRecording() {
+    if (replay < 0) return;
+    setError("");
+    pick(replay);
+  }
   async function submit() {
     setError("");
     if (!online) {
-      pick(history.findIndex((a) => a.task === task && a.budget === budget));
+      openRecording();
       return;
     }
     setBusy(true);
@@ -115,7 +121,9 @@ function Setup({
       add(await api(task, budget, fi));
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : "Could not reach the workbench.",
+        e instanceof Error && !(e instanceof TypeError)
+          ? e.message
+          : "Couldn’t reach the lab. Check your connection or open the saved run.",
       );
     } finally {
       setBusy(false);
@@ -125,12 +133,13 @@ function Setup({
     <>
       <p>
         {hosted
-          ? `Run the built-in experiments on ${liveLabel}. Exact match uses no external model or API key.`
+          ? `These deterministic experiments run on ${liveLabel} without a model or API key. See Model runs for recorded Qwen results.`
           : online
             ? "Runs use the bundled deterministic adapters. No hosted calls."
             : "Offline edition. Choose a recorded run or start python3 workbench.py for fresh evaluations."}
       </p>
       <form
+        onChange={() => setError("")}
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
@@ -173,7 +182,13 @@ function Setup({
       </form>
       {error && (
         <p role="alert" className="bad">
-          {error} Try Exact match or open a recording below.
+          {error}
+          {fi && " You can also retry with Exact match."}
+          {replay >= 0 && (
+            <button className="solid openRecording" type="button" onClick={openRecording}>
+              Open recording · {tasks[task]} / {budget}
+            </button>
+          )}
         </p>
       )}
       <h3>Run history</h3>
@@ -186,9 +201,9 @@ function Setup({
           className="step"
           key={i}
           aria-pressed={i === index}
-          onClick={() => pick(i)}
+          onClick={() => { setError(""); pick(i); }}
         >
-          <span>{i < runs.length ? "Replay" : liveLabel}</span>
+          <span className="runOrigin">{i < runs.length ? "Replay" : liveLabel}</span>
           {tasks[a.task]} / {a.budget} · {a.scorer} ·{" "}
           {new Date(a.started).toLocaleTimeString()}
           <span>{id(a.selected)} ↗</span>
@@ -318,7 +333,7 @@ function Lab({
             Menu {menu ? "−" : "+"}
           </button>
           <a href="#/lab/experiments">
-            {page === "models" ? "Model workspace" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
+            {page === "models" ? "Experiments" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
           </a>
           <small>
             {page === "models" ? "Python signatures" : busy
@@ -348,6 +363,7 @@ function Lab({
           </div>
           {page === "overview" && (
             <>
+              <p>Deterministic experiment · Internal demo. For recorded Qwen scores, open <a href="#/lab/models">Model runs ↗</a>.</p>
               <Summary {...props} />
               <Activity r={r} log={logs[index] ?? []} />
             </>

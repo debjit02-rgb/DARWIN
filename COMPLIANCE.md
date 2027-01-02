@@ -1,11 +1,11 @@
-# Future AGI Hacks readiness · December 31, 2026
+# Future AGI Hacks readiness · January 2, 2027
 
 Reviewed the [event page](https://spaces.geekroom.co.in/hackathons/future-agi-hacks), [participant guide](https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf) pp. 4–9, registered Spaces dashboard, announcements, submission form, [Evals](https://docs.futureagi.com/docs/agent-learning-kit/evals/) and [traceAI](https://github.com/future-agi/traceAI). The guide links to Evals for Track 03. Its [Omega](https://github.com/future-agi/omega) coding task and release gate examples are problem-statement examples. Neither was identified as the required reference agent.
 
 | Requirement or check | Evidence and remaining action | State |
 |---|---|---|
 | Team of 1–4, register by Dec 31 | Existing registered dashboard reviewed | Registered |
-| Submit by Jan 7, 2027 at 11:59 PM IST | Submission is reserved for owner approval | Pending |
+| Recheck the [submission form](https://spaces.geekroom.co.in/dashboard/future-agi-hacks?tab=submissions) before delivery | Submission is reserved for owner approval | Pending |
 | Declare one problem and one track | PS02 Engineering at enterprise scale and Track 03 Beat Our Agent | Prepared |
 | PS02 engineering work on a real codebase | Inspects DARWIN and standard library functions, blocks unsafe agent export. No end-to-end pull request or repository merge protection | Partial |
 | Start from organizer agent | Access to the reference version and its instructions is missing | Blocked |
@@ -19,7 +19,7 @@ Reviewed the [event page](https://spaces.geekroom.co.in/hackathons/future-agi-ha
 | Disclose work before Dec 15 | Owner confirmed no prior DARWIN work | Confirmed |
 | Live and presentation links | Live demo available. Form lists presentation as optional | Partial |
 | Real value, works live, hallucination handling, agent design | Four equal 25% rubric categories. Show real failure, public run, release veto and search trace | Evidence prepared, no self-awarded score |
-| Potential +10 for Future AGI traces and evals | Local inference and replay traces plus evaluator evidence only. Still need suitable trace and evaluation screenshots and an on-screen walkthrough | Unclaimed |
+| Potential +10 for Future AGI traces and evals | Hosted aggregate tracing and [native Equals sanity checks](https://github.com/debjit02-rgb/DARWIN/blob/7d0da3459508b294399180fd1658c470dd2a31c8/research/v3/native.json) were reported separately from the local study. Still need suitable trace and evaluation screenshots and an on-screen walkthrough | Unclaimed |
 
 ## Integration boundary
 
@@ -29,6 +29,6 @@ For hosted evidence, open [Future AGI Keys](https://app.futureagi.com/dashboard/
 
 ## Recheck and disclosure
 
-Debjit Modak confirmed that no DARWIN code, assets or experiments predate December 15, 2026. The event page still gives January 7, 2027 at 11:59 PM IST. The guide lists the four 25% criteria and potential ten-point bonus. The [December 28 qualification document](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit) linked by the registered dashboard describes itself as a draft. It names Future AGI evals but supplies no direct starter or practice download. The reviewed organizer emails had no matching kit. Ask the dashboard participants group for the starter revision, practice tests, evaluation command, permitted modifications and resource limits. Do not treat Omega, this repository or a guessed interface as the organizer baseline.
+Debjit Modak confirmed that no DARWIN code, assets or experiments predate December 15, 2026. The dashboard showed January 15, 2027 at 11:59 PM IST. Keep January 7 as an internal target given the earlier conflicting guidance. The guide lists the four 25% criteria and potential ten-point bonus. The [December 28 qualification document](https://docs.google.com/document/d/138zTq7Bk5HLe766m_JxdIRBIDW2GanSysDEPQUwgbbc/edit) linked by the registered dashboard describes itself as a draft. It names Future AGI evals but supplies no direct starter or practice download. The reviewed organizer emails had no matching kit. Follow the [existing Discord thread](https://discord.com/channels/1445854954798448714/1581749369718186027/1588492911623016554) for the starter revision, practice tests, evaluation command, permitted modifications and resource limits. Do not treat Omega, this repository or a guessed interface as the organizer baseline.
 
 The project now scans actual direct callers under a proposed interface change. This is static analysis of selected Python files. It does not implement general repository-wide symbol resolution or enforce a merge policy. The contract tool remains separate from the competition agent. Use backend.intake only as a provenance preflight. No official benchmark result or prize entitlement is asserted.

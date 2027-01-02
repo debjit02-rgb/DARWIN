@@ -1,5 +1,7 @@
 # DARWIN · demonstration and submission draft
 
+[Open the recorded Qwen study](https://darwin-agent-lab.amplify.app/#/lab/models) or [run a public experiment](https://darwin-agent-lab.amplify.app/#/lab/experiments). Both are key-free. The live tasks use deterministic scoring. The Qwen results are recordings. If the API fails, use the recordings and disclose the interruption.
+
 ## Project description
 
 Engineering teams need to know whether an updated agent will break existing workflows. DARWIN inspects real Python interfaces, measures a model's current mistakes and searches for better instructions and output settings. It tests small changes to the input, tracks regressions and checks separate function families before recommending a release. Our internal Qwen experiment gained nine correct development answers and three reserved answers. DARWIN withheld the candidate because it broke a working case and missed a required keyword. Judges can inspect the evidence without a private key and run a separate deterministic experiment live.
