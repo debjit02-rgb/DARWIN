@@ -22,6 +22,8 @@ def blockers(result):
         reasons.append("Original policy retained")
     if selected["losses"]:
         reasons.append("Development regressions")
+    if selected.get("parent_losses"):
+        reasons.append("Incumbent regressions")
     if result["reserved"]["losses"]:
         reasons.append("Reserved regressions")
     stress = result.get("stress", {})

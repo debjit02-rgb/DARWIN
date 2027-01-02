@@ -69,3 +69,25 @@ and the four inputs only. It cannot verify permission or authenticity.
 For compatible paired results, add the confirmed allowed list and the four
 configuration and result entries required by backend/intake.py, then run
 `python3 -B -m backend.intake "$KIT"`. Preserve native scores separately.
+
+## Automated comparison after scoring
+
+From the repository root, use Python 3.12. Keep the directory and output private.
+Set KIT to the folder above and PIN to the fingerprint saved before running.
+Only use normalized boolean outcomes when they preserve the native meaning.
+Preserve original scores and logs separately.
+
+    python3 -B -m unittest discover -s integration/track03
+    python3 -B -m tools.compare_runs "$KIT" --expect "$PIN"
+
+The command uses the existing local manifest contract. It compares by case ID
+and checks family and critical labels. It emits aggregate counts, hashes and
+a decision. Exit 0 means a positive gain with zero losses is ready for human
+review. Exit 1 blocks a regression or lack of improvement. Exit 2 means input
+validation failed. No exit status triggers export, promotion or submission.
+
+A pin detects changes to the four original inputs. It cannot confirm that the
+scorer was actually run, the complete case set was provided, or the proposed
+change was allowed by the organizers. Check the allowed list against published
+rules, capture identical budgets and model settings, and compare the case
+roster against the actual kit. Never tune against hidden outcomes.

@@ -16,20 +16,46 @@ A plausible answer can omit a required parameter. DARWIN compares each predictio
 
 Would you ship an AI update that fixed ten mistakes but broke a working caller? We faced that choice in DARWIN. Our agent had to read Python signatures and say which parameters were required. A stronger prompt and structured output took it from six to fifteen correct answers out of eighteen. Then we added one mandatory keyword. The answer stayed exactly the same. DARWIN caught that failure, identified a separate regression, and blocked release. You can open the evidence, see what each policy answered, and remove either change to check how much it helped. We used Future AGI’s local evaluator to check the responses and retained the failed experiments too. These are internal measurements. What we want developers to take away is a practical question they can answer before a release. Which working behavior would this update put at risk?
 
-## Demo script · target 2 minutes 45 seconds
+## Demo script · 2 minutes 40 seconds
 
-| Time | Screen and action | Narration |
+Use public screens only. Open the [Qwen recording](https://darwin-agent-lab.amplify.app/#/lab/models),
+[local replay evidence](evidence/release-replay.json) and [live experiment](https://darwin-agent-lab.amplify.app/#/lab/experiments)
+in separate tabs. Leave time for judges to read the case details.
+
+| Time | Show | Say |
 |---|---|---|
-| 0–15 s | Open Model runs with the failed twin visible | “Our coding agent improved its score by fifty percentage points. Here is why we refused to ship it.” |
-| 15–35 s | Select the required twin and compare both signatures | “Originally the caller supplied a policy. This small edit makes revision mandatory too. The agent still reports only policy. A caller following that advice would fail.” |
-| 35–55 s | Switch to Development and select statistics/quantiles | “We repaired ten cases but broke one that used to work. An average hides that loss. This view preserves the exact expected and actual answers.” |
-| 55–75 s | Open mutation history, then Which change helped | “DARWIN tried structured names and a rule for defaults. Remove either one and we drop from fifteen to eleven passes. That gives us a clue about the interaction.” |
-| 75–95 s | Show Reserved, then six strategies | “The original solved none of seven reserved cases. Our candidate solved three. Memory did not improve the score here. Removing twins hid the failing probe.” |
-| 95–115 s | Open Evaluation record and the evidence archive | “Future AGI Equals checked 1,017 captured responses. This local replay trace records decisions and checks. Our pilot failed, so we added a structured response option and tested again.” |
-| 115–140 s | Open Experiments, run synthetic approvals, inspect lineage | “This second experiment runs live without a model key. It demonstrates ancestry and release decisions on controlled inputs. It is separate from the recorded language model results.” |
-| 140–165 s | Return to Model runs, save the study | “The runnable agent stays blocked. You can inspect the cases, repeat the analysis and challenge our decision. These are our own engineering benchmarks.” |
+| 0–15 s | Release blocked on the recorded Qwen comparison | “Would you ship a coding agent that went from six correct answers to fifteen out of eighteen? We blocked it. Let me show you the call that would break.” |
+| 15–38 s | Required keyword twin, both signatures side by side | “The original call needs a policy. Now we make revision mandatory too. The agent still says policy alone is enough. If you follow that advice, Python rejects the call. DARWIN changes one thing at a time to expose failures like this.” |
+| 38–60 s | Development, statistics/quantiles, then the proposed change | “This is a separate failure. The original agent got this case right. The new one broke it. Ten repairs and one loss gave us nine extra passes. Counting only the total would hide the damage.” |
+| 60–82 s | Expand Which change helped, then Reserved | “We changed the instructions for defaults and asked for structured names. Removing either change drops the development score to eleven. On seven reserved cases we go from zero to three. Four still fail.” |
+| 82–105 s | Local replay JSON, seed 11 and the twin totals | “We ran Future AGI Equals locally on the stored answers from three seeds. All three checks reached the same decision. Eleven out of twelve edited examples passed. We kept the failed example and withheld release.” |
+| 105–130 s | Run approvals live and inspect the lineage | “Here is a different experiment you can run without a key. These are deterministic approval rules. Each candidate has a parent. Follow the changes to see which cases it repairs and which ones it puts at risk.” |
+| 130–150 s | Show the review branch test for the first, trade and complete candidates | “Our new test catches a subtler mistake. A later version can preserve every original success and still undo a repair from the last version. We now protect both sets of working cases.” |
+| 150–160 s | Return to the blocked recording | “These are internal results. DARWIN shows which behavior changed and gives you a reason to reject a higher score.” |
 
-Record only public screens. Warm the service before recording. If genuine organizer results and hosted trace screenshots become available, replace part of the lab segment with those results and stay below three minutes.
+If the API fails, use Open recording and explicitly identify the replay.
+For the competition cut, prioritize verified organizer results once available.
+Replace the internal example where needed. Keep the recording under three minutes.
+
+## Reproduce the internal replay
+
+Use a clean Python 3.12 environment from the repository root.
+
+    python3 -m pip install -r requirements-study.txt
+    python3 -B -m tools.replay_release > replay.json
+    cmp replay.json evidence/release-replay.json
+
+This narrower replay checks two arms over 18 development, 7 reserved and
+12 twin inputs per seed, for 222 Equals checks. It runs no new inference.
+One parent span and nine split spans are captured in memory. The JSON keeps
+aggregate attributes without timestamps, trace IDs or model responses so
+independent runs can compare bytes. It is separate from hosted tracing,
+the original full study and the official evaluation.
+
+The [engine regression test](tests/test_incumbent.py) uses synthetic inputs.
+The memory test saves three development calls on that fixture when a known
+regression repeats. This does not establish a model accuracy gain or a
+production cost reduction.
 
 ## Twenty technical questions
 
