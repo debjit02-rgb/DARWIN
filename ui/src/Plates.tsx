@@ -5,43 +5,43 @@ import data from "./study.json";
 const steps = [
   [
     "Baseline analysis",
-    "Start with the unchanged prompt. Six of 18 Python signatures pass. Keep the answer to each case so that every later change has a reference.",
+    "Which arguments must a caller supply? With the original prompt, Qwen gets 6 of 18 Python signatures exactly right. DARWIN saves each answer so it can detect a regression even when the total score rises.",
   ],
   [
     "Failure detection",
-    "Locate the missing name. In the required twin of run(policy), the model still returns policy alone. Adding revision changes the right answer.",
+    "The caller now has to supply revision as a keyword. Qwen still lists only policy. Comparing the two versions of run isolates the mistake to the new required argument.",
   ],
   [
     "Prompt mutation",
-    "Change the instructions and test the result. The recorded study combined structured names with an explicit rule for arguments that have defaults.",
+    "The revised prompt asks Qwen for a structured list of names and tells it to skip parameters with defaults. On the same 18 signatures, exact matches rise from 6 to 15.",
   ],
   [
     "Structured configuration",
-    "In the deterministic approvals task, flags specify which rules the agent applies. Each child inherits its parent’s flags and adds one.",
+    "For the approvals task, each flag switches a rule on or off. A new candidate copies its parent’s settings and enables one more rule, so the comparison isolates a single change.",
   ],
   [
     "Fitness evaluation",
-    "Measure more than the total. Count complete families, compare losses and prefer the smaller policy when performance ties.",
+    "Two policies can pass the same number of cases and fail on different inputs. DARWIN checks which groups pass in full and which earlier successes were lost. A smaller policy wins a tie.",
   ],
   [
     "Twin testing",
-    "Add the same keyword twice. Giving it a default keeps the expected list short. Making it mandatory must change the answer.",
+    "Compare two versions of the same signature. With revision=None, callers can omit revision. Remove the default and callers must supply it. Qwen gets the first version right and misses the second.",
   ],
   [
     "Regression detection",
-    "The original prompt correctly extracted data from quantiles. The candidate returned an empty result. That previously working case now fails.",
+    "The original prompt correctly identifies data as required by statistics.quantiles. The revised prompt returns an empty list. The higher score hides one broken case alongside ten fixes.",
   ],
   [
     "Genetic inheritance",
-    "Follow the selected approval policy from its parent back to the root. Each branch records one decision and its measured effect.",
+    "Trace the selected approvals policy back to its starting rules. Each point represents a tested policy. Compare it with its parent to see which rule changed and how many cases passed.",
   ],
   [
     "Failure memory",
-    "Keep case names with the change that broke them. Removing the defaults rule recovered quantiles but cost five other correct answers in the recorded study.",
+    "The recorded study links the quantiles failure to a specific instruction. Removing the rule about defaults fixes that case but loses five other correct answers. The case history makes that trade-off visible.",
   ],
   [
     "Release selection",
-    "Freeze the candidate before checking reserved examples. The Qwen study improved from zero to three of seven, but a regression and incomplete twins blocked release.",
+    "After the prompt was frozen, Qwen improved from 0 to 3 exact matches on 7 reserved signatures. DARWIN blocked release because one earlier success regressed and only 11 of 12 twin checks passed.",
   ],
 ];
 // A rotating point cloud projected onto a monospace grid. Each surface has
@@ -481,7 +481,7 @@ export function Features({ run }: { run: Run }) {
         {steps.map(([name, copy], i) => (
           <article key={name} data-selected={i === index}>
             <h3>
-              0{pad(i + 1)} / {name}
+              <span>0{pad(i + 1)} /</span> {name}
             </h3>
             <p>{copy}</p>
           </article>
