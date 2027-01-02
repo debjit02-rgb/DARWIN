@@ -50,7 +50,9 @@ class ProbeMemoryTests(TestCase):
         self.assertEqual(second["selected"], 1)
         self.assertEqual(second["calls"], 54)
         self.assertEqual(second["mutation_memory"]["saved_calls"], 1)
-        self.assertEqual(blockers(second), [])
+        # A probe-only win with tied reserved scores remains diagnostic.
+        self.assertEqual(blockers(second), ["Gain depends on one family or is absent"])
+        self.assertEqual(second["release"]["effective"], 0)
         self.assertNotIn("proposal", [s for s,_ in history])
         self.assertEqual(sum(s == "reserved_selected" for s,_ in history), 7)
         self.assertEqual(sum(s == "stress_selected" for s,_ in history), 2)
