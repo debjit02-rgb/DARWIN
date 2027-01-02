@@ -5,41 +5,25 @@ import zipfile
 from pathlib import Path
 
 from .engine import Policy
+from .release import checks, decide
 
 
 def manifest(run):
     result = run.result
-    release = result.get("release")
-    chosen = release["effective"] if release else result["selected"]
-    winner = result["candidates"][chosen]
-    return dict(model=run.config["model"], policy=winner["policy"],
-                system=Policy(**winner["policy"]).instructions(),
-                suite_hash=result["suite_hash"], source_run=str(run.pk),
-                release_action=release["action"] if release else "legacy")
+    release = decide(result)
+    chosen = release["effective"]
+    policy = result["candidates"][chosen]["policy"] if chosen else vars(Policy())
+    return dict(model=run.config["model"], policy=policy,
+                system=Policy(**policy).instructions(),
+                suite_hash=result.get("suite_hash"), source_run=str(run.pk),
+                release_action=release["action"])
 
 
 def blockers(result):
-    selected = result["candidates"][result["selected"]]
-    reasons = []
-    if selected["id"] == 0:
-        reasons.append("Original policy retained")
-    if selected["losses"]:
-        reasons.append("Development regressions")
-    if selected.get("parent_losses"):
-        reasons.append("Incumbent regressions")
-    if result["reserved"]["losses"]:
-        reasons.append("Reserved regressions")
-    stress = result.get("stress", {})
-    if not stress.get("pairs"):
-        reasons.append("No stress pairs evaluated")
-    elif stress["selected"] != stress["pairs"] or stress["losses"]:
-        reasons.append("Unresolved stress cases")
-    if result.get("memory", {}).get("recurrences"):
-        reasons.append("Prior passing cases failed")
-    for reason in result.get("release", {}).get("reasons", []):
-        if reason not in reasons:
-            reasons.append(reason)
-    return reasons
+    # Raw research audits expose diagnostic gates, not a release authorization.
+    if "release" in result:
+        return decide(result)["reasons"]
+    return checks(result)
 
 
 RUNNER = '''"""Run a single task with the exported policy. Requires its configured model provider."""
@@ -63,6 +47,8 @@ if __name__ == "__main__":
 
 
 def archive(run):
+    if decide(run.result)["reasons"]:
+        raise ValueError("Release checks failed")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("policy.json", json.dumps(manifest(run), indent=2))

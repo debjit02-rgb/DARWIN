@@ -49,3 +49,32 @@ class Decisions(TestCase):
         self.assertTrue(stability(evidence)["stable"])
         evidence["after"][0] = evidence["after"][1]
         self.assertFalse(stability(evidence)["stable"])
+
+    def test_stored_approval_is_not_a_capability(self):
+        from copy import deepcopy
+        from backend.bundle import archive, manifest
+        from backend.models import Run
+        from backend.engine import Policy
+
+        original = self.trial({"random", "pathlib"})
+        run = Run.objects.get()
+        for field, value in (("reserved", None), ("reserved", {}),
+                             ("stress", None), ("selected", -1), ("candidates", [])):
+            with self.subTest(field=field, value=value):
+                run.result = dict(deepcopy(original), **{field: value})
+                self.assertEqual(manifest(run)["policy"], vars(Policy()))
+                with self.assertRaises(ValueError):
+                    archive(run)
+        for section, key in (("stress", "evidence"), ("stress", "losses")):
+            run.result = deepcopy(original)
+            del run.result[section][key]
+            self.assertEqual(manifest(run)["release_action"], "rollback")
+        run.result = deepcopy(original)
+        del run.result["candidates"][1]["policy"]
+        self.assertEqual(manifest(run)["release_action"], "rollback")
+        for key, value in (("losses", {}), ("baseline", False), ("after", None)):
+            run.result = deepcopy(original)
+            run.result["reserved"][key] = value
+            self.assertEqual(manifest(run)["release_action"], "rollback")
+            with self.assertRaises(ValueError):
+                archive(run)
