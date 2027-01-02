@@ -556,14 +556,7 @@ function App() {
       ) : ["#/documentation", "#/methodology"].includes(hash) ? (
         <Docs method={hash === "#/methodology"} />
       ) : (
-        <Landing
-          run={runs[0]}
-          demo={demo}
-          inspect={(c) => {
-            I(0);
-            D({ c, run: runs[0] });
-          }}
-        />
+        <Landing runs={runs} onRun={I} />
       )}
       {modal && (
         <Dialog label="Evolutionary autopsy" close={() => D(null)}>

@@ -1,334 +1,745 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type CSSProperties,
+} from "react";
 import {
   type Demo,
   type Run,
-  type Candidate,
   title,
   download,
   pad,
+  lineage,
+  id,
 } from "./model.ts";
 import { Mark, Orbit } from "./Orbit";
-import { Engine, Twins } from "./Experiments";
-import { Lineage, Extinction } from "./Lineage";
+import { Twins } from "./Experiments";
+import data from "./study.json";
+import { Features, Flow, Art } from "./Plates";
+import { Explorer } from "./Explorer";
+import "./landing.css";
+
 export const repo = "https://github.com/debjit02-rgb/DARWIN";
-const sections = [
-  "overview",
-  "problem",
-  "evolution",
-  "twin",
-  "laboratory",
-  "extinction",
-  "research",
+const links = [
+  ["Engine", "#engine"],
+  ["Architecture", "#architecture"],
+  ["Experiments", "#laboratory"],
+  ["Evidence", "#research"],
+  ["FAQ", "#faq"],
+  ["GitHub", repo],
 ];
-function Navigation() {
-  const [menu, M] = useState(false),
-    [active, A] = useState("overview");
-  useEffect(() => {
-    const sectionsOnPage = sections.map((s) => document.getElementById(s)!);
-    let positions: number[] = [];
-    let current = -1;
-    function check() {
-      const marker = window.scrollY + window.innerHeight * 0.4;
-      let index = 0;
-      while (index + 1 < positions.length && positions[index + 1] <= marker)
-        index++;
-      if (index !== current) {
-        current = index;
-        A(sections[index]);
-      }
-    }
-    function measure() {
-      const y = window.scrollY;
-      positions = sectionsOnPage.map(
-        (el) => el.getBoundingClientRect().top + y,
-      );
-      check();
-    }
-    const observer = new ResizeObserver(measure);
-    sectionsOnPage.forEach((el) => observer.observe(el));
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
+const destination = [
+  ...links,
+  ["Home", "#overview"],
+  ["Open laboratory", "#/lab"],
+  ["Run experiments", "#/lab/experiments"],
+  ["Recorded Qwen", "#/lab/models"],
+  ["Documentation", "#/documentation"],
+  ["Replay evolution", "#/demo"],
+];
+const clamp = (x: number) => Math.max(0, Math.min(x));
+function Roll({ children }: { children: string }) {
   return (
-    <nav
-      className={"float " + (menu ? "expanded" : "")}
-      aria-label="Primary"
-      onKeyDown={(e) => {
-        if (e.key === "Escape") M(false);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) M(false);
-      }}
-    >
-      <div className="bar">
-        <a href="#overview" className="brand" onClick={() => M(false)}>
-          <Mark />
-          DARWIN
-        </a>
-        <button className="menu" aria-expanded={menu} onClick={() => M(!menu)}>
-          Menu <b>{menu ? "−" : "+"}</b>
-        </button>
-      </div>
-      <div className="navlinks" onClick={() => M(false)}>
-        {["overview", "evolution", "twin", "laboratory", "research"].map(
-          (s) => (
-            <a
-              key={s}
-              href={"#" + s}
-              aria-current={
-                active === s ||
-                (active === "problem" && s === "overview") ||
-                (active === "extinction" && s === "laboratory")
-                  ? "location"
-                  : undefined
-              }
-            >
-              {s === "twin" ? "Twin Test" : s}
-            </a>
-          ),
-        )}
-        <a href={repo} target="_blank" rel="noreferrer">
-          GitHub
-        </a>
-        <a className="spot" href="#/lab">
-          Launch lab ↗
-        </a>
-      </div>
-    </nav>
+    <span className="roll">
+      {[...children].map((c, i) => (
+        <span key={i} style={{ transitionDelay: i * 11 + "ms" }} data-alt={c}>
+          {c}
+        </span>
+      ))}
+    </span>
   );
 }
-function Reveal({ lines, hero = false }: { lines: string[]; hero?: boolean }) {
-  const el = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const node = el.current;
-    if (!node || hero || !("IntersectionObserver" in window) ||
-        matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      node.classList.add("inView");
-      observer.disconnect();
-    }, { rootMargin: "0px 0px -4% 0px" });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [hero]);
-  let index = 0;
-  return <span ref={el} className={hero ? "typeReveal inView" : "typeReveal"}>
-    <span className="spokenTitle">{lines.join(" ")}</span>
-    <span aria-hidden="true">
-      {lines.map((line, i) => <span key={line}>
-        {i > 0 && <br />}
-        {line.split(" ").map((word, j) =>
-          <span key={j}>{j > 0 && " "}<span className="typeWord"
-            style={{animationDelay: (index++ * (hero ? 78 : 39)) + "ms"}}>
-            {hero && word === "selection." ? <>selection<span className="typeDot">.</span></> : word}
-          </span></span>)}
-      </span>)}
-    </span>
-  </span>;
+function Ticket({ href, children }: { href: string; children: string }) {
+  return (
+    <a className="stub" href={href} aria-label={children}>
+      {children.split(" ").map((c) => (
+        <span key={c}>
+          <Roll>{c}</Roll>
+        </span>
+      ))}
+    </a>
+  );
 }
-function Hero({ demo }: { demo: Demo }) {
+function Heading({ children }: { children: ReactNode }) {
+  return <h2 className="unmask">{children}</h2>;
+}
+function Navigation() {
+  const [menu, setMenu] = useState(false),
+    [query, setQuery] = useState("");
+  const modal = useRef<HTMLDialogElement>(null),
+    dock = useRef<HTMLElement>(null);
+  const open = () => {
+    setMenu(false);
+    setQuery("");
+    modal.current?.showModal();
+    modal.current?.querySelector("input")?.focus();
+  };
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenu(false);
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        open();
+      }
+    }
+    function outside(e: Event) {
+      if (!dock.current?.contains(e.target as Node)) setMenu(false);
+    }
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
+    };
+  }, []);
+  const matches = destination.filter(([s]) =>
+    s.toLowerCase().includes(query.toLowerCase()),
+  );
+  return (
+    <>
+      <nav className="dock" aria-label="DARWIN sections" ref={dock}>
+        <div>
+          <a
+            href="#overview"
+            aria-label="DARWIN home"
+            onClick={() => setMenu(false)}
+          >
+            <Mark />
+          </a>
+          <button
+            className="toggleMenu"
+            aria-expanded={menu}
+            onClick={() => setMenu(!menu)}
+          >
+            Menu <span>{menu ? "−" : "+"}</span>
+          </button>
+          <div className="jumpLinks" data-open={menu}>
+            {links.map(([label, href]) => (
+              <a
+                key={href}
+                aria-label={label}
+                href={href}
+                onClick={() => setMenu(false)}
+              >
+                <Roll>{label}</Roll>
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+      <button
+        className="pageMap"
+        aria-label="Search pages"
+        aria-keyshortcuts="Meta+k Control+k"
+        onClick={open}
+      >
+        {Array.from({ length: 18 }, (_, i) => (
+          <i key={i} style={{ width: 12 + ((i * 17) % 30) + "%" }} />
+        ))}
+        <span>⌘ K</span>
+      </button>
+      <dialog className="jumpBox" ref={modal} aria-label="Search DARWIN">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (matches.length) {
+              modal.current?.close();
+              location.href = matches[0][1];
+            }
+          }}
+        >
+          <input
+            placeholder="Find a page"
+            aria-label="Find a page"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <button type="button" onClick={() => modal.current?.close()}>
+            Close
+          </button>
+        </form>
+        {matches.map(([s, url]) => (
+          <a key={s} href={url} onClick={() => modal.current?.close()}>
+            {s} ↗
+          </a>
+        ))}
+        {!matches.length && "No matches"}
+      </dialog>
+    </>
+  );
+}
+function Hero() {
   return (
     <div className="intro" id="overview">
       <div className="pin">
         <div className="paper">
           <div className="heroText">
-            <small className="eyebrow">DARWIN / Agent evolution</small>
-            <h1><Reveal hero lines={["Intelligence.", "Under natural", "selection."]} /></h1>
+            <small>DARWIN / Agent evolution laboratory</small>
+            <h1 aria-label="Intelligence. Under natural selection.">
+              {["Intelligence.", "Under natural selection."].map((s, j) => (
+                <span key={j}>
+                  {s.split(" ").map((word, k) => (
+                    <span key={word}>
+                      {[...word].map((c, i) => (
+                        <i
+                          key={i}
+                          style={{
+                            animationDelay:
+                              100 + j * 115 + k * 60 + i * 14 + "ms",
+                          }}
+                        >
+                          {c}
+                        </i>
+                      ))}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </h1>
             <p>
-              DARWIN tests changes to an AI agent on the same tasks. One new
-              failure on a critical case rules a candidate out.
+              DARWIN evolves AI agents, tests competing strategies and rejects
+              improvements that break previously working behaviour.
             </p>
-            <div className="cta">
-              <a className="watch" href="#/demo">
-                <svg
-                  viewBox="0 0 16 16"
-                  width="14"
-                  height="14"
-                  aria-hidden="true"
-                >
-                  <path fill="currentColor" d="M3 1 15 8 3 15Z" />
-                </svg>
-                Run demo <time dateTime="PT90S">90s</time>
+            <div className="choices">
+              <Ticket href="#/lab">Open laboratory</Ticket>
+              <a
+                className="replayLink"
+                href="#/demo"
+                aria-label="Replay evolution"
+              >
+                <Roll>Replay evolution</Roll>
+                <span>▶ 90s / Synthetic replay</span>
               </a>
-              <a href="#/lab">Launch lab ↗</a>
             </div>
           </div>
           <a className="scrollLink" href="#problem">
-            <span aria-hidden="true">↓</span> Explore the evidence
+            <Mark />
+            Scroll to investigate
           </a>
         </div>
         <Orbit hero />
         <div className="revealScore" aria-hidden="true">
-          <small>Same score. Different risk.</small>
-          <div>
-            {demo.results.baseline.passed}/{demo.cases.length} <span>vs</span>{" "}
-            {demo.results.drops_veto.passed}/{demo.cases.length}
-          </div>
-          <small>Baseline &nbsp; / &nbsp; Drops Veto</small>
+          <small>Recorded Qwen2.5 7B / Development</small>
+          <div>6 → 15</div>
+          <small>One regression blocked release</small>
         </div>
       </div>
     </div>
   );
 }
-function Problem({ demo: d }: { demo: Demo }) {
-  const [i, I] = useState(1),
-    policies = ["baseline", "drops_veto", d.selected],
-    k = policies[i],
-    score = d.results[k];
+const cases = data.dev.map((r) => ({ ...r, old: r.before === r.expected }));
+const corrections = cases.filter((c) => !c.old && c.passed).length,
+  losses = cases.filter((c) => c.old && !c.passed).length;
+const original = cases.filter((c) => c.old).length,
+  candidate = original + corrections - losses;
+function Problem() {
   return (
-    <section className="block grid problem" id="problem">
-      <div>
-        <small>01 / Synthetic release policy</small>
-        <h2><Reveal lines={["A passing score can hide a dangerous change."]} /></h2>
-        <p>
-          Counting votes lets Ana approve a release twice. Counting people fixes
-          that. But what happens if the repair also skips a failed check?
-        </p>
-        <div className="stat" key={k}>
-          {score.passed}
-          <span>/{score.total}</span>
+    <section id="problem">
+      <div className="receiptStage">
+        <div>
+          <Heading>A better score can hide a worse agent.</Heading>
+          <p>
+            Qwen2.5 7B fixed ten Python signatures but broke one it had solved
+            before. Follow the same 18 cases through both policies.
+          </p>
+          <div className="odometer" aria-label="6 to 15 correct">
+            {[0, 1].map((i) => (
+              <span key={i}>
+                <b>
+                  {Array.from({ length: i ? 11 : 2 }, (_, j) => (
+                    <i key={j}>{!i && !j ? "" : j % 10}</i>
+                  ))}
+                </b>
+              </span>
+            ))}
+          </div>
+          <small>
+            Correct / 18 <em>Recorded · Seed {data.seed}</em>
+          </small>
         </div>
-        <small>
-          Cases passed · {score.critical_losses.length} critical{" "}
-          {score.critical_losses.length === 1 ? "loss" : "losses"}
-        </small>
-      </div>
-      <div className="receipt">
-        <small>Compare policies / 07 cases</small>
-        <div className="row tools">
-          {policies.map((p, j) => (
-            <button key={p} aria-pressed={i === j} onClick={() => I(j)}>
-              {title(p)}
-            </button>
-          ))}
+        <div className="caseTape">
+          <div>
+            <header>
+              Development <span>Before / After</span>
+            </header>
+            {cases.map((c, i) => (
+              <div key={c.key} data-loss={c.old && !c.passed}>
+                <span>
+                  {pad(i + 1)} {c.key.split("/")[1]}
+                </span>
+                <i />
+                {c.old ? "✓" : "×"} → {c.passed ? "✓" : "×"}
+              </div>
+            ))}
+            <footer>
+              +{corrections} fixes · −{losses} loss <br />
+              Reserved 3/7 · Release blocked
+            </footer>
+          </div>
         </div>
-        {d.cases.map((c) => {
-          const ok = d.answers[k][c.name] === c.expected;
-          return (
-            <div className="line" key={c.name}>
-              {c.name}
-              {c.critical ? " / critical" : ""}
-              <span />
-              <b className={ok ? "good" : "bad"}>{ok ? "PASS" : "FAIL"}</b>
-            </div>
-          );
-        })}
-        <p aria-live="polite">
-          {
-            [
-              "Ana appears twice. The baseline releases even though only one person approved.",
-              "The score stays the same. A duplicate is fixed, but a failed check now permits release.",
-              "The selected policy counts distinct people and keeps the mandatory check.",
-            ][i]
-          }
-        </p>
-        <a className="link" href="#twin">
-          Change the evidence ↓
-        </a>
       </div>
     </section>
   );
 }
-export function Landing({
-  run,
-  demo,
-  inspect,
-}: {
-  run: Run;
-  demo: Demo;
-  inspect: (c: Candidate) => void;
-}) {
+const previews = import.meta.glob<string>("./previews/*.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const gallery = [
+  [
+    "Synthetic approvals",
+    "experiments",
+    "Deterministic",
+    "12/12 dev · 8/8 reserved",
+  ],
+  [
+    "Python signatures",
+    "experiments",
+    "Deterministic",
+    "18/18 dev · 7/7 reserved",
+  ],
+  ["Qwen2.5 7B", "models", "Recorded model", "15/18 dev · 3/7 reserved"],
+  ["Twin Test", "twin-test", "Synthetic", "Compare paired inputs"],
+  [
+    "Regression ledger",
+    "regressions",
+    "Run inspection",
+    "Inspect new failures",
+  ],
+  ["Evolution lineage", "lineage", "Run inspection", "Trace inherited flags"],
+];
+function Gallery({ runs, onRun }: { runs: Run[]; onRun: (i: number) => void }) {
   return (
-    <>
-      <Navigation />
-      <Hero demo={demo} />
-      <Problem demo={demo} />
-      <section className="block dark" id="evolution">
-        <Engine run={run} inspect={inspect} />
-      </section>
-      <section className="block grid" id="twin">
+    <section className="coal gallery" id="laboratory">
+      <Heading>Six ways to inspect a change.</Heading>
+      <p>
+        Run either deterministic task with a 256-prediction limit to reproduce
+        the first two previews. The Qwen study is a recording. The inspection
+        tools follow the selected laboratory run.
+      </p>
+      <div>
+        {gallery.map(([name, page, kind, note], i) => {
+          const run = runs[i === 1 ? 3 : 0];
+          const values = [
+            run.candidates[0].passed,
+            run.candidates[run.selected].passed,
+          ];
+          return (
+            <a
+              key={name}
+              id={
+                [
+                  "approvals",
+                  "python",
+                  "model",
+                  "twin",
+                  "extinction",
+                  "ancestry",
+                ][i]
+              }
+              href={"#/lab/" + page}
+              onClick={() => {
+                if (i < 2) onRun(i === 1 ? 3 : 0);
+              }}
+              onPointerMove={(e) => {
+                const el = e.currentTarget,
+                  b = el.getBoundingClientRect();
+                el.style.setProperty(
+                  "--mx",
+                  clamp((e.clientX - b.left) / b.width) * 100 + "%",
+                );
+                el.style.setProperty(
+                  "--my",
+                  clamp((e.clientY - b.top) / b.height) * 100 + "%",
+                );
+              }}
+            >
+              <div>
+                <Art index={[0, 4, 8, 5, 6, 7][i]} compact />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  src={previews["./previews/" + i + ".jpg"]}
+                />
+                <strong>
+                  {
+                    [
+                      values.join(" → "),
+                      values.join(" → "),
+                      "3 / 7",
+                      "A ⇄ B",
+                      "＋ / −",
+                      lineage(run, run.candidates[run.selected])
+                        .map((c) => id(c.id))
+                        .join(" → "),
+                    ][i]
+                  }
+                </strong>
+                <small>
+                  {kind}
+                  <br />
+                  {note}
+                </small>
+              </div>
+              <span>{name} ↗</span>
+              <span>{kind}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+function Comparison() {
+  const [after, setAfter] = useState(true);
+  return (
+    <section id="research">
+      <Heading>
+        Two policies.
+        <br />
+        One release decision.
+      </Heading>
+      <div className="comparison">
         <div>
-          <small>03 / Seven-case synthetic demo</small>
-          <h2><Reveal lines={["The Twin Test"]} /></h2>
-          <p>
-            One fact can change the right answer. Keep the original fixed and
-            choose a twin. Try a veto after removing the duplicate.
-          </p>
+          <small>Recorded Qwen2.5 7B / Development</small>
+          <strong key={String(after)}>
+            {after ? candidate : original}
+            <span>/18</span>
+          </strong>
         </div>
-        <Twins demo={demo} />
-      </section>
-      <section className="block" id="laboratory">
-        <small>04 / Recorded approvals search · {run.calls} calls</small>
-        <div className="grid">
-          <h2><Reveal lines={["Genetic inheritance"]} /></h2>
-          <p>
-            Each branch adds one rule. Select any version to see what it
-            inherited, what it fixed and what it broke.
-          </p>
-        </div>
-        <Lineage run={run} select={inspect} />
-      </section>
-      <section id="extinction" className="dark block">
-        <small>05 / Extinction chamber</small>
-        <h2>
-          <Reveal lines={["Not every improvement", "deserves to survive."]} />
-        </h2>
-        <Extinction run={run} inspect={inspect} />
-      </section>
-      <section id="research" className="block grid">
         <div>
-          <small>06 / Research</small>
-          <h2><Reveal lines={["What counts as proof?"]} /></h2>
-          <a className="solid" href="#/lab">
-            Launch lab ↗
-          </a>
-          <a className="link modelLink" href="#/lab/models">
-            Explore the Qwen study ↗
-          </a>
-        </div>
-        <Protocol />
-      </section>
-      <footer>
-        <div className="horizon">
-          <Orbit />
-          <div className="fringe" aria-hidden="true">
-            {Array.from({ length: 126 }, (_, i) => (
-              <span
-                key={i}
-                style={{
-                  height: 12 + Math.sin(i * 0.5) * 12 + ((i * 13) % 23) + "px",
-                }}
-              >
-                {"DARWIN"[i % 6]}
+          <small>
+            {after
+              ? "Candidate / schema + defaults"
+              : "Original / unchanged prompt"}
+          </small>
+          {[
+            ["Corrections", after ? corrections : 0],
+            ["Regressions", after ? losses : 0],
+            ["Reserved", after ? "3/7" : "0/7"],
+            ["Release", after ? "Blocked" : "Reference"],
+          ].map(([s, n], i) => (
+            <div
+              className="statRow"
+              key={s}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <span>
+                {pad(i + 1)} / {s}
               </span>
-            ))}
+              <b key={String(n)}>{n}</b>
+            </div>
+          ))}
+          <div className="choices">
+            <div>
+              {["Original", "Candidate"].map((s, i) => (
+                <button
+                  aria-pressed={after === !!i}
+                  key={s}
+                  onClick={() => setAfter(!!i)}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            <a href="#/lab/models">Study ↗</a>
           </div>
         </div>
-        <div className="foot">
-          <div className="footlinks">
-            <small>
-              Future AGI Hacks
+      </div>
+      <small>Internal study · Three seeds · No official benchmark score</small>
+    </section>
+  );
+}
+const faq = [
+  [
+    "What does DARWIN change?",
+    "The deterministic engine adds one rule at a time to an eligible parent. The recorded Qwen study changes instructions and output structure. Model weights stay fixed.",
+  ],
+  [
+    "What counts as a regression?",
+    "A case passes under the original policy and fails under the candidate. A higher total can hide that loss.",
+  ],
+  [
+    "Why was Qwen blocked?",
+    "The candidate returned (none) for statistics.quantiles instead of data. It also missed a required revision keyword in a twin test.",
+  ],
+  [
+    "Are the public experiments model calls?",
+    "No. Approvals and Python signatures use deterministic functions. Exact match compares their strings with known answers.",
+  ],
+  [
+    "How does selection work?",
+    "The engine ranks eligible candidates by passes, complete families, fewer losses, fewer flags and earlier evaluation order. A critical loss disqualifies a candidate.",
+  ],
+  [
+    "What does a twin test change?",
+    "One detail. An optional keyword should leave a required argument list unchanged. A mandatory one should add a name.",
+  ],
+  [
+    "Do reserved cases prove generalization?",
+    "No. Related families stay together and selection freezes before reserved scoring. These small internal sets have already been inspected.",
+  ],
+  [
+    "How can I reproduce the results?",
+    "Open Experiments, choose a task, select 256 predictions and Exact match. Compare with the corresponding packaged recording. The Qwen tab replays a separate study.",
+  ],
+  [
+    "What happens if the API is offline?",
+    "After the page loads, six packaged runs and the Qwen evidence remain available. Choose Replay in run history.",
+  ],
+  [
+    "Is this the Track 03 benchmark?",
+    "No. These examples measure specific failure modes on internal tasks. They do not establish a competition score.",
+  ],
+];
+function Questions() {
+  const [active, set] = useState(0);
+  return (
+    <section className="coal questions" id="faq">
+      <div>
+        <Heading>Before you run</Heading>
+        <Ticket href="#/documentation">Read documentation</Ticket>
+      </div>
+      <div>
+        {faq.map(([q, a], i) => (
+          <article key={q}>
+            <h3>
+              <button
+                aria-expanded={active === i}
+                aria-controls={"answer" + i}
+                onClick={() => set(i === active ? -1 : i)}
+              >
+                <span>Q.0{pad(i + 1)} /</span>
+                {q}
+                <b>+</b>
+              </button>
+            </h3>
+            <div id={"answer" + i} aria-hidden={active !== i}>
+              <p>{a}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+function Close() {
+  return (
+    <footer>
+      <div className="exitTrack">
+        <div>
+          <Orbit />
+          <div className="island">
+            <Heading>
+              See what
               <br />
-              Track 03 / Beat our agent
-            </small>
-            <a href={repo}>GitHub ↗</a>
-            <a href="#/documentation">Documentation</a>
-            <a href="#/methodology">Methodology</a>
-            <a href="#research">Evaluation protocol</a>
-            <a href="#overview">Back to top ↑</a>
+              survives.
+            </Heading>
+            <Ticket href="#/lab">Open laboratory</Ticket>
           </div>
-          <a className="word" href="#overview">
-            DARWIN
-            <Mark />
-          </a>
         </div>
-      </footer>
-    </>
+      </div>
+      <div className="endPaper">
+        <div className="edge" aria-hidden="true">
+          {Array.from({ length: 160 }, (_, i) => (
+            <span
+              key={i}
+              style={{
+                height: 8 + ((i * 71) % 43) + 18 * Math.sin(i * 0.5) + "px",
+              }}
+            >
+              {"DARWIN"[i % 6]}
+            </span>
+          ))}
+        </div>
+        <div>
+          <a href="#overview">
+            <Mark />
+            DARWIN
+            <br />
+            Agent evolution laboratory
+          </a>
+          <p>
+            Compare policies, inspect losses and trace the decision back to a
+            single case.
+          </p>
+        </div>
+        <div>
+          <small>Laboratory</small>
+          <a href="#/lab">Open laboratory</a>
+          <a href="#/lab/experiments">Run experiments</a>
+          <a href="#/lab/models">Recorded evidence</a>
+        </div>
+        <div>
+          <small>Resources</small>
+          <a href="#/documentation">Documentation</a>
+          <a href="#/methodology">Methodology</a>
+          <a href={repo}>GitHub ↗</a>
+        </div>
+        <small>
+          Future AGI Hacks / Track 03 <a href="#overview">Back to top ↑</a>
+        </small>
+      </div>
+    </footer>
+  );
+}
+function Boundary() {
+  return (
+    <div className="boundary" aria-hidden="true">
+      {Array.from({ length: 124 }, (_, i) => (
+        <i
+          key={i}
+          style={{ height: 14 + ((i * 79) % 51) + 12 * Math.cos(i) + "%" }}
+        >
+          {"DARWIN+/0"[i % 9]}
+        </i>
+      ))}
+    </div>
+  );
+}
+function useStory() {
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".story")!,
+      find = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const jumpLinks = links.slice(0, -1).map(([, s]) => find(s)),
+      anchors = root.querySelectorAll(".jumpLinks a");
+    const map = find(".pageMap");
+    const paper = find("#problem"),
+      receipt = find(".caseTape>div"),
+      rows = receipt.querySelectorAll(":scope>div"),
+      digits = find(".odometer").querySelectorAll("b");
+    const exit = find(".exitTrack"),
+      island = find(".island");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const reveal = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          e.target.classList.toggle(
+            "arrived",
+            e.isIntersecting || e.boundingClientRect.top < 0,
+          );
+        }),
+      { rootMargin: "0px 0px -6% 0px" },
+    );
+    root
+      .querySelectorAll(".unmask,.gallery a,.comparison,.machine")
+      .forEach((el) => reveal.observe(el));
+    let frame = 0,
+      last = -1,
+      active = -1;
+    function draw() {
+      frame = 0;
+      const h = innerHeight;
+      const index = jumpLinks.reduce(
+        (n, el, i) => (el.getBoundingClientRect().top < h * 0.45 ? i : n),
+        -1,
+      );
+      if (active !== index) {
+        anchors[active]?.removeAttribute("aria-current");
+        anchors[index]?.setAttribute("aria-current", "location");
+        active = index;
+      }
+      map.style.setProperty(
+        "--progress",
+        String(
+          clamp(
+            scrollY / Math.max(1, document.documentElement.scrollHeight - h),
+          ),
+        ),
+      );
+      const rect = paper.getBoundingClientRect(),
+        end = exit.getBoundingClientRect();
+      if (rect.top < h && rect.bottom > 0) {
+        const t = motion.matches
+          ? 1
+          : clamp(
+              (-rect.top /
+                Math.max(
+                  1,
+                  rect.height - paper.firstElementChild!.clientHeight,
+                )) *
+                1.15,
+            );
+        const n = Math.floor(t * cases.length);
+        if (last !== n) {
+          rows[last]?.removeAttribute("data-current");
+          rows[n]?.setAttribute("data-current", "");
+          last = n;
+          const value =
+            original +
+            cases
+              .slice(0, n)
+              .reduce((v, c) => v + Number(c.passed) - Number(c.old), 0);
+          digits[0].style.transform =
+            "translateY(" + -100 * Math.floor(value / 10) + "%)";
+          digits[1].style.transform =
+            "translateY(" + -100 * (value % 10) + "%)";
+        }
+        // The active line stays inside the paper window, even on short displays.
+        const windowHeight = receipt.parentElement!.clientHeight;
+        const line = rows[n] as HTMLElement | undefined;
+        const offset = line
+          ? Math.min(
+              receipt.offsetHeight - windowHeight,
+              receipt.offsetHeight - line.offsetTop - line.offsetHeight,
+            )
+          : 0;
+        receipt.style.transform = "translateY(" + Math.max(0, offset) + "px)";
+      }
+      if (end.top < h && end.bottom > 0)
+        island.style.setProperty(
+          "--open",
+          String(motion.matches ? 1 : clamp((h * 0.6 - end.top) / h)),
+        );
+    }
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    const observer = new ResizeObserver(queue);
+    observer.observe(root);
+    observer.observe(receipt);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    motion.addEventListener("change", queue);
+    draw();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      reveal.disconnect();
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      motion.removeEventListener("change", queue);
+    };
+  }, []);
+}
+export function Landing({
+  runs,
+  onRun,
+}: {
+  runs: Run[];
+  onRun: (i: number) => void;
+}) {
+  useStory();
+  return (
+    <div className="story">
+      <Navigation />
+      <Hero />
+      <Problem />
+      <Boundary />
+      <Features run={runs[0]} />
+      <Explorer runs={runs} />
+      <Flow />
+      <Boundary />
+      <Gallery runs={runs} onRun={onRun} />
+      <Comparison />
+      <Boundary />
+      <Questions />
+      <Close />
+    </div>
   );
 }
 export function Protocol() {
@@ -465,8 +876,7 @@ export function Tour({ demo: d }: { demo: Demo }) {
             aria-current={section === i ? "step" : undefined}
             onClick={() => seek(beats[i])}
           >
-            <span>{pad(i + 1)}</span>{" "}
-            {label}
+            <span>{pad(i + 1)}</span> {label}
             <i
               style={{
                 transform:
