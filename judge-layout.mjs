@@ -34,10 +34,10 @@ try {
     }
     const study=p.locator(".filters select").first();
     for(const seed of ["11","23","41"]){
-      await p.getByLabel("Seed",{exact:true}).selectOption(seed);
-      await p.getByLabel("Split",{exact:true}).selectOption("reserved");
+      await p.getByRole("combobox",{name:"Seed",exact:true}).selectOption(seed);
+      await p.getByRole("combobox",{name:"Split",exact:true}).selectOption("reserved");
       assert.match(await p.locator(".evidencePair").innerText(),/3 \/ 7/);
-      await p.getByLabel("Split",{exact:true}).selectOption("development");
+      await p.getByRole("combobox",{name:"Split",exact:true}).selectOption("development");
     }
     await study.selectOption("2");
     assert.equal(await p.locator(".evidencePair").count(),3);

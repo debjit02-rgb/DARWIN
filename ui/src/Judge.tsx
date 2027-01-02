@@ -186,13 +186,13 @@ export function Efficiency() {
   return <section className="costs">
     <small>Recorded {report.model} · Internal evidence · {mode==="1"?"Frozen repair study":source+" v1"}</small>
     <div className="filters">
-      <label>Study<select value={mode} onChange={e=>setMode(e.target.value)}>
+      <label>Study<select aria-label="Study" value={mode} onChange={e=>setMode(e.target.value)}>
         <option value="0">Six strategies</option><option value="1">Repair on vs off / 2 seeds</option>
         <option value="2">Public tasks</option><option value="3">Budget replay</option></select></label>
       {mode==="0"&&<>
-        <label>Seed<select value={seed} onChange={e=>setSeed(+e.target.value)}>{[...new Set(report.trials.map(t=>t.seed))].map(n=><option key={n}>{n}</option>)}</select></label>
-        <label>Split<select value={split} onChange={e=>setSplit(e.target.value==="reserved"?"reserved":"development")}><option value="development">Development</option><option value="reserved">Reserved</option></select></label>
-        <label>Inspect<select value={arm} onChange={e=>setArm(e.target.value)}>{series.map(t=><option key={t.arm} value={t.arm}>{names[t.arm]}</option>)}</select></label></>}
+        <label>Seed<select aria-label="Seed" value={seed} onChange={e=>setSeed(+e.target.value)}>{[...new Set(report.trials.map(t=>t.seed))].map(n=><option key={n}>{n}</option>)}</select></label>
+        <label>Split<select aria-label="Split" value={split} onChange={e=>setSplit(e.target.value==="reserved"?"reserved":"development")}><option value="development">Development</option><option value="reserved">Reserved</option></select></label>
+        <label>Inspect<select aria-label="Inspect" value={arm} onChange={e=>setArm(e.target.value)}>{series.map(t=><option key={t.arm} value={t.arm}>{names[t.arm]}</option>)}</select></label></>}
     </div>
     {mode==="0"?<>
       <Pair label={names[arm]} score={selected[split]}/>
