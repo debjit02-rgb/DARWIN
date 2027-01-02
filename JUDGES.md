@@ -1,6 +1,6 @@
 # DARWIN · demonstration and submission draft
 
-[Open the recorded Qwen study](https://darwin-agent-lab.amplify.app/#/lab/models) or [run a public experiment](https://darwin-agent-lab.amplify.app/#/lab/experiments). Both are key-free. The live tasks use deterministic scoring. The Qwen results are recordings. If the API fails, use the recordings and disclose the interruption.
+[Open DARWIN](https://darwin-agent-lab.amplify.app/), [inspect the recorded Qwen study](https://darwin-agent-lab.amplify.app/#/lab/models) or [run a public experiment](https://darwin-agent-lab.amplify.app/#/lab/experiments). Both are key-free. The live tasks use deterministic scoring. The Qwen results are recordings. If the API fails, use the recordings and disclose the interruption.
 
 ## Project description
 

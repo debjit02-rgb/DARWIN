@@ -1,6 +1,6 @@
 # DARWIN · local and private deployment
 
-For the public demo see [Amplify and Vercel](SPLIT-HOSTING.md). Keep private keys and database credentials off both public services.
+Open the [public demo](https://darwin-agent-lab.amplify.app/). For deployment instructions see [Amplify and Vercel](SPLIT-HOSTING.md). Keep private keys and database credentials off both public services.
 
 Run the complete local app from the repository root with Python 3.12, PostgreSQL and Ollama. Use BRAIN.md for database setup. See V2.md for evaluation design. Do not replace this checkout with an earlier ZIP.
 

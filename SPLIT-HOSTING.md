@@ -39,8 +39,7 @@ unavailable. Do not switch the submission link until these checks pass.
 The separate private link opens the existing Render workspace. Persistent
 Gemini jobs still depend on its worker and PostgreSQL. No jobs are launched
 by the static site. A serverless request cannot replace the polling worker.
-The previous public demo remains available at https://darwin-agent-lab.onrender.com/.
-If the new service is unavailable, use that deployment without changing its data.
+Share [DARWIN](https://darwin-agent-lab.amplify.app/) for public demos. If a live run fails, open the matching recording from the lab.
 
 ## Local verification
 

@@ -1,6 +1,6 @@
 # DARWIN release tracker · December 31, 2026
 
-Start with [README](README.md), [study](BENCHMARK.md), [requirements](COMPLIANCE.md), [demo materials](JUDGES.md) and [operations](DEPLOY.md). BRAIN.md and V2.md are historical notes. Before changing code, fetch main and check Render's running commit. Never replace newer work with an older local folder.
+Use [DARWIN on Amplify](https://darwin-agent-lab.amplify.app/) for all public demos. Start with [README](README.md), [study](BENCHMARK.md), [requirements](COMPLIANCE.md), [demo materials](JUDGES.md) and [operations](DEPLOY.md). BRAIN.md and V2.md are historical notes. Before changing code, fetch main and check Render's running commit. Never replace newer work with an older local folder.
 
 ## Completed and verified
 

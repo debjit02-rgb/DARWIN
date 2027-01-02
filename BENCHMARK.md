@@ -2,7 +2,7 @@
 
 **Internal engineering study · 31 December 2026.** No organizer baseline, hidden test or competition score. The task is to list the Python arguments that callers must supply. A missing name could make a proposed call fail. An extra name can mislead the caller into supplying an optional argument.
 
-[Open the replay](https://darwin-agent-lab.onrender.com/#/lab/models) · [Full compressed JSON](evidence/paired.json.gz) · [UI extract](ui/src/study.json) · [Fresh follow-up](evidence/followup.json)
+[Open the replay](https://darwin-agent-lab.amplify.app/#/lab/models) · [Full compressed JSON](evidence/paired.json.gz) · [UI extract](ui/src/study.json) · [Fresh follow-up](evidence/followup.json)
 
 ## Paired comparison
 

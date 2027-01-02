@@ -4,7 +4,7 @@
 
 DARWIN helps engineering teams catch regressions before replacing a working agent. It changes a policy, runs paired checks and shows which previously correct behaviors were lost. In our internal Python study the candidate rose from 6 to 15 correct answers out of 18. It still failed the release gate.
 
-[See the evidence](https://darwin-agent-lab.amplify.app/#/lab/models) · [Run the public lab](https://darwin-agent-lab.amplify.app/#/lab/experiments) · [Study and ablations](BENCHMARK.md) · [Download source](https://github.com/debjit02-rgb/DARWIN/archive/refs/heads/deploy/darwin-public.zip)
+[Open DARWIN](https://darwin-agent-lab.amplify.app/) · [See the evidence](https://darwin-agent-lab.amplify.app/#/lab/models) · [Run the public lab](https://darwin-agent-lab.amplify.app/#/lab/experiments) · [Study and ablations](BENCHMARK.md) · [Download source](https://github.com/debjit02-rgb/DARWIN/archive/refs/heads/main.zip)
 
 Future AGI Hacks · PS02 Engineering at enterprise scale · Track 03 Beat Our Agent · Debjit Modak
 
