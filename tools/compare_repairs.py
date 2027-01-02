@@ -26,22 +26,33 @@ def schedule():
 def summarize(row):
     selected = row["selected"]
     attempts = row["attempts"]
-    return dict(
-        development_correct=row["scores"][selected],
-        development_total=10,
-        reserved_correct=row["reserved"][1],
-        reserved_total=4,
-        development_losses=len(row["losses"]),
-        reserved_losses=len(row["reserved_losses"]),
-        triggered=len(attempts),
-        successful=sum(a["outcome"] == "eligible" for a in attempts),
-        selected_repair=any(a.get("candidate") == selected for a in attempts),
-        tokens=row["input"] + row["output"],
-        seconds=row["seconds"],
-        calls=row["calls"],
-        effective_correct=row["scores"][row["effective"]],
-        action=row["action"],
-    )
+    restored = retained = 0
+    for attempt in attempts:
+        if "candidate" in attempt:
+            candidate = attempt["candidate"]
+            restored += len(set(attempt["lost"]) - set(row["regressions"][candidate]))
+            retained += len(set(attempt["gains"]) & set(row["gains"][candidate]))
+    return {
+        "development_accuracy": row["scores"][selected] / 10,
+        "reserved_accuracy": row["reserved"][1] / 4,
+        "restored": restored,
+        "retained_gains": retained,
+        "available_gains": sum(len(a["gains"]) for a in attempts),
+        "development_correct": row["scores"][selected],
+        "development_total": 10,
+        "reserved_correct": row["reserved"][1],
+        "reserved_total": 4,
+        "development_losses": len(row["losses"]),
+        "reserved_losses": len(row["reserved_losses"]),
+        "triggered": len(attempts),
+        "successful": sum(a["outcome"] == "eligible" for a in attempts),
+        "selected_repair": any(a.get("candidate") == selected for a in attempts),
+        "tokens": row["input"] + row["output"],
+        "seconds": row["seconds"],
+        "calls": row["calls"],
+        "effective_correct": row["scores"][row["effective"]],
+        "action": row["action"],
+    }
 
 
 def execute(seed, arm, path, live):
@@ -84,8 +95,20 @@ def run(target, folder, live=False):
 
     if source(target, "engine") == source(CURRENT, "engine"):
         raise ValueError("Target requires a distinct engine implementation")
+    plan = {
+        "existing": CURRENT,
+        "target": target,
+        "model": MODEL,
+        "digest": DIGEST,
+        "order": list(map(list, schedule())),
+        "cap": 44,
+    }
+    manifest = folder / "plan.json"
     if live:
         folder.mkdir(parents=True, exist_ok=False)
+        manifest.write_text(json.dumps(plan, indent=2))
+    elif json.loads(manifest.read_text()) != plan:
+        raise ValueError("Trial plan mismatch")
     results, prefixes = [], {}
     with TemporaryDirectory() as temp:
         root = Path(temp)
@@ -131,9 +154,14 @@ def run(target, folder, live=False):
                     "Unmatched baseline or first proposal. Inspect ledgers before comparing."
                 )
             results.append(
-                dict(arm=arm, revision=revision, metrics=summarize(row), trial=row)
+                {
+                    "arm": arm,
+                    "revision": revision,
+                    "metrics": summarize(row),
+                    "trial": row,
+                }
             )
-    return dict(model=MODEL, digest=DIGEST, cap=44, trials=results)
+    return {"model": MODEL, "digest": DIGEST, "cap": 44, "trials": results}
 
 
 if __name__ == "__main__":

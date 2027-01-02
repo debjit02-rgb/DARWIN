@@ -15,9 +15,9 @@ class Sensitivity(TestCase):
         families = ["a", "a", "b", "c"]
         for states in product(range(4), repeat=4):
 
-            def rows(mask):
+            def rows(mask, states=states):
                 return [
-                    dict(key=str(i), family=families[i], passed=bool(v & mask))
+                    {"key": str(i), "family": families[i], "passed": bool(v & mask)}
                     for i, v in enumerate(states)
                 ]
 
@@ -29,14 +29,14 @@ class Sensitivity(TestCase):
                 for drop in set(families)
             )
             result = stability(
-                dict(
-                    before=left,
-                    after=right[::-1],
-                    total=4,
-                    losses=losses,
-                    baseline=sum(a["passed"] for a in left),
-                    selected=sum(b["passed"] for b in right),
-                )
+                {
+                    "before": left,
+                    "after": right[::-1],
+                    "total": 4,
+                    "losses": losses,
+                    "baseline": sum(a["passed"] for a in left),
+                    "selected": sum(b["passed"] for b in right),
+                }
             )
             self.assertEqual(result["worst_remaining_gain"], worst)
             self.assertEqual(result["stable"], worst > 0 and not losses)
