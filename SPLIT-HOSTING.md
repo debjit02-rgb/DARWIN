@@ -71,3 +71,9 @@ and runs release and source once each with a budget of 64. Counts in the JSON
 are deterministic evaluations. No Qwen or Gemini inference is requested.
 A failure exits nonzero. If it fails, check the affected service before
 retrying. The command does not test browser rendering or guarantee uptime.
+
+## Evidence API release check
+
+Keep Judge Mode on its bundled report during rollout. Before promotion, verify the preview revision at /healthz and compare GET /evidence/v1 with the bundled JSON. Check HEAD and verify that only the configured Amplify origin gets the CORS header. Run both public tasks and confirm all recordings remain available. Record first and subsequent request timings separately.
+
+If verification fails, retain the current public deployment. After a rollout, restore the previous Vercel deployment and repeat the public task checks. The bundled UI can continue independently.

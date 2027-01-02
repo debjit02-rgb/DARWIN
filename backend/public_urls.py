@@ -19,11 +19,28 @@ def health(request):
     return JsonResponse(data, headers={"Cache-Control": "no-store"})
 
 
-def run(request):
+def allowed_origin(request):
     request.get_host()
     allowed = os.getenv("DARWIN_UI_ORIGIN", "")
-    if (not re.fullmatch(r"https://[a-z0-9.-]+", allowed)
-            or request.headers.get("Origin") != allowed):
+    if re.fullmatch(r"https://[a-z0-9.-]+", allowed) and request.headers.get("Origin") == allowed:
+        return allowed
+    return None
+
+
+@require_safe
+def evidence(request):
+    from .public_report import REPORT
+    origin = allowed_origin(request)
+    if not origin:
+        return JsonResponse({"error": "Open the public DARWIN lab."}, status=403,
+                            headers={"Vary": "Origin", "Cache-Control": "no-store"})
+    return JsonResponse(REPORT, headers={"Access-Control-Allow-Origin": origin, "Vary": "Origin",
+                                         "Cache-Control": "public, max-age=300"})
+
+
+def run(request):
+    allowed = allowed_origin(request)
+    if not allowed:
         return JsonResponse({"error": "Open the public DARWIN lab."}, status=403,
                             headers={"Vary": "Origin", "Cache-Control": "no-store"})
     headers = {"Access-Control-Allow-Origin": allowed, "Vary": "Origin",
@@ -41,4 +58,4 @@ def run(request):
     return JsonResponse(data, status=status, headers=headers)
 
 
-urlpatterns = [path("", health), path("healthz", health), path("run", run)]
+urlpatterns = [path("", health), path("healthz", health), path("run", run), path("evidence/v1", evidence)]
