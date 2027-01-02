@@ -12,7 +12,6 @@ from django.views.decorators.http import require_GET, require_http_methods
 from .models import Run
 from .provider import available, MODELS
 from .bundle import archive, manifest
-from .engine import Policy
 from .export_review import review
 from .models import CaseHistory
 from .metrics import run_metrics
@@ -115,10 +114,7 @@ def detail(request, pk, export=False):
         response = HttpResponse(archive(run), content_type="application/zip")
         response["Content-Disposition"] = f'attachment; filename="agent-{pk}.zip"'
         return response
-    payload = manifest(run)
-    if run.result["release"]["action"] == "rollback":
-        payload.update(policy=vars(Policy()), system=Policy().instructions(), release_action="rollback")
-    response = JsonResponse(payload)
+    response = JsonResponse(manifest(run))
     response["Content-Disposition"] = f'attachment; filename="policy-{pk}.json"'
     return response
 

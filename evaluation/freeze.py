@@ -15,7 +15,7 @@ BASE = "6c276e34db5dab16500773bab41fc5200918219b"
 SEEDS = (11, 23)
 DEV_CAP = 136
 ARCHIVED_LOCK = Path("evaluation/frozen.json")
-LOCK = Path("evaluation/runtime-repair-v3.json")
+LOCK = Path("evaluation/runtime-export-review.json")
 ARCHIVE = Path("evidence/paired.json.gz")
 
 
@@ -89,6 +89,7 @@ def freeze():
                 "backend/memory.py",
                 "backend/release.py",
                 "backend/bundle.py",
+                "backend/export_review.py",
                 "backend/paired.py",
                 "backend/cloud.py",
                 "evaluation/predict.py",

@@ -6,11 +6,12 @@ from pathlib import Path
 
 from .engine import Policy
 from .release import checks, decide
+from .export_review import review
 
 
 def manifest(run):
     result = run.result
-    release = decide(result)
+    release = review(result, run.config)
     chosen = release["effective"]
     policy = result["candidates"][chosen]["policy"] if chosen else vars(Policy())
     return dict(model=run.config["model"], policy=policy,
@@ -47,7 +48,7 @@ if __name__ == "__main__":
 
 
 def archive(run):
-    if decide(run.result)["reasons"]:
+    if review(run.result, run.config)["reasons"]:
         raise ValueError("Release checks failed")
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as z:

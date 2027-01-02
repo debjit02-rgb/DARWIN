@@ -39,9 +39,19 @@ class Versions(unittest.TestCase):
     def test_release_lock_preserved(self):
         previous = Path("evaluation/runtime-release-v2.json")
         self.assertEqual(sha(previous), "c3ee4cb2341620353ff256ddb53080735febde3216012e1252e2301bf8acbe14")
-        old, new = (json.loads(path.read_text()) for path in (previous, LOCK))
+        old, new = (json.loads(path.read_text()) for path in (previous, Path("evaluation/runtime-repair-v3.json")))
         sources, current = old.pop("sources"), new.pop("sources")
         self.assertEqual(old, new)
         self.assertEqual(sources.keys(), current.keys())
         self.assertEqual({key for key in sources if sources[key] != current[key]},
                          {"backend/audit.py", "backend/engine.py"})
+
+    def test_export_lock_preserves_repair(self):
+        previous = Path("evaluation/runtime-repair-v3.json")
+        self.assertEqual(sha(previous), "5438b92293eb051b63764024aa2dbbbbeadc3c2fb77d32db6bac05b6c67fccc1")
+        old, new = (json.loads(path.read_text()) for path in (previous, LOCK))
+        sources, current = old.pop("sources"), new.pop("sources")
+        self.assertEqual(old, new)
+        self.assertEqual(current.keys() - sources.keys(), {"backend/export_review.py"})
+        self.assertEqual({key for key in sources if sources[key] != current[key]},
+                         {"backend/bundle.py", "backend/memory.py"})

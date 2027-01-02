@@ -5,6 +5,7 @@ from unittest import TestCase
 from django.test import TestCase as DatabaseTest
 
 from backend.engine import Policy
+from backend.bundle import archive, manifest
 from backend.models import Run
 from backend.release import stability
 from tests.test_release_stress import simulate
@@ -52,6 +53,8 @@ class DamagedExports(DatabaseTest):
         )
         path = f"/api/runs/{run.pk}"
         self.assertEqual(self.client.get(path + "/agent.zip").status_code, 200)
+        self.assertTrue(archive(run))
+        self.assertEqual(manifest(run)["release_action"], "accept")
         for keys, value in [
             (("calls",), 75),
             (("budget",), 75),
@@ -70,6 +73,10 @@ class DamagedExports(DatabaseTest):
                 obj[keys[-1]] = value
                 run.result = damaged
                 run.save()
+                self.assertEqual(manifest(run)["policy"], vars(Policy()))
+                self.assertEqual(manifest(run)["release_action"], "rollback")
+                with self.assertRaises(ValueError):
+                    archive(run)
                 detail = self.client.get(path).json()
                 self.assertEqual(detail["result"]["release"]["effective"], 0)
                 self.assertTrue(detail["export_blockers"])

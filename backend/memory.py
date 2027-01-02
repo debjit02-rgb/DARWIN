@@ -25,8 +25,8 @@ def complete(run, result):
         item.last_run = run
         item.save()
     result["memory"] = memory
-    from .release import decide
-    result["release"] = decide(result)
+    from .export_review import review
+    result["release"] = review(result, run.config)
     run.result = result
     run.status = "completed"
     run.save()

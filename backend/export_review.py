@@ -1,4 +1,4 @@
-"""Cross-check completed records at the HTTP boundary, without changing research code."""
+"""Cross-check completed records before recording a release or exporting a policy."""
 
 from .release import decide
 
@@ -48,6 +48,7 @@ def validate(result, config):
             )
             require(not old["passed"] or new["passed"])
 
+    require(config.get("scorer", "exact") in ("exact", "futureagi"))
     calls, cap = result["calls"], result["budget"]
     require(
         type(calls) is int
