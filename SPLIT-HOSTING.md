@@ -55,3 +55,19 @@ Run the public tests separately from the normal private Django suite.
     DARWIN_PUBLIC_API=https://example.vercel.app node tools/amplify.mjs
 
 The example origin is for local build tests only.
+
+## Live check
+
+From the repository root, run Python 3.12 with no keys. The optional revision
+check below pins the API to the January 2 build. Replace the SHA after a new
+deployment or omit the flag to inspect the current build.
+
+    python3 -B tools/check_public.py --revision b308b54a06433e396ba27852b70e557e43f625ad
+
+This downloads the public page and its bundles, checks the six recordings,
+verifies the API identity, tests browser preflight and rejects unexpected
+access from another origin. It expects the private health route to be absent
+and runs release and source once each with a budget of 64. Counts in the JSON
+are deterministic evaluations. No Qwen or Gemini inference is requested.
+A failure exits nonzero. If it fails, check the affected service before
+retrying. The command does not test browser rendering or guarantee uptime.

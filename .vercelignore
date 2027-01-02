@@ -10,3 +10,5 @@ DARWIN.html
 *.snapshot
 *.dump
 .env*
+
+.track03-private/
