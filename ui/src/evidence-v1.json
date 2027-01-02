@@ -1,0 +1,695 @@
+{
+  "domains": [
+    {
+      "scores": {
+        "baseline": 2,
+        "candidate": 4,
+        "fixes": 2,
+        "gain_pp": 40.0,
+        "regressions": 0,
+        "total": 5
+      },
+      "task": "invoice",
+      "usage": {
+        "base": {
+          "calls": 5,
+          "median_ms": 628,
+          "tokens": 364
+        },
+        "explicit": {
+          "calls": 5,
+          "median_ms": 477,
+          "tokens": 479
+        }
+      }
+    },
+    {
+      "scores": {
+        "baseline": 4,
+        "candidate": 4,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 5
+      },
+      "task": "support",
+      "usage": {
+        "base": {
+          "calls": 5,
+          "median_ms": 239,
+          "tokens": 245
+        },
+        "explicit": {
+          "calls": 5,
+          "median_ms": 239,
+          "tokens": 390
+        }
+      }
+    },
+    {
+      "scores": {
+        "baseline": 3,
+        "candidate": 1,
+        "fixes": 0,
+        "gain_pp": -40.0,
+        "regressions": 2,
+        "total": 5
+      },
+      "task": "schedule",
+      "usage": {
+        "base": {
+          "calls": 5,
+          "median_ms": 1173,
+          "tokens": 421
+        },
+        "explicit": {
+          "calls": 5,
+          "median_ms": 1161,
+          "tokens": 587
+        }
+      }
+    }
+  ],
+  "future_agi": {
+    "local_equals_demos": [
+      {
+        "budget": 256,
+        "calls": 208,
+        "development": {
+          "baseline": 6,
+          "candidate": 12,
+          "fixes": 6,
+          "gain_pp": 50.0,
+          "regressions": 0,
+          "total": 12
+        },
+        "reserved": {
+          "baseline": 4,
+          "candidate": 8,
+          "fixes": 4,
+          "gain_pp": 50.0,
+          "regressions": 0,
+          "total": 8
+        },
+        "task": "release"
+      },
+      {
+        "budget": 256,
+        "calls": 158,
+        "development": {
+          "baseline": 5,
+          "candidate": 18,
+          "fixes": 13,
+          "gain_pp": 72.22,
+          "regressions": 0,
+          "total": 18
+        },
+        "reserved": {
+          "baseline": 0,
+          "candidate": 7,
+          "fixes": 7,
+          "gain_pp": 100.0,
+          "regressions": 0,
+          "total": 7
+        },
+        "task": "source"
+      }
+    ],
+    "native_controls": [
+      {
+        "control": "exact",
+        "expected": "Passed",
+        "id": "47c9703c-5ae1-4d30-bbd2-0b176210ecc3",
+        "observed": "Passed",
+        "verified": true
+      },
+      {
+        "control": "case_mismatch",
+        "expected": "Failed",
+        "id": "91063634-815a-4fde-8632-a6f7d4765f65",
+        "observed": "Failed",
+        "verified": true
+      }
+    ]
+  },
+  "mode": "recorded",
+  "model": "Qwen2.5 7B Instruct",
+  "official": false,
+  "replay": {
+    "arms": [
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 124,
+          "fixes": 52,
+          "gain_pp": 15.87,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "fixed",
+        "calls_with_history": 2884,
+        "logical_calls": 2884,
+        "prediction_tokens": 247872,
+        "savings_pct": 0.0
+      },
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 124,
+          "fixes": 52,
+          "gain_pp": 15.87,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "successes",
+        "calls_with_history": 3316,
+        "logical_calls": 2884,
+        "prediction_tokens": 247872,
+        "savings_pct": -14.98
+      },
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 142,
+          "fixes": 70,
+          "gain_pp": 23.02,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "failures",
+        "calls_with_history": 2792,
+        "logical_calls": 2360,
+        "prediction_tokens": 182252,
+        "savings_pct": 3.19
+      },
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 142,
+          "fixes": 70,
+          "gain_pp": 23.02,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "memory",
+        "calls_with_history": 2792,
+        "logical_calls": 2360,
+        "prediction_tokens": 182252,
+        "savings_pct": 3.19
+      },
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 124,
+          "fixes": 52,
+          "gain_pp": 15.87,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "adaptive",
+        "calls_with_history": 2502,
+        "logical_calls": 2502,
+        "prediction_tokens": 207396,
+        "savings_pct": 13.25
+      },
+      {
+        "appearances": {
+          "baseline": 84,
+          "candidate": 142,
+          "fixes": 70,
+          "gain_pp": 23.02,
+          "regressions": 12,
+          "total": 252
+        },
+        "arm": "both",
+        "calls_with_history": 2676,
+        "logical_calls": 2244,
+        "prediction_tokens": 170474,
+        "savings_pct": 7.21
+      }
+    ],
+    "matched_trials": 56,
+    "new_calls": 0
+  },
+  "sources": {
+    "budget-study.json": {
+      "sha256": "b26aad694a4df0b5613af7b1678361796ad5bed7f0469bffe73124396ff2ec84",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/8de598ffa254a49843451ff3d0bfa50696557dd6/evidence/budget-study.json"
+    },
+    "native-controls.json": {
+      "sha256": "ec8160438811847c62f22bf19e40d444b489888921dd593188bc498b0e7703db",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/7d0da3459508b294399180fd1658c470dd2a31c8/research/v3/native.json"
+    },
+    "paired.json.gz": {
+      "sha256": "518d3fec3bca0effa174f35f52a59bb9bbc4697ff6ce1ec1eeb573aa7bfe2ed8",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/8de598ffa254a49843451ff3d0bfa50696557dd6/evidence/paired.json.gz"
+    },
+    "release-fi.json": {
+      "sha256": "3b6bbcb307ff4a70d4cdb0774bbfdf047ca10acf5998c44046543679c86ef174",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/8de598ffa254a49843451ff3d0bfa50696557dd6/evidence/release-fi.json"
+    },
+    "release-public-tasks.json": {
+      "sha256": "0bdef80f2a5bae66deaade93a71cb45d0b55c5fc065d3b4ef50a377ccaf73655",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/8de598ffa254a49843451ff3d0bfa50696557dd6/evidence/release-public-tasks.json"
+    },
+    "source-fi.json": {
+      "sha256": "7b7952c4b087204c5c577323814a4afefd5733f021356b9d5649fadbcc7f1e75",
+      "url": "https://github.com/debjit02-rgb/DARWIN/blob/8de598ffa254a49843451ff3d0bfa50696557dd6/evidence/source-fi.json"
+    }
+  },
+  "trials": [
+    {
+      "arm": "control",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 22063,
+      "logical_calls": 32,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 2434
+    },
+    {
+      "arm": "basic",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 32468,
+      "logical_calls": 74,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 5741
+    },
+    {
+      "arm": "random",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 102837,
+      "logical_calls": 140,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 12988
+    },
+    {
+      "arm": "darwin",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 140127,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_memory",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 140127,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_twins",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 123080,
+      "logical_calls": 95,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "tokens": 8869
+    },
+    {
+      "arm": "control",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 17064,
+      "logical_calls": 32,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 2434
+    },
+    {
+      "arm": "basic",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 27585,
+      "logical_calls": 74,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 5741
+    },
+    {
+      "arm": "random",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 93039,
+      "logical_calls": 131,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 13003
+    },
+    {
+      "arm": "darwin",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 127883,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_memory",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 127883,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_twins",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 112556,
+      "logical_calls": 95,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "tokens": 8869
+    },
+    {
+      "arm": "control",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 15559,
+      "logical_calls": 32,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 2434
+    },
+    {
+      "arm": "basic",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 27724,
+      "logical_calls": 74,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 5741
+    },
+    {
+      "arm": "random",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 6,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 18
+      },
+      "ledger_ms": 45237,
+      "logical_calls": 92,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "gain_pp": 0.0,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 8199
+    },
+    {
+      "arm": "darwin",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 98734,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_memory",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 98734,
+      "logical_calls": 119,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 10778
+    },
+    {
+      "arm": "no_twins",
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "gain_pp": 50.0,
+        "regressions": 1,
+        "total": 18
+      },
+      "ledger_ms": 84980,
+      "logical_calls": 95,
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "gain_pp": 42.86,
+        "regressions": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "tokens": 8869
+    }
+  ],
+  "version": 1
+}

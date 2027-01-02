@@ -18,7 +18,7 @@ import { Lineage, Extinction } from "./Lineage";
 import { Genome, Summary, Ledger, Memory, Winner } from "./Analysis";
 import { Landing, Tour, Docs } from "./Landing";
 import "./style.css";
-import { Judge, Efficiency } from "./Judge";
+import { Judge, Efficiency, EvidenceCentre } from "./Judge";
 import "./judge.css";
 
 const { runs, demo } = JSON.parse(
@@ -47,12 +47,13 @@ const pages: Record<string, string> = {
   champion: "Champion",
   settings: "Developer settings",
   efficiency: "Optimization efficiency",
+  evidence: "Future AGI evidence",
 };
 const groups = {
   Overview: ["overview", "champion", "settings"],
   Experiments: ["experiments", "genome", "evolution", "twin-test"],
   Analysis: ["lineage", "extinction", "autopsy", "regressions", "memory"],
-  "Research & Evidence": ["models", "efficiency"],
+  "Research & Evidence": ["models", "efficiency", "evidence"],
 };
 const entries = Object.entries(pages);
 function Dialog({
@@ -312,7 +313,7 @@ function Lab({
     </a>
   ));
   const twin = page === "twin-test";
-  const research = page === "models" || page === "efficiency";
+  const research = groups["Research & Evidence"].includes(page);
   return (
     <div
       className={
@@ -353,7 +354,7 @@ function Lab({
             {research ? "Experiments" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
           </a>
           <small>
-            {research ? "Python signatures" : busy
+            {page === "evidence" ? "Recorded controls" : research ? "Recorded evidence" : busy
               ? hosted
                 ? `Running on ${liveLabel}`
                 : "Running locally"
@@ -385,6 +386,7 @@ function Lab({
               <Activity r={r} log={logs[index] ?? []} />
             </>
           )}
+          {page === "evidence" && <EvidenceCentre />}
           {page === "efficiency" && <Efficiency />}
           {page === "models" && <ModelRuns hosted={hosted} amplify={amplify}/>}
           {page === "experiments" && (

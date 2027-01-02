@@ -35,6 +35,7 @@ const destination = [
   ["Home", "#overview"],
   ["Judge Mode", "#/judge"],
   ["Optimization efficiency", "#/lab/efficiency"],
+  ["Future AGI evidence", "#/lab/evidence"],
   ["Open laboratory", "#/lab"],
   ["Run experiments", "#/lab/experiments"],
   ["Recorded Qwen", "#/lab/models"],

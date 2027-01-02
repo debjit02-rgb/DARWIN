@@ -7,6 +7,8 @@ try {
   for(const [device,width,height] of [["desktop",1440,900],["mobile",390,844]]){
     const p=await browser.newPage({viewport:{width,height},isMobile:device==="mobile"});
     const errors=[];
+    const requests=[];
+    p.on("request",r=>{if(/evidence\/v1|\/api\/runs|\/run$/.test(r.url()))requests.push(r.url())});
     p.on("pageerror",e=>errors.push(e.message));
     p.setDefaultTimeout(8000);
     const root="http://127.0.0.1:5298/";
@@ -25,15 +27,35 @@ try {
     }
     await p.getByText("Compare costs",{exact:false}).click();
     await p.locator(".costLine").first().waitFor();
-    for(const [i,label] of ["Accuracy","Regressions","Tokens","Inference calls","Efficiency"].entries()){
+    for(const [i,label] of ["Accuracy","Regressions","Tokens","Logical calls","Efficiency","Fixes","Ledger ms"].entries()){
       await p.getByRole("button",{name:label,exact:true}).click();
       assert.equal(await p.locator(".costLine").count(),6);
       await shot("metric"+i);
     }
-    await p.locator(".costs select").selectOption("1");
+    const study=p.locator(".filters select").first();
+    for(const seed of ["11","23","41"]){
+      await p.getByLabel("Seed",{exact:true}).selectOption(seed);
+      await p.getByLabel("Split",{exact:true}).selectOption("reserved");
+      assert.match(await p.locator(".evidencePair").innerText(),/3 \/ 7/);
+      await p.getByLabel("Split",{exact:true}).selectOption("development");
+    }
+    await study.selectOption("2");
+    assert.equal(await p.locator(".evidencePair").count(),3);
+    await shot("domains");
+    await study.selectOption("3");
+    assert.match(await p.locator(".costLine").last().innerText(),/7\.21%/);
+    await shot("budget");
+    await study.selectOption("1");
     await p.getByRole("button",{name:"Tokens",exact:true}).click();
     assert.deepEqual(await p.locator(".costLine strong").allTextContents(),["9,570","9,695"]);
     await shot("repair");
+    await p.locator('.costs a[href="#/lab/evidence"]').click();
+    await p.getByText("Hosted Equals controls").waitFor();
+    assert.equal(await p.locator(".controls article").count(),2);
+    assert.match(await p.locator(".controls").textContent(),/Expected Failed · Observed Failed/);
+    await p.locator(".receipts summary").first().click();
+    await shot("controls");
+    assert.deepEqual(requests,[]);
     for(const id of ["overview","experiments","genome","evolution","twin-test","lineage","extinction","autopsy","regressions","memory","champion","models","settings"]){
       await p.goto(root+"#/lab/"+id);
       await p.locator('aside a[aria-current][href="#/lab/'+id+'"]').waitFor({state:"attached"});
