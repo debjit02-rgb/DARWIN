@@ -35,3 +35,13 @@ class Versions(unittest.TestCase):
         self.assertTrue(sources.keys() <= current.keys())
         self.assertEqual({path for path in sources if sources[path] != current[path]},
                          {"backend/audit.py", "backend/engine.py", "backend/memory.py"})
+
+    def test_release_lock_preserved(self):
+        previous = Path("evaluation/runtime-release-v2.json")
+        self.assertEqual(sha(previous), "c3ee4cb2341620353ff256ddb53080735febde3216012e1252e2301bf8acbe14")
+        old, new = (json.loads(path.read_text()) for path in (previous, LOCK))
+        sources, current = old.pop("sources"), new.pop("sources")
+        self.assertEqual(old, new)
+        self.assertEqual(sources.keys(), current.keys())
+        self.assertEqual({key for key in sources if sources[key] != current[key]},
+                         {"backend/audit.py", "backend/engine.py"})
