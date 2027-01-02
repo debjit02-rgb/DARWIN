@@ -94,7 +94,9 @@ def detail(request, pk, export=False):
     run = Run.objects.filter(pk=pk).first()
     if run is None:
         return JsonResponse({"error": "Unknown run"}, status=404)
-    if run.status == "completed" and run.result and "release" not in run.result:
+    if run.status == "completed":
+        if not isinstance(run.result, dict) or not run.result:
+            return JsonResponse({"error": "Missing run evidence"}, status=409)
         from .release import decide
         run.result["release"] = decide(run.result)
     if not export:

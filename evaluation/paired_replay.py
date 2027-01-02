@@ -4,7 +4,7 @@ from pathlib import Path
 
 from backend.paired import choose
 from evaluation.cases import build
-from evaluation.freeze import LOCK, sha
+from evaluation.freeze import ARCHIVED_LOCK as LOCK, sha
 from evaluation.report import read
 
 

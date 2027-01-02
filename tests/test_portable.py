@@ -28,9 +28,17 @@ class StandIn(BaseHTTPRequestHandler):
 
 class PortableTests(TestCase):
     def test_independent_runner(self):
+        from backend.audit import run_audit
+        from backend.suite import signature_suite
+        from tests.test_audit import oracle
+
+        def chat(system, prompt, stage):
+            if stage == "proposal":
+                return '{"guidance":"Verify inputs","verify":true}'
+            return oracle(prompt) if "Verify inputs" in system else "wrong"
+
         run = SimpleNamespace(pk="test-run", config={"model":"qwen3:8b"},
-                              result={"selected":1,"suite_hash":"a"*64,"candidates":[{},
-                                      {"policy":{"guidance":"Verify inputs","verify":True}}]})
+                              result=run_audit(signature_suite(), chat, rounds=1, pairs=1))
         with HTTPServer(("127.0.0.1",0),StandIn) as server, TemporaryDirectory() as folder:
             with zipfile.ZipFile(io.BytesIO(archive(run))) as z:
                 z.extractall(folder)

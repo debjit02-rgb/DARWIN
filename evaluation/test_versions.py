@@ -24,3 +24,14 @@ class Versions(unittest.TestCase):
         with TemporaryDirectory() as folder, patch("evaluation.predict.sha", side_effect=changed):
             with self.assertRaisesRegex(ValueError, "Frozen implementation changed"):
                 run(Path(folder))
+
+    def test_prior_runtime_preserved(self):
+        previous = Path("evaluation/runtime.json")
+        self.assertEqual(sha(previous), "110d07aa5959e20feaf9e45414914b673302dc2fd57e4241481080e1032ae4e2")
+        old, new = (json.loads(path.read_text()) for path in (previous, LOCK))
+        sources = old.pop("sources")
+        current = new.pop("sources")
+        self.assertEqual(old, new)
+        self.assertTrue(sources.keys() <= current.keys())
+        self.assertEqual({path for path in sources if sources[path] != current[path]},
+                         {"backend/audit.py", "backend/engine.py", "backend/memory.py"})
