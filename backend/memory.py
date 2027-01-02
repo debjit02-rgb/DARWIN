@@ -25,6 +25,8 @@ def complete(run, result):
         item.last_run = run
         item.save()
     result["memory"] = memory
+    from .release import decide
+    result["release"] = decide(result)
     run.result = result
     run.status = "completed"
     run.save()
@@ -41,6 +43,10 @@ def mutation_history(config, digest):
     for run in recent:
         if bool(run.config.get("cloud")) != bool(config.get("cloud")):
             continue
+        for stopped in reversed(run.result.get("allocation", {}).get("stopped", [])):
+            # Only observed failures count. Unseen cases have no outcome.
+            lessons.append(dict(fix=stopped["fix"], regressions=1, repairs=0,
+                                evaluations=stopped["evaluations"], partial=True))
         for row in reversed(run.result["candidates"][1:]):
             failed = [x for x in row["evidence"] if not x["passed"]]
             lessons.append(dict(fix=row["policy"], failed_families=sorted({x["family"] for x in failed}),

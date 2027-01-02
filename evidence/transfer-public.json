@@ -1,0 +1,42 @@
+{
+  "archived_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "local_calls": 50,
+  "local_digest": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+  "official": false,
+  "scores": {
+    "archived_7b": {
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "total": 18
+      },
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "total": 7
+      }
+    },
+    "local_0.6b": {
+      "development": {
+        "baseline": 0,
+        "candidate": 5,
+        "fixes": 5,
+        "losses": 0,
+        "total": 18
+      },
+      "reserved": {
+        "baseline": 0,
+        "candidate": 0,
+        "fixes": 0,
+        "losses": 0,
+        "total": 7
+      }
+    }
+  },
+  "seed": 11,
+  "source_sha256": "518d3fec3bca0effa174f35f52a59bb9bbc4697ff6ce1ec1eeb573aa7bfe2ed8"
+}

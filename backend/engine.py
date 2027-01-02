@@ -58,7 +58,7 @@ def propose(parents, failed, settings, iteration, lessons=(), probe_errors=None)
 
 
 def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda event: None,
-             equal=lambda a, b: a == b, prior=(), probes=()):
+             equal=lambda a, b: a == b, prior=(), probes=(), adaptive=False):
     from .audit import classify, compare_probes, twins
 
     dev, hold, digest = check_suite(cases)
@@ -70,7 +70,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     if not 1 <= rounds <= 12 or budget < minimum:
         raise ValueError(f"Need 1–12 proposals and at least {minimum} calls")
     start, calls = monotonic(), 0
-    rows, rejected = [], []
+    rows, rejected, stopped = [], [], []
     fingerprints = set()
     lessons = []
     def identity(policy):
@@ -123,24 +123,36 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
             raise ValueError("Empty model output")
         return response.strip()
 
-    def evaluate(policy, split, stage):
+    def evaluate(policy, split, stage, protected=()):
         evidence = []
         for c in split:
             answer = call(stage, policy.instructions(), c.question)
             evidence.append(dict(key=c.key, family=c.family, actual=answer,
                                  expected=c.answer, passed=equal(answer, c.answer)))
+            if adaptive and c.key in protected and not evidence[-1]["passed"]:
+                break
         return evidence
 
     def passed(evidence):
         return {e["key"] for e in evidence if e["passed"]}
 
     def register(policy, parents):
-        evidence = evaluate(policy, dev, "candidate" if rows else "baseline")
+        protected = passed(rows[parents[0]]["evidence"]) if parents else set()
+        evidence = evaluate(policy, dev, "candidate" if rows else "baseline", protected)
+        if len(evidence) < len(dev):
+            # Never rank a partial result or count unobserved rows as failures.
+            last = evidence[-1]
+            entry = dict(fix=asdict(policy), broken=[last["key"]],
+                         evaluations=len(evidence), skipped=len(dev)-len(evidence),
+                         reason="incumbent regression")
+            stopped.append(entry)
+            lessons.append(entry)
+            fingerprints.add(identity(entry["fix"]))
+            return False
         hits = passed(evidence)
         initial = passed(rows[0]["evidence"]) if rows else hits
         losses = initial - hits
         # Parent zero is the incumbent. A second parent only supplies ideas.
-        protected = passed(rows[parents[0]]["evidence"]) if parents else initial
         broken = protected - hits
         blockers = sorted(c.key for c in dev if c.critical and c.key in (losses | broken))
         complete = {c.family for c in dev} - {c.family for c in dev if c.key not in hits}
@@ -156,7 +168,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
                                     failed_families=sorted({e["family"] for e in evidence if not e["passed"]}),
                                     broken=sorted(broken), critical=blockers, categories=dict(errors),
                                     repaired=sorted(hits-passed(parent["evidence"]))))
-        fingerprints.add((' '.join(policy.guidance.casefold().split()), policy.verify))
+        fingerprints.add(identity(asdict(policy)))
+        return True
 
     def ranking():
         return sorted((r for r in rows if r["eligible"]),
@@ -169,8 +182,8 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
             reason = "call_limit"
             break
         if step == 0 and warm:
-            register(Policy(**warm), [0])
-            rows[-1]["source"] = "retested_memory"
+            if register(Policy(**warm), [0]):
+                rows[-1]["source"] = "retested_memory"
             continue
         leaders = ranking()
         parents = leaders[:2] if step >= 2 else leaders[:1]
@@ -214,13 +227,16 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
     result = dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
-                probe_errors=dict(errors), retested=any(r.get("source") == "retested_memory" for r in rows),
+                probe_errors=dict(errors), retested=bool(warm),
                 saved_calls=int(bool(warm)) + len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
                 lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),
                               total=len(hold), losses=sorted(losses), before=before, after=after),
                 calls=calls, budget=budget, suite_hash=digest, stop_reason=reason,
                 elapsed_seconds=round(monotonic()-start, 3))
+    result["allocation"] = dict(adaptive=adaptive, stopped=stopped,
+                                skipped=sum(e["skipped"] for e in stopped),
+                                unused=budget-calls, reserved_cost=2*len(hold)+probe_cost)
     if stress is not None:
         result["stress"] = stress
     return result

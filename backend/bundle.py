@@ -9,10 +9,13 @@ from .engine import Policy
 
 def manifest(run):
     result = run.result
-    winner = result["candidates"][result["selected"]]
+    release = result.get("release")
+    chosen = release["effective"] if release else result["selected"]
+    winner = result["candidates"][chosen]
     return dict(model=run.config["model"], policy=winner["policy"],
                 system=Policy(**winner["policy"]).instructions(),
-                suite_hash=result["suite_hash"], source_run=str(run.pk))
+                suite_hash=result["suite_hash"], source_run=str(run.pk),
+                release_action=release["action"] if release else "legacy")
 
 
 def blockers(result):
@@ -33,6 +36,9 @@ def blockers(result):
         reasons.append("Unresolved stress cases")
     if result.get("memory", {}).get("recurrences"):
         reasons.append("Prior passing cases failed")
+    for reason in result.get("release", {}).get("reasons", []):
+        if reason not in reasons:
+            reasons.append(reason)
     return reasons
 
 

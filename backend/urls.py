@@ -51,7 +51,9 @@ def runs(request):
         if request.content_type != "application/json":
             raise ValueError
         data = json.loads(request.body)
-        if type(data) is not dict or set(data) - {"model", "rounds", "budget", "scorer", "pairs"}:
+        if type(data) is not dict or set(data) - {"model", "rounds", "budget", "scorer", "pairs", "adaptive"}:
+            raise ValueError
+        if type(data.get("adaptive", False)) is not bool:
             raise ValueError
         config = {"model": MODELS[0], "rounds": 3, "budget": 96, "scorer": "exact", "pairs": 0, **data}
         if settings.PUBLIC:
@@ -92,6 +94,9 @@ def detail(request, pk, export=False):
     run = Run.objects.filter(pk=pk).first()
     if run is None:
         return JsonResponse({"error": "Unknown run"}, status=404)
+    if run.status == "completed" and run.result and "release" not in run.result:
+        from .release import decide
+        run.result["release"] = decide(run.result)
     if not export:
         return JsonResponse(view(run, True))
     if run.status != "completed":
