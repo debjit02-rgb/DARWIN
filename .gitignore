@@ -10,3 +10,5 @@ dist/
 *.jsonl
 *.partial
 *.fernet
+
+.track03-private/

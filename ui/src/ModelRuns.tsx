@@ -18,7 +18,7 @@ type Health = { models: string[]; csrf: string; cloud?: boolean };
 const pretty = (s: string) => s.replaceAll("_", " ");
 const msg = (e: unknown) => (e instanceof Error ? e.message : "Request failed");
 
-export function ModelRuns({ hosted }: { hosted: boolean }) {
+export function ModelRuns({ hosted, amplify = false }: { hosted: boolean; amplify?: boolean }) {
   const [sample, setSample] = useState(false);
   const [key, setKey] = useState(""),
     [health, setHealth] = useState<Health | null>(null),
@@ -142,7 +142,10 @@ export function ModelRuns({ hosted }: { hosted: boolean }) {
           Connected · PostgreSQL / {health.cloud ? "Hosted" : "Local"}
         </small>
       )}
-      {!health ? (
+      {amplify ? (
+        <a className="link" href="https://darwin-agent-lab.onrender.com/#/lab/models"
+           target="_blank" rel="noopener noreferrer">Private workspace on Render ↗</a>
+      ) : !health ? (
         <details className="access">
           <summary>
             {hosted ? "Private workspace access" : "Connect a local workspace"}

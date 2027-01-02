@@ -135,7 +135,14 @@ export const api = async (
   limit: number,
   use_fi: boolean,
 ): Promise<Run> => {
-  const response = await fetch("/run", {
+  const site = typeof document === "undefined" ? undefined : document.documentElement.dataset;
+  const origin = site?.runtime === "amplify" ? site.api : "";
+  if (origin === undefined || (site?.runtime === "amplify" &&
+      !/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)))
+    throw Error("Public API unavailable. Recorded runs remain available.");
+  const response = await fetch(origin + "/run", {
+    credentials: "omit",
+    redirect: "error",
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ task, limit, use_fi }),

@@ -374,7 +374,7 @@ export function Docs({ method }: { method: boolean }) {
       {!method && (
         <>
           <p>
-            Open the lab to inspect a recorded run. On Render, choose
+            Open the lab to inspect a recorded run. On the hosted site, choose
             Experiments for a fresh public run without a workspace key. For
             local use, run the command below in the project folder with Python
             3.12 or later, then open http://127.0.0.1:8765.

@@ -4,7 +4,7 @@
 
 DARWIN helps engineering teams catch regressions before replacing a working agent. It changes a policy, runs paired checks and shows which previously correct behaviors were lost. In our internal Python study the candidate rose from 6 to 15 correct answers out of 18. It still failed the release gate.
 
-[See the evidence](https://darwin-agent-lab.onrender.com/#/lab/models) · [Run the public lab](https://darwin-agent-lab.onrender.com/#/lab/experiments) · [Study and ablations](BENCHMARK.md) · [Download source](https://github.com/debjit02-rgb/DARWIN/archive/refs/heads/main.zip)
+[See the evidence](https://darwin-agent-lab.amplify.app/#/lab/models) · [Run the public lab](https://darwin-agent-lab.amplify.app/#/lab/experiments) · [Study and ablations](BENCHMARK.md) · [Download source](https://github.com/debjit02-rgb/DARWIN/archive/refs/heads/deploy/darwin-public.zip)
 
 Future AGI Hacks · PS02 Engineering at enterprise scale · Track 03 Beat Our Agent · Debjit Modak
 
@@ -17,15 +17,19 @@ Future AGI Hacks · PS02 Engineering at enterprise scale · Track 03 Beat Our Ag
 3. Expand **Which change helped?** to compare the two single-removal runs. Open **Evaluation record** to save the study.
 4. For a live run without inference costs, open **Experiments**, select synthetic approvals and run exact match. Inspect the lineage and champion. This demonstration uses a separate deterministic policy search.
 
-A sleeping free service may need time to start. Opening the packaged DARWIN.html locally gives access to recordings without a service. A private key is needed for the hosted model queue and encrypted recovery downloads.
+Amplify serves the recordings. Vercel runs the two public tasks. Only the separate private workspace depends on Render, which may sleep. [Check the public deployment](SPLIT-HOSTING.md#live-check).
+
+[Later V7 screening](https://github.com/debjit02-rgb/DARWIN/blob/36231d44a62b6112679862ddf046325804cb940b/docs/evaluation-v7/SCREEN.md) used a separate dataset. V7 fixed three development cases and lost two against V5. On validation it fixed none and lost one. We rejected V7 before opening the private set. [Track 03 intake](integration/track03/README.md) covers the organizer materials.
+
+Opening the packaged DARWIN.html locally gives access to recordings without a service. A private key is needed for the hosted model queue and encrypted recovery downloads.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  UI[React laboratory] --> Demo[Bounded public search]
+  UI[Amplify React laboratory] --> Demo[Vercel bounded public search]
   UI --> Replay[Recorded evidence]
-  UI --> Gate[Workspace authentication and CSRF]
+  UI -->|Separate private link| Gate[Render authentication and CSRF]
   Gate --> Queue[(PostgreSQL)]
   Queue --> Worker[Django worker]
   Worker --> Provider[Gemini or local Ollama]

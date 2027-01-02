@@ -1,0 +1,190 @@
+{
+  "archive_sha256": "518d3fec3bca0effa174f35f52a59bb9bbc4697ff6ce1ec1eeb573aa7bfe2ed8",
+  "hosted": false,
+  "new_inference_calls": 0,
+  "official": false,
+  "spans": [
+    {
+      "attributes": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "seed": 11,
+        "total": 18
+      },
+      "name": "Future AGI Equals / development"
+    },
+    {
+      "attributes": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "seed": 11,
+        "total": 7
+      },
+      "name": "Future AGI Equals / reserved"
+    },
+    {
+      "attributes": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "seed": 11,
+        "total": 12
+      },
+      "name": "Future AGI Equals / twins"
+    },
+    {
+      "attributes": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "seed": 23,
+        "total": 18
+      },
+      "name": "Future AGI Equals / development"
+    },
+    {
+      "attributes": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "seed": 23,
+        "total": 7
+      },
+      "name": "Future AGI Equals / reserved"
+    },
+    {
+      "attributes": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "seed": 23,
+        "total": 12
+      },
+      "name": "Future AGI Equals / twins"
+    },
+    {
+      "attributes": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "seed": 41,
+        "total": 18
+      },
+      "name": "Future AGI Equals / development"
+    },
+    {
+      "attributes": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "seed": 41,
+        "total": 7
+      },
+      "name": "Future AGI Equals / reserved"
+    },
+    {
+      "attributes": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "seed": 41,
+        "total": 12
+      },
+      "name": "Future AGI Equals / twins"
+    },
+    {
+      "attributes": {
+        "official": false
+      },
+      "name": "DARWIN local release replay"
+    }
+  ],
+  "trials": [
+    {
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "total": 18
+      },
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "total": 7
+      },
+      "seed": 11,
+      "twins": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "total": 12
+      }
+    },
+    {
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "total": 18
+      },
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "total": 7
+      },
+      "seed": 23,
+      "twins": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "total": 12
+      }
+    },
+    {
+      "blocked": true,
+      "development": {
+        "baseline": 6,
+        "candidate": 15,
+        "fixes": 10,
+        "losses": 1,
+        "total": 18
+      },
+      "reserved": {
+        "baseline": 0,
+        "candidate": 3,
+        "fixes": 3,
+        "losses": 0,
+        "total": 7
+      },
+      "seed": 41,
+      "twins": {
+        "baseline": 5,
+        "candidate": 11,
+        "fixes": 6,
+        "losses": 0,
+        "total": 12
+      }
+    }
+  ]
+}

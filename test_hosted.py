@@ -4,11 +4,12 @@ import unittest
 from unittest.mock import patch
 
 import hosted
+from backend import public_runs
 
 
 class RenderTests(unittest.TestCase):
     def setUp(self):
-        self.addCleanup(hosted._recent.clear)
+        self.addCleanup(public_runs._recent.clear)
         self.host = 'example.onrender.com'
 
     def request(self, method="POST", path="/run", data=None, **extra):
@@ -57,9 +58,9 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(self.request(data=good, HTTP_ORIGIN="https://other.invalid")[0], 403)
 
     def test_limit(self):
-        with patch.object(hosted, "monotonic", return_value=12):
+        with patch.object(public_runs, "monotonic", return_value=12):
             for _ in range(90):
-                self.assertTrue(hosted.admit())
+                self.assertTrue(public_runs.admit())
             self.assertEqual(self.request(data=dict(task="release", limit=64))[0], 429)
-        with patch.object(hosted, "monotonic", return_value=73):
-            self.assertTrue(hosted.admit())
+        with patch.object(public_runs, "monotonic", return_value=73):
+            self.assertTrue(public_runs.admit())

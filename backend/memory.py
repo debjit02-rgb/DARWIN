@@ -36,16 +36,16 @@ def mutation_history(config, digest):
     from .audit import classify
     from .models import Run
     recent = Run.objects.filter(status="completed", config__model=config["model"],
-        config__scorer=config.get("scorer","exact"), result__suite_hash=digest).order_by("-created")[:20]
+        config__scorer=config.get("scorer","exact"), result__suite_hash=digest).order_by("-created", "-pk")[:20]
     lessons = []
     for run in recent:
         if bool(run.config.get("cloud")) != bool(config.get("cloud")):
             continue
-        for row in run.result["candidates"][1:]:
+        for row in reversed(run.result["candidates"][1:]):
             failed = [x for x in row["evidence"] if not x["passed"]]
             lessons.append(dict(fix=row["policy"], failed_families=sorted({x["family"] for x in failed}),
                 categories=dict(Counter(classify(x["expected"],x["actual"]) for x in failed)),
-                regressions=len(row["losses"]), critical=len(row["blockers"]), repairs=len(row["wins"]),
+                regressions=len(set(row["losses"]).union(row.get("parent_losses", ()))), critical=len(row["blockers"]), repairs=len(row["wins"]),
                 evaluations=len(row["evidence"]), **probe_feedback(run.result, row)))
     return list(reversed(lessons[:30]))
 

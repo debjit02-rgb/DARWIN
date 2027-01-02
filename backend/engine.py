@@ -97,9 +97,12 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
             key = identity(record["fix"])
             latest.pop(key, None)
             latest[key] = record
-    # Mixed outcomes warrant a fresh proposal, never a permanent ban.
+    # An actual loss overrides stale successes. A neutral run after a prior
+    # repair remains retryable by proposal, never automatically warm-started.
     proven = {identity(r["fix"]) for r in prior if successful(r)}
-    avoid = latest.keys() - proven
+    avoid = {key for key, row in latest.items()
+             if key not in proven or row["regressions"]
+             or (comparable(row) and row["probe_losses"])}
     negative = [{k: v for k, v in r.items() if k != "probe_sources"}
                 for key, r in latest.items() if key in avoid]
     errors = Counter()
@@ -136,15 +139,17 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         hits = passed(evidence)
         initial = passed(rows[0]["evidence"]) if rows else hits
         losses = initial - hits
-        blockers = sorted(c.key for c in dev if c.critical and c.key in losses)
+        # Parent zero is the incumbent. A second parent only supplies ideas.
+        protected = passed(rows[parents[0]]["evidence"]) if parents else initial
+        broken = protected - hits
+        blockers = sorted(c.key for c in dev if c.critical and c.key in (losses | broken))
         complete = {c.family for c in dev} - {c.family for c in dev if c.key not in hits}
         rows.append(dict(id=len(rows), parents=parents, policy=asdict(policy), evidence=evidence,
                          passed=len(hits), total=len(dev), families=sorted(complete),
-                         eligible=not blockers and len(hits) >= len(initial),
+                         eligible=not losses and not broken, parent_losses=sorted(broken),
                          blockers=blockers, wins=sorted(hits-initial), losses=sorted(losses)))
         if parents:
             parent = rows[parents[0]]
-            broken = passed(parent["evidence"]) - hits
             errors = Counter(classify(e["expected"], e["actual"]) for e in evidence if not e["passed"])
             if losses or broken or len(hits) <= parent["passed"]:
                 lessons.append(dict(attempt=rows[-1]["id"], fix=asdict(policy),
@@ -155,7 +160,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
 
     def ranking():
         return sorted((r for r in rows if r["eligible"]),
-                      key=lambda r: (bool(r["losses"]), -r["passed"], -len(r["families"]), len(r["losses"]), r["id"]))
+                      key=lambda r: (-r["passed"], -len(r["families"]), r["id"]))
 
     register(Policy(), [])
     reason = "round_limit"
@@ -185,9 +190,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
         register(policy, [p["id"] for p in parents])
 
     # Lock the winner before scoring either policy on the reserved split.
-    # A temporary loss may inform another mutation, but it cannot pass
-    # the export gate. The baseline is always a lossless fallback.
-    winner = next(row for row in ranking() if not row["losses"])
+    winner = ranking()[0]
     stress = None
     if probes:
         # On a tie, compare a real challenger instead of running baseline twice.
@@ -211,7 +214,7 @@ def optimize(cases, chat, *, rounds=3, budget=96, settings=True, emit=lambda eve
     after = evaluate(Policy(**winner["policy"]), hold, "reserved_selected")
     losses = passed(before) - passed(after)
     result = dict(mutation_memory=dict(reviewed=len(prior), avoided=len(avoid),
-                probe_errors=dict(errors), retested=bool(warm),
+                probe_errors=dict(errors), retested=any(r.get("source") == "retested_memory" for r in rows),
                 saved_calls=int(bool(warm)) + len(dev)*sum(x["reason"]=="Previously ineffective mutation" for x in rejected)),
                 lessons=lessons, candidates=rows, selected=winner["id"], rejected=rejected,
                 reserved=dict(baseline=len(passed(before)), selected=len(passed(after)),

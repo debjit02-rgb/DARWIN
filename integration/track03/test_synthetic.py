@@ -10,6 +10,7 @@ from pathlib import Path
 
 from backend.benchmark import import_pairs
 from backend.intake import validate
+from tools.pin_starter import fingerprint
 
 
 def synthetic_rows(outcomes):
@@ -147,6 +148,51 @@ class SyntheticIntakeTests(unittest.TestCase):
         self.pin()
         with self.assertRaisesRegex(ValueError, "Invalid"):
             validate(self.root)
+
+
+    def compare_cli(self, pin):
+        return subprocess.run([sys.executable, "-B", "-m", "tools.compare_runs",
+                               str(self.root), "--expect", pin], capture_output=True, text=True)
+
+    def test_gate_rejects_gain_with_noncritical_loss(self):
+        self.payloads["baseline_results"] = synthetic_rows([
+            ("fixed", False), ("broken", False), ("stable", True)])
+        self.payloads["candidate_results"] = synthetic_rows([
+            ("fixed", True), ("stable", False), ("broken", True)])
+        self.pin()
+        result = self.compare_cli(fingerprint(self.root))
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        self.assertEqual((report["delta"], report["losses"], report["critical_losses"]), (1, 1, 0))
+        self.assertNotIn("synthetic-", result.stdout)
+        self.assertFalse(report["official"])
+
+    def test_gate_review_only_and_repeatable(self):
+        self.payloads["candidate_results"] = synthetic_rows([
+            ("broken", True), ("stable", True), ("fixed", True)])
+        self.pin()
+        pin = fingerprint(self.root)
+        result = self.compare_cli(pin)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(json.loads(result.stdout)["decision"], "review")
+        self.assertEqual(result.stdout, self.compare_cli(pin).stdout)
+
+    def test_gate_detects_repinning_and_missing_rows(self):
+        self.pin()
+        pin = fingerprint(self.root)
+        self.payloads["rules"] += " changed"
+        self.pin()
+        self.assertEqual(self.compare_cli(pin).returncode, 2)
+        self.payloads["candidate_results"] = synthetic_rows([("stable", True)])
+        self.pin()
+        self.assertEqual(self.compare_cli(fingerprint(self.root)).returncode, 2)
+
+    def test_gate_rejects_no_change_in_outcomes(self):
+        self.payloads["candidate_results"] = self.payloads["baseline_results"]
+        self.pin()
+        result = self.compare_cli(fingerprint(self.root))
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)["reasons"], ["no net gain"])
 
 
 if __name__ == "__main__":

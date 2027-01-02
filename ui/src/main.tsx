@@ -22,13 +22,14 @@ import "./style.css";
 const { runs, demo } = JSON.parse(
   document.getElementById("recordings")!.textContent!,
 ) as { runs: Run[]; demo: Demo };
+const amplify = document.documentElement.dataset.runtime === "amplify";
 const hosted =
   location.protocol === "https:" &&
-  document.documentElement.dataset.runtime === "render";
+  (amplify || document.documentElement.dataset.runtime === "render");
 const loopback =
   location.protocol === "http:" && location.hostname === "127.0.0.1";
 const online = hosted || loopback;
-const liveLabel = hosted ? "Render" : "Local";
+const liveLabel = amplify ? "Vercel" : hosted ? "Render" : "Local";
 const pages: Record<string, string> = {
   overview: "Overview",
   experiments: "Experiments",
@@ -103,10 +104,16 @@ function Setup({
   const [task, T] = useState<Task>(r.task),
     [budget, B] = useState(r.budget),
     [fi, F] = useState(false);
+  const replay = runs.findIndex((a) => a.task === task && a.budget === budget);
+  function openRecording() {
+    if (replay < 0) return;
+    setError("");
+    pick(replay);
+  }
   async function submit() {
     setError("");
     if (!online) {
-      pick(history.findIndex((a) => a.task === task && a.budget === budget));
+      openRecording();
       return;
     }
     setBusy(true);
@@ -114,7 +121,9 @@ function Setup({
       add(await api(task, budget, fi));
     } catch (e) {
       setError(
-        e instanceof Error ? e.message : "Could not reach the workbench.",
+        e instanceof Error && !(e instanceof TypeError)
+          ? e.message
+          : "Couldn’t reach the lab. Check your connection or open the saved run.",
       );
     } finally {
       setBusy(false);
@@ -124,12 +133,13 @@ function Setup({
     <>
       <p>
         {hosted
-          ? "Run the built-in experiments on Render. Exact match uses no external model or API key."
+          ? `These deterministic experiments run on ${liveLabel} without a model or API key. See Model runs for recorded Qwen results.`
           : online
             ? "Runs use the bundled deterministic adapters. No hosted calls."
             : "Offline edition. Choose a recorded run or start python3 workbench.py for fresh evaluations."}
       </p>
       <form
+        onChange={() => setError("")}
         onSubmit={(e) => {
           e.preventDefault();
           void submit();
@@ -172,7 +182,13 @@ function Setup({
       </form>
       {error && (
         <p role="alert" className="bad">
-          {error} Try Exact match or open a recording below.
+          {error}
+          {fi && " You can also retry with Exact match."}
+          {replay >= 0 && (
+            <button className="solid openRecording" type="button" onClick={openRecording}>
+              Open recording · {tasks[task]} / {budget}
+            </button>
+          )}
         </p>
       )}
       <h3>Run history</h3>
@@ -185,9 +201,9 @@ function Setup({
           className="step"
           key={i}
           aria-pressed={i === index}
-          onClick={() => pick(i)}
+          onClick={() => { setError(""); pick(i); }}
         >
-          <span>{i < runs.length ? "Replay" : liveLabel}</span>
+          <span className="runOrigin">{i < runs.length ? "Replay" : liveLabel}</span>
           {tasks[a.task]} / {a.budget} · {a.scorer} ·{" "}
           {new Date(a.started).toLocaleTimeString()}
           <span>{id(a.selected)} ↗</span>
@@ -317,12 +333,12 @@ function Lab({
             Menu {menu ? "−" : "+"}
           </button>
           <a href="#/lab/experiments">
-            {page === "models" ? "Model workspace" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
+            {page === "models" ? "Experiments" : twin ? "Synthetic twins" : tasks[r.task] + " / " + r.budget} ↗
           </a>
           <small>
             {page === "models" ? "Python signatures" : busy
               ? hosted
-                ? "Running on Render"
+                ? `Running on ${liveLabel}`
                 : "Running locally"
               : twin
                 ? "Recorded / darwin.py"
@@ -347,11 +363,12 @@ function Lab({
           </div>
           {page === "overview" && (
             <>
+              <p>Deterministic experiment · Internal demo. For recorded Qwen scores, open <a href="#/lab/models">Model runs ↗</a>.</p>
               <Summary {...props} />
               <Activity r={r} log={logs[index] ?? []} />
             </>
           )}
-          {page === "models" && <ModelRuns hosted={hosted}/>}
+          {page === "models" && <ModelRuns hosted={hosted} amplify={amplify}/>}
           {page === "experiments" && (
             <Setup
               {...{
@@ -423,7 +440,7 @@ function Lab({
             <>
               <p>
                 {hosted
-                  ? "Render workbench"
+                  ? `${liveLabel} workbench`
                   : online
                     ? "Loopback workbench"
                     : "Offline recordings"}{" "}

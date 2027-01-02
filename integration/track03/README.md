@@ -1,6 +1,6 @@
 # Track 03 intake · PS02 engineering
 
-**January 1, 2027 · Blocked on the organizer kit.** No official artifacts were obtained. There is no verified starter revision, checksum, scoring command, baseline run, failure list or score. This directory only exercises DARWIN's existing import contract with synthetic records.
+**January 2, 2027 · Awaiting official inputs.** The [organizer reply](https://discord.com/channels/1445854954798448714/1581749369718186027/1588492911623016554) indicated January 4 for distribution. No official artifacts were obtained. There is no verified starter revision, checksum, scoring command, baseline run, failure list or score. This directory only exercises DARWIN's existing import contract with synthetic records.
 
 ## Evidence and remaining questions
 
@@ -13,19 +13,19 @@
 | Delivery | [Spaces Rounds](https://spaces.geekroom.co.in/dashboard/future-agi-hacks?tab=submissions) links to one editable team form. Required fields are problem, track, problem description including audience and approach, project name and public GitHub repository with README and setup. | No distinct Track 03 patch, package, runner entry point or result upload format was confirmed. |
 | Supporting material | The form also accepts a publicly viewable demo up to three minutes, live URL and presentation. The guide checklist on p. 8 calls for a demo, stack and hallucination safeguards, with trace and evaluation screenshots for the bonus. | Include the video even though the form does not mark the video field required. |
 
-**Deadline conflict.** The refreshed form and dashboard timeline show January 15 at 11:59 PM IST. The public FAQ, Rounds prose and guide copy still say January 7 at 11:59 PM IST. Plan for January 7, 2027 until organizers reconcile the dates.
+**Deadline conflict.** The refreshed form and dashboard timeline show January 15 at 11:59 PM IST. Earlier public materials showed January 7 at 11:59 PM IST. Plan for January 7, 2027 until organizers reconcile the dates.
 
-**Checks performed.** The [participant dashboard](https://spaces.geekroom.co.in/dashboard/future-agi-hacks) pins dated December 23 and 28 covered access and prize qualification. The linked five-track document repeated the Track 03 evaluation requirements without download links for the starter or practice suite. Channels listed community invitations. The existing Discord question in the hackathons channel had no visible reply and that channel showed no pins. No duplicate message was sent. No public kit was identifiable in the reviewed organizer GitHub search results. This describes materials visible to the reviewer, not proof no kit exists elsewhere.
+**Historical checks before the reply.** The [participant dashboard](https://spaces.geekroom.co.in/dashboard/future-agi-hacks) pins dated December 23 and 28 covered access and prize qualification. The linked five-track document repeated the Track 03 evaluation requirements without download links for the starter or practice suite. Channels listed community invitations. The existing Discord question in the hackathons channel had no visible reply and that channel showed no pins. No duplicate message was sent. No public kit was identifiable in the reviewed organizer GitHub search results. This describes materials visible to the reviewer, not proof no kit exists elsewhere.
 
 ## Exact next command · synthetic only
 
-From the repository root on branch `track03-intake`, with Python 3.12 and no credentials needed, run
+From the repository root with Python 3.12 and no credentials needed, run
 
 ```sh
-python3 -B -m unittest discover -s integration/track03 -p 'test_synthetic.py' -v
+python3 -B -m unittest discover -s integration/track03 -v
 ```
 
-All 10 tests passed on Python 3.12.13 against the importer from [2b80510](https://github.com/debjit02-rgb/DARWIN/commit/2b805105e1ab033d6f430e4e618015f1c297e55a). Each test creates a disposable local directory. The positive test compares direct paired import, manifest validation and the actual CLI. It uses shuffled IDs and one synthetic repair offset by one synthetic critical loss. Equal pass counts must not hide the loss. The importer returns `official: false`. Negative checks cover changed bytes, reused artifacts, absent permission, prohibited or missing changes, duplicate or missing IDs, family or severity drift and non-boolean labels. No model, external service or scoring harness runs.
+The original 10 importer tests passed on Python 3.12.13 against the importer from [2b80510](https://github.com/debjit02-rgb/DARWIN/commit/2b805105e1ab033d6f430e4e618015f1c297e55a). Each test creates a disposable local directory. The positive test compares direct paired import, manifest validation and the actual CLI. It uses shuffled IDs and one synthetic repair offset by one synthetic critical loss. Equal pass counts must not hide the loss. The importer returns `official: false`. Negative checks cover changed bytes, reused artifacts, absent permission, prohibited or missing changes, duplicate or missing IDs, family or severity drift and non-boolean labels. No model, external service or scoring harness runs.
 
 ## Checklist when materials arrive
 
@@ -47,3 +47,47 @@ python3 -B -m backend.intake "${TRACK03_PRIVATE_DIR:?set an external private dir
 ```
 
 This command cannot run or certify the official benchmark. The validator requires a changed candidate. Do not manufacture one for a baseline-only receipt.
+
+## Before the first inference
+
+Use a private directory outside the checkout. For the existing DARWIN import
+format, prepare manifest.json with source, revision and an artifacts object.
+For each of starter, practice, harness and rules include a relative file name
+under the key file and its lowercase SHA-256 under sha256. Keep the original
+archive intact. If the organizer supplies a different structure, review it
+and adapt the importer first. These four roles are local conventions.
+
+    python3 -B tools/pin_starter.py "$KIT"
+
+Save the resulting fingerprint separately. Before a run and after collecting
+results, compare it to that saved value.
+
+    python3 -B tools/pin_starter.py "$KIT" --expect "$PIN"
+
+The check reads files without executing them. It covers provenance fields
+and the four inputs only. It cannot verify permission or authenticity.
+For compatible paired results, add the confirmed allowed list and the four
+configuration and result entries required by backend/intake.py, then run
+`python3 -B -m backend.intake "$KIT"`. Preserve native scores separately.
+
+## Automated comparison after scoring
+
+From the repository root, use Python 3.12. Keep the directory and output private.
+Set KIT to the folder above and PIN to the fingerprint saved before running.
+Only use normalized boolean outcomes when they preserve the native meaning.
+Preserve original scores and logs separately.
+
+    python3 -B -m unittest discover -s integration/track03
+    python3 -B -m tools.compare_runs "$KIT" --expect "$PIN"
+
+The command uses the existing local manifest contract. It compares by case ID
+and checks family and critical labels. It emits aggregate counts, hashes and
+a decision. Exit 0 means a positive gain with zero losses is ready for human
+review. Exit 1 blocks a regression or lack of improvement. Exit 2 means input
+validation failed. No exit status triggers export, promotion or submission.
+
+A pin detects changes to the four original inputs. It cannot confirm that the
+scorer was actually run, the complete case set was provided, or the proposed
+change was allowed by the organizers. Check the allowed list against published
+rules, capture identical budgets and model settings, and compare the case
+roster against the actual kit. Never tune against hidden outcomes.
