@@ -1,0 +1,43 @@
+{"key": [41, "targeted", "baseline", "1a583f226580f2df83460e042d2656d1931f7efd2f4a3e3e714c5995f2b31929"], "text": "crate", "seconds": 0.2725, "input": 69, "output": 2}
+{"key": [41, "targeted", "baseline", "5059181122d0b7ffacd8544ca76c5cb083c4de7a3c6d15b9e6e75467604bf65c"], "text": "receiver, pallet, port", "seconds": 0.4441, "input": 71, "output": 6}
+{"key": [41, "targeted", "baseline", "821d8a7473054f0ff0d1e9c5ac2be101ab1c8d87f2d86c456d0b22f723b89e52"], "text": "route, tier, currency", "seconds": 0.451, "input": 71, "output": 6}
+{"key": [41, "targeted", "baseline", "a99cf1db86585468a439db95bbcc1750c4f2176842f61623d0ea25e208eb23b6"], "text": "self", "seconds": 0.2514, "input": 71, "output": 2}
+{"key": [41, "targeted", "baseline", "0b8e3501c3fe22d60425f8ee562cda5c5e587afc85bdc0320528b5c053095222"], "text": "lat, lon", "seconds": 0.3497, "input": 76, "output": 4}
+{"key": [41, "targeted", "baseline", "b46202f63c088b0d5571257a7ea40cdb7cdf014362ec3aad75a651beaac650a5"], "text": "sensor unit", "seconds": 0.2992, "input": 74, "output": 3}
+{"key": [41, "targeted", "baseline", "5b1022fcff0e8590ecae99206ef97b22e374d49769b20f434a6696f30905337e"], "text": "zone", "seconds": 0.2531, "input": 73, "output": 2}
+{"key": [41, "targeted", "baseline", "127ce826afff4d55b7fc11ef6d1449e9870a82c2ef9d1385e76d020bfaf68e2a"], "text": "self, stems", "seconds": 0.3804, "input": 72, "output": 4}
+{"key": [41, "targeted", "baseline", "1d8871c29f148bf4e4b1bd752724d2bee24bf9487da685b1e82f58da86f2327b"], "text": "self, track", "seconds": 0.3477, "input": 77, "output": 4}
+{"key": [41, "targeted", "baseline", "a753dd2ac642cd269a44dbd692658599c035ca42bb053c50276ae1acce5d7476"], "text": "channels, options", "seconds": 0.3732, "input": 67, "output": 4}
+{"key": [41, "targeted", "proposal", "3c8cce2bc4b9cce67b0e6068771f533e9c152a4cd4aaf340977972becfd7feb4"], "text": "{\"guidance\":\"For bound methods, include 'self' if not receiver. For functions, list positional and keyword arguments in order. Omit default values. Include 'self' only for unbound methods.\",\"verify\":false}", "seconds": 3.7989, "input": 355, "output": 47}
+{"key": [41, "targeted", "candidate", "f17566e45d04f634b838d312368626a66e7f89f1443adef4eb07d4d58ac0aa3b"], "text": "crate, tare", "seconds": 0.3284, "input": 107, "output": 5}
+{"key": [41, "targeted", "candidate", "2436df294111a1541f6cce78f6834693a30a3cddc514a90990143efe7baf1d7b"], "text": "receiver, pallet, port", "seconds": 0.4438, "input": 109, "output": 6}
+{"key": [41, "targeted", "candidate", "a50d3bc828fde621093b4e0950d83025a8b7eb0f49c99bee791811c3362c7d58"], "text": "route, tier, currency", "seconds": 0.4481, "input": 109, "output": 6}
+{"key": [41, "targeted", "candidate", "49ec61e72f077214b6d269e05e5d5a3f00b0ed4b6cffb1437be8c2686b76dd4f"], "text": "self, code, **audit", "seconds": 0.4931, "input": 109, "output": 7}
+{"key": [41, "targeted", "candidate", "90ca062004564f6900b227949307e471945c0ad2c1deb108b70c79386f8cdd87"], "text": "lat, lon, radius", "seconds": 0.4737, "input": 114, "output": 6}
+{"key": [41, "targeted", "candidate", "960d2970753133c1c9bf2c57f2b6b4019eaf75677fd476d9f0d7776acf50d438"], "text": "sensor, unit", "seconds": 0.3782, "input": 112, "output": 4}
+{"key": [41, "targeted", "candidate", "1f23dd6b16cb48efe77e1a660f3e240ec995ce5d58b97b4bb7744bbb0eb3b302"], "text": "zone, layers", "seconds": 0.3803, "input": 111, "output": 4}
+{"key": [41, "targeted", "candidate", "f916f863dbf8a3e947f04ede82d02eb433746dbc4110c10a108577da52df0f29"], "text": "self, stems, gain", "seconds": 0.485, "input": 110, "output": 6}
+{"key": [41, "targeted", "candidate", "e2b58843f29075ff7dd940af864b4cbf5c0ee2bee5f4e12f14e5b7136a438052"], "text": "self, track, tempo, offset", "seconds": 0.6028, "input": 115, "output": 8}
+{"key": [41, "targeted", "candidate", "963753ea966abec47a3ad4a6df3dbb5e0bd64c12c139242bcb2efc5bb6f653eb"], "text": "channels, options", "seconds": 0.3821, "input": 105, "output": 4}
+{"key": [41, "targeted", "candidate", "2713fbd86f0d1d15b10354975d538ef015686d5ecd2fa757641526ed28fb4459"], "text": "crate", "seconds": 0.6907, "input": 89, "output": 2}
+{"key": [41, "targeted", "candidate", "67ce533c06a00622087d2d01df910e1f851a618a4ac126bc911e2f80f7a7230d"], "text": "receiver, pallet", "seconds": 0.3716, "input": 91, "output": 4}
+{"key": [41, "targeted", "candidate", "dff4c3ebad5adaeb2a243e910c97a759273310eea3cc1d6d10c03528aebf57e9"], "text": "route, tier", "seconds": 0.3737, "input": 91, "output": 4}
+{"key": [41, "targeted", "candidate", "6c4b53218ef41b59bc87552808c18073ff5bcd1279f96b0b6548ecfb035776e2"], "text": "(self)", "seconds": 0.3307, "input": 91, "output": 3}
+{"key": [41, "targeted", "candidate", "a68bdb92549504229120acdd5229216d5777c9fdccf56dc156c46f4c116b2f40"], "text": "lat, lon", "seconds": 0.3569, "input": 96, "output": 4}
+{"key": [41, "targeted", "candidate", "d05d8aecdec247281bfa0de9af7f3bd568ed3ade241c15361125a163cbf9252f"], "text": "sensor, unit", "seconds": 0.3709, "input": 94, "output": 4}
+{"key": [41, "targeted", "candidate", "f7c1cea9802362fc8f7925a2e79dc0b37006b2f7a156373365777cfbfc2ed8af"], "text": "zone", "seconds": 0.2657, "input": 93, "output": 2}
+{"key": [41, "targeted", "candidate", "5fc643d62f7f1b1c42f8d757e30c4f1771286d0f2c69d19d9b94207ba84c0c79"], "text": "stems", "seconds": 0.3121, "input": 92, "output": 3}
+{"key": [41, "targeted", "candidate", "217af0218efead5d1c4b9e219ca5822a62c6d543eab21fbca32c9e5bc4dcd397"], "text": "track, tempo", "seconds": 0.3524, "input": 97, "output": 4}
+{"key": [41, "targeted", "candidate", "ab76268400198c4adb92b60c4e59789e4a81aff833d70f5011dd7d9041aa8f28"], "text": "(channels, options)", "seconds": 0.456, "input": 87, "output": 6}
+{"key": [41, "targeted", "stress_baseline", "819d0becb56b2b66aa08f753166bfad4add3eade33bf3bfdf0ed3cbfbbe0cb5f"], "text": "crate", "seconds": 0.2621, "input": 72, "output": 2}
+{"key": [41, "targeted", "stress_baseline", "8aafa931ca5a5d180599745242fdc332484d75407c9c2775ead75935d1502979"], "text": "crate", "seconds": 0.1329, "input": 71, "output": 2}
+{"key": [41, "targeted", "stress_selected", "b17ef1a855d5acd7785bd935724abb8d8cc0fa55ba8becb1f6d99259991f92f1"], "text": "crate", "seconds": 0.2624, "input": 92, "output": 2}
+{"key": [41, "targeted", "stress_selected", "612a937a0dff75cc31583f2120edb98166d390f8f457ce903f8a864678f45c39"], "text": "crate, revision", "seconds": 0.2297, "input": 91, "output": 4}
+{"key": [41, "targeted", "reserved_baseline", "5d5eb69248eb1affe33e592e643f6646cd1d4b759ed26b2a6a5f928943252a60"], "text": "fabric, shade, vat=None", "seconds": 0.5067, "input": 73, "output": 7}
+{"key": [41, "targeted", "reserved_baseline", "9ccf2674dc96f37c0018686fcbc831e60a4458f005208c1e5702a53429665e43"], "text": "wheel, yarn, count", "seconds": 0.4507, "input": 73, "output": 6}
+{"key": [41, "targeted", "reserved_baseline", "82b64939265de838587f512bfd71c2c0bf83a0a55e6a87876abf03b45301ca30"], "text": "distance", "seconds": 0.2608, "input": 67, "output": 2}
+{"key": [41, "targeted", "reserved_baseline", "61fa4ef2173532fe45127f1c507a307aed2a331c7742be483f20b28577529608"], "text": "self", "seconds": 0.2649, "input": 69, "output": 2}
+{"key": [41, "targeted", "reserved_selected", "dd3599bfffb44d09caf7ce9ac2705d5377966bd42355299b5e302fa2e1a64523"], "text": "fabric, shade", "seconds": 0.3693, "input": 93, "output": 4}
+{"key": [41, "targeted", "reserved_selected", "896f0338c2407844f679d28c7de327f75a3de714b1a2ef0bb454c21838088785"], "text": "wheel, yarn", "seconds": 0.3589, "input": 93, "output": 4}
+{"key": [41, "targeted", "reserved_selected", "3545a3378666c0914fa4944f1dbd5de646a5279e9915e5aeac4a0cbe3011f907"], "text": "distance, aperture", "seconds": 0.3599, "input": 87, "output": 4}
+{"key": [41, "targeted", "reserved_selected", "e7bd2be3ef6f38440dfe68c4e79ebc62305624bcffca301c41c8102442487e1d"], "text": "(none)", "seconds": 0.3759, "input": 89, "output": 4}

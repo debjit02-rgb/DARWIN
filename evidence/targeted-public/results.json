@@ -1,0 +1,705 @@
+{
+  "revision": "c86a500b386b1edfb5f56fdccbac4b8a3f628415",
+  "model": "qwen2.5:7b-instruct",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "adaptive": false,
+  "prior": [],
+  "cap": 44,
+  "rounds": 2,
+  "results": [
+    {
+      "arm": "off",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.5,
+        "reserved_accuracy": 0.25,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 5,
+        "development_total": 10,
+        "reserved_correct": 1,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4892,
+        "seconds": 26.925,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "rollback",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 23,
+        "enabled": false,
+        "calls": 44,
+        "input": 4657,
+        "output": 235,
+        "seconds": 26.925,
+        "scores": [
+          3,
+          4,
+          5
+        ],
+        "selected": 2,
+        "fixes": [
+          "quote_dock",
+          "stamp_manifest"
+        ],
+        "losses": [],
+        "reserved": [
+          0,
+          1
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "rollback",
+        "reasons": [
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [
+            "quote_dock"
+          ],
+          [
+            "quote_dock",
+            "stamp_manifest"
+          ]
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "existing",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.5,
+        "reserved_accuracy": 0.25,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 5,
+        "development_total": 10,
+        "reserved_correct": 1,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4892,
+        "seconds": 20.4364,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "rollback",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 23,
+        "enabled": true,
+        "calls": 44,
+        "input": 4657,
+        "output": 235,
+        "seconds": 20.4364,
+        "scores": [
+          3,
+          4,
+          5
+        ],
+        "selected": 2,
+        "fixes": [
+          "quote_dock",
+          "stamp_manifest"
+        ],
+        "losses": [],
+        "reserved": [
+          0,
+          1
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "rollback",
+        "reasons": [
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [
+            "quote_dock"
+          ],
+          [
+            "quote_dock",
+            "stamp_manifest"
+          ]
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "targeted",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.5,
+        "reserved_accuracy": 0.25,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 5,
+        "development_total": 10,
+        "reserved_correct": 1,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4892,
+        "seconds": 19.5575,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "rollback",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 23,
+        "enabled": "targeted",
+        "calls": 44,
+        "input": 4657,
+        "output": 235,
+        "seconds": 19.5575,
+        "scores": [
+          3,
+          4,
+          5
+        ],
+        "selected": 2,
+        "fixes": [
+          "quote_dock",
+          "stamp_manifest"
+        ],
+        "losses": [],
+        "reserved": [
+          0,
+          1
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "rollback",
+        "reasons": [
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [
+            "quote_dock"
+          ],
+          [
+            "quote_dock",
+            "stamp_manifest"
+          ]
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "existing",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.3,
+        "reserved_accuracy": 0.0,
+        "restored": 2,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 3,
+        "development_total": 10,
+        "reserved_correct": 0,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 1,
+        "selected_repair": false,
+        "tokens": 4803,
+        "seconds": 23.6523,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "retain",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 41,
+        "enabled": true,
+        "calls": 44,
+        "input": 4528,
+        "output": 275,
+        "seconds": 23.6523,
+        "scores": [
+          3,
+          0,
+          2
+        ],
+        "selected": 0,
+        "fixes": [],
+        "losses": [],
+        "reserved": [
+          0,
+          0
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "retain",
+        "reasons": [
+          "Original policy retained",
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [
+          {
+            "attempt": 2,
+            "parent": 0,
+            "lost": [
+              "forecast_fog",
+              "map_gust",
+              "weigh_crate"
+            ],
+            "gains": [],
+            "rejected": {
+              "guidance": "For bound methods, include 'self' if not receiver. For functions, list positional and keyword arguments in order. Omit default values. Include 'self' only for unbound methods.",
+              "verify": false
+            },
+            "candidate": 2,
+            "outcome": "rejected"
+          }
+        ],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          []
+        ],
+        "regressions": [
+          [],
+          [
+            "forecast_fog",
+            "map_gust",
+            "weigh_crate"
+          ],
+          [
+            "weigh_crate"
+          ]
+        ]
+      }
+    },
+    {
+      "arm": "targeted",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.3,
+        "reserved_accuracy": 0.5,
+        "restored": 3,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 3,
+        "development_total": 10,
+        "reserved_correct": 2,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 1,
+        "selected_repair": true,
+        "tokens": 4287,
+        "seconds": 19.3516,
+        "calls": 43,
+        "effective_correct": 3,
+        "action": "accept",
+        "eligible": 1,
+        "effective_reserved": 2,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 41,
+        "enabled": "targeted",
+        "calls": 43,
+        "input": 4068,
+        "output": 219,
+        "seconds": 19.3516,
+        "scores": [
+          3,
+          0,
+          3
+        ],
+        "selected": 2,
+        "fixes": [],
+        "losses": [],
+        "reserved": [
+          0,
+          2
+        ],
+        "reserved_losses": [],
+        "effective": 2,
+        "action": "accept",
+        "reasons": [],
+        "attempts": [
+          {
+            "attempt": 2,
+            "parent": 0,
+            "lost": [
+              "forecast_fog",
+              "map_gust",
+              "weigh_crate"
+            ],
+            "gains": [],
+            "rejected": {
+              "guidance": "For bound methods, include 'self' if not receiver. For functions, list positional and keyword arguments in order. Omit default values. Include 'self' only for unbound methods.",
+              "verify": false
+            },
+            "category": "extra",
+            "counts": {
+              "extra": 3
+            },
+            "anchor": "incumbent",
+            "candidate": 2,
+            "outcome": "eligible"
+          }
+        ],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          []
+        ],
+        "regressions": [
+          [],
+          [
+            "forecast_fog",
+            "map_gust",
+            "weigh_crate"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "off",
+      "prefix_matched": false,
+      "metrics": {
+        "development_accuracy": 0.4,
+        "reserved_accuracy": 0.0,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 4,
+        "development_total": 10,
+        "reserved_correct": 0,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4989,
+        "seconds": 22.6878,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "rollback",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 41,
+        "enabled": false,
+        "calls": 44,
+        "input": 4729,
+        "output": 260,
+        "seconds": 22.6878,
+        "scores": [
+          3,
+          0,
+          4
+        ],
+        "selected": 2,
+        "fixes": [
+          "stamp_manifest"
+        ],
+        "losses": [],
+        "reserved": [
+          0,
+          0
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "rollback",
+        "reasons": [
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          [
+            "stamp_manifest"
+          ]
+        ],
+        "regressions": [
+          [],
+          [
+            "forecast_fog",
+            "map_gust",
+            "weigh_crate"
+          ],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "targeted",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.3,
+        "reserved_accuracy": 0.0,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 3,
+        "development_total": 10,
+        "reserved_correct": 0,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4634,
+        "seconds": 22.9396,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "retain",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 67,
+        "enabled": "targeted",
+        "calls": 44,
+        "input": 4399,
+        "output": 235,
+        "seconds": 22.9396,
+        "scores": [
+          3,
+          3,
+          3
+        ],
+        "selected": 0,
+        "fixes": [],
+        "losses": [],
+        "reserved": [
+          0,
+          0
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "retain",
+        "reasons": [
+          "Original policy retained",
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          []
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "off",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.3,
+        "reserved_accuracy": 0.0,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 3,
+        "development_total": 10,
+        "reserved_correct": 0,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4634,
+        "seconds": 23.8036,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "retain",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 67,
+        "enabled": false,
+        "calls": 44,
+        "input": 4399,
+        "output": 235,
+        "seconds": 23.8036,
+        "scores": [
+          3,
+          3,
+          3
+        ],
+        "selected": 0,
+        "fixes": [],
+        "losses": [],
+        "reserved": [
+          0,
+          0
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "retain",
+        "reasons": [
+          "Original policy retained",
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          []
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "arm": "existing",
+      "prefix_matched": true,
+      "metrics": {
+        "development_accuracy": 0.3,
+        "reserved_accuracy": 0.0,
+        "restored": 0,
+        "retained_gains": 0,
+        "available_gains": 0,
+        "development_correct": 3,
+        "development_total": 10,
+        "reserved_correct": 0,
+        "reserved_total": 4,
+        "development_losses": 0,
+        "reserved_losses": 0,
+        "triggered": 0,
+        "selected_repair": false,
+        "tokens": 4634,
+        "seconds": 24.7134,
+        "calls": 44,
+        "effective_correct": 3,
+        "action": "retain",
+        "eligible": 0,
+        "effective_reserved": 0,
+        "selected_losses": [],
+        "new_losses": [],
+        "net_positive_repairs": 0
+      },
+      "trial": {
+        "seed": 67,
+        "enabled": true,
+        "calls": 44,
+        "input": 4399,
+        "output": 235,
+        "seconds": 24.7134,
+        "scores": [
+          3,
+          3,
+          3
+        ],
+        "selected": 0,
+        "fixes": [],
+        "losses": [],
+        "reserved": [
+          0,
+          0
+        ],
+        "reserved_losses": [],
+        "effective": 0,
+        "action": "retain",
+        "reasons": [
+          "Original policy retained",
+          "Unresolved stress cases",
+          "Gain depends on one family or is absent"
+        ],
+        "attempts": [],
+        "deferred": null,
+        "gains": [
+          [],
+          [],
+          []
+        ],
+        "regressions": [
+          [],
+          [],
+          []
+        ]
+      }
+    }
+  ]
+}
